@@ -1,14 +1,29 @@
 {
  "proposed": {
+  "ashby/bayesianhealth": {
+   "company": "Bayesian Health",
+   "pr": "https://github.com/plsdoant/data-openings/pull/88",
+   "proposed": "2026-12-12"
+  },
   "ashby/drivewealth": {
    "company": "DriveWealth",
    "pr": "https://github.com/plsdoant/data-openings/pull/32",
    "proposed": "2026-11-20"
   },
+  "ashby/etched": {
+   "company": "Etched",
+   "pr": "https://github.com/plsdoant/data-openings/pull/92",
+   "proposed": "2026-12-12"
+  },
   "ashby/nexus-cognitive": {
    "company": "Nexus Cognitive Technologies",
    "pr": "https://github.com/plsdoant/data-openings/pull/36",
    "proposed": "2026-11-20"
+  },
+  "ashby/persona.ai": {
+   "company": "Persona AI",
+   "pr": "https://github.com/plsdoant/data-openings/pull/93",
+   "proposed": "2026-12-12"
   },
   "ashby/regent": {
    "company": "REGENT",
@@ -105,10 +120,30 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/47",
    "proposed": "2026-11-27"
   },
+  "greenhouse/tactilemedical": {
+   "company": "Tactile Medical",
+   "pr": "https://github.com/plsdoant/data-openings/pull/94",
+   "proposed": "2026-12-12"
+  },
+  "greenhouse/terrapowerllc": {
+   "company": "TerraPower",
+   "pr": "https://github.com/plsdoant/data-openings/pull/95",
+   "proposed": "2026-12-12"
+  },
   "greenhouse/thenewyorktimes": {
    "company": "The New York Times",
    "pr": "https://github.com/plsdoant/data-openings/pull/4",
    "proposed": "2026-11-04"
+  },
+  "greenhouse/usafacts": {
+   "company": "USAFacts",
+   "pr": "https://github.com/plsdoant/data-openings/pull/96",
+   "proposed": "2026-12-12"
+  },
+  "greenhouse/xometry": {
+   "company": "Xometry",
+   "pr": "https://github.com/plsdoant/data-openings/pull/98",
+   "proposed": "2026-12-12"
   },
   "greenhouse/zyngaearlycareers": {
    "company": "Zynga",
@@ -119,6 +154,11 @@
    "company": "Duetti",
    "pr": "https://github.com/plsdoant/data-openings/pull/33",
    "proposed": "2026-11-20"
+  },
+  "lever/emersoncollective": {
+   "company": "Emerson Collective",
+   "pr": "https://github.com/plsdoant/data-openings/pull/91",
+   "proposed": "2026-12-12"
   },
   "lever/epwealth": {
    "company": "EP Wealth Advisors",
@@ -134,6 +174,11 @@
    "company": "Palantir",
    "pr": "https://github.com/plsdoant/data-openings/pull/22",
    "proposed": "2026-11-13"
+  },
+  "lever/virginiagreen": {
+   "company": "Virginia Green",
+   "pr": "https://github.com/plsdoant/data-openings/pull/97",
+   "proposed": "2026-12-12"
   },
   "smartrecruiters/AristaNetworks": {
    "company": "Arista Networks",
@@ -325,6 +370,11 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/73",
    "proposed": "2026-12-04"
   },
+  "workday/nutrabolt.wd108/BloomNu_Careers": {
+   "company": "Bloom Nutrition",
+   "pr": "https://github.com/plsdoant/data-openings/pull/89",
+   "proposed": "2026-12-12"
+  },
   "workday/omya.wd3/Omya": {
    "company": "Omya",
    "pr": "https://github.com/plsdoant/data-openings/pull/21",
@@ -384,6 +434,11 @@
    "company": "Somnigroup",
    "pr": "https://github.com/plsdoant/data-openings/pull/79",
    "proposed": "2026-12-04"
+  },
+  "workday/theclearinghouse.wd108/TheClearingHouse": {
+   "company": "The Clearing House",
+   "pr": "https://github.com/plsdoant/data-openings/pull/90",
+   "proposed": "2026-12-12"
   },
   "workday/thgrp.wd12/envita": {
    "company": "Envita Solutions",
@@ -445,12 +500,12 @@
   "ashby/mtesting.ai": {
    "company": "Mistral AI",
    "error": "HTTPError: HTTP Error 404: Not Found",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "greenhouse/breezeairways": {
    "company": "Breeze Airways",
    "error": "HTTPError: HTTP Error 404: Not Found",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "greenhouse/capitalrx": {
    "company": "Judi Health",
@@ -475,22 +530,47 @@
   "lever/calstart": {
    "company": "CALSTART",
    "error": "HTTPError: HTTP Error 404: Not Found",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "lever/mbrdna": {
    "company": "Mercedes-Benz",
    "error": "HTTPError: HTTP Error 404: Not Found",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "lever/simberobotics": {
    "company": "Simbe Robotics",
    "error": "HTTPError: HTTP Error 404: Not Found",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
+  },
+  "workday/axcelis.wd1/axcelis": {
+   "company": "Axcelis Technologies",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
+  },
+  "workday/bankatfirst.wd1/ffb": {
+   "company": "First Financial Bank",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
+  },
+  "workday/barrywehmiller.wd1/BWCareers": {
+   "company": "Barry-Wehmiller",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
   },
   "workday/comcast.wd5/Comcast_Careers": {
    "company": "Comcast",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
+  },
+  "workday/ebi.wd5/ebicareers": {
+   "company": "Ensign-Bickford Industries",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
+  },
+  "workday/healthcare.wd1/search": {
+   "company": "Solventum",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
   },
   "workday/idexx.wd1/IDEXX": {
    "company": "IDEXX",
@@ -499,8 +579,13 @@
   },
   "workday/liveramp.wd5/LiveRampCareers": {
    "company": "LiveRamp",
-   "error": "HTTPError: HTTP Error 403: Forbidden",
-   "checked": "2026-12-04"
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
+  },
+  "workday/maersk.wd3/Maersk_Manual": {
+   "company": "Maersk",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
   },
   "workday/netflix.wd1/Netflix": {
    "company": "Netflix",
@@ -510,32 +595,52 @@
   "workday/nio.wd3/NIO_Careers": {
    "company": "Nio",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "workday/osv-cci.wd1/CCICareers": {
    "company": "Castleton Commodities International",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "workday/osv-edf.wd5/Confidential": {
    "company": "Environmental Defense Fund",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "workday/osv-rubicon.wd5/MagniteCareers": {
    "company": "Magnite",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
+  },
+  "workday/parsons.wd5/search": {
+   "company": "Parsons",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
   },
   "workday/sallie-mae.wd5/Careers": {
    "company": "Sallie Mae",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
+  },
+  "workday/tcbrands.wd1/callaway-careers": {
+   "company": "Callaway Golf",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
+  },
+  "workday/ulse.wd5/ulricareers": {
+   "company": "Underwriters Laboratories",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
+  },
+  "workday/umb.wd1/UMBExternal": {
+   "company": "UMB",
+   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+   "checked": "2026-12-12"
   },
   "workday/vhr-epri.wd1/epricareers": {
    "company": "EPRI",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-04"
+   "checked": "2026-12-12"
   },
   "workday/vhr-genband.wd1/ribboncareers": {
    "company": "Ribbon",
@@ -555,6 +660,12 @@
     "careers.84lumber.com"
    ],
    "noted": "2026-11-06"
+  },
+  "[EA": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "A.P. Moller - Maersk": {
    "via": [
@@ -652,6 +763,18 @@
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "Allianz": {
+   "via": [
+    "internal-careers.allianz.com"
+   ],
+   "noted": "2026-12-12"
+  },
+  "Allianz Life": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Altice USA": {
    "via": [
@@ -881,7 +1004,8 @@
   },
   "Atlas Copco Group": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "jobs.atlascopcogroup.com"
    ],
    "noted": "2026-11-06"
   },
@@ -1015,11 +1139,29 @@
    ],
    "noted": "2026-11-13"
   },
+  "BioMarin": {
+   "via": [
+    "Jobvite"
+   ],
+   "noted": "2026-12-12"
+  },
+  "BioMarin Pharmaceutical Inc.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "bioMérieux": {
    "via": [
     "Jobvite"
    ],
    "noted": "2026-11-03"
+  },
+  "BioSpace": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Blount Fine Foods": {
    "via": [
@@ -1124,6 +1266,12 @@
     "jobs.bytedance.com"
    ],
    "noted": "2026-11-03"
+  },
+  "CACI International Inc": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Cadence": {
    "via": [
@@ -1314,6 +1462,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Colgate-Palmolive": {
+   "via": [
+    "jobs.colgate.com"
+   ],
+   "noted": "2026-12-12"
+  },
   "Commence": {
    "via": [
     "Paylocity"
@@ -1434,6 +1588,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Crocs, Inc.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "Crum & Forster Insurance": {
    "via": [
     "iCIMS"
@@ -1539,6 +1699,7 @@
   },
   "Dewberry": {
    "via": [
+    "Jobright",
     "iCIMS"
    ],
    "noted": "2026-12-04"
@@ -1714,6 +1875,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "ENGIE North America Inc.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "Ensono": {
    "via": [
     "Greenhouse on its own site",
@@ -1836,6 +2003,12 @@
    ],
    "noted": "2026-11-06"
   },
+  "Federal Home Loan Bank of Indianapolis (FHLBI)": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "Fervo Energy": {
    "via": [
     "Paylocity"
@@ -1871,12 +2044,6 @@
     "Jobright"
    ],
    "noted": "2026-11-03"
-  },
-  "First Financial Bank": {
-   "via": [
-    "Jobright"
-   ],
-   "noted": "2026-12-04"
   },
   "FM": {
    "via": [
@@ -1967,6 +2134,7 @@
   },
   "General Dynamics Mission Systems": {
    "via": [
+    "Jobright",
     "iCIMS"
    ],
    "noted": "2026-11-13"
@@ -2217,6 +2385,12 @@
    ],
    "noted": "2026-11-13"
   },
+  "ICM Inc": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "Idaho National Laboratory": {
    "via": [
     "Jobright"
@@ -2352,6 +2526,12 @@
    ],
    "noted": "2026-11-06"
   },
+  "Jobs at UHS": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "John Deere": {
    "via": [
     "Eightfold"
@@ -2400,6 +2580,12 @@
     "careers.kentro.us"
    ],
    "noted": "2026-11-03"
+  },
+  "Kentucky Farm Bureau": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2026-12-12"
   },
   "Kentucky Science & Technology Corporation (KSTC)": {
    "via": [
@@ -2468,11 +2654,23 @@
    ],
    "noted": "2026-11-03"
   },
+  "Komatsu": {
+   "via": [
+    "komatsu.jobs"
+   ],
+   "noted": "2026-12-12"
+  },
   "L3Harris Technologies": {
    "via": [
     "jobs.l3harris.com"
    ],
    "noted": "2026-11-03"
+  },
+  "Landmark Credit Union": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Latino Education Advancement Foundation": {
    "via": [
@@ -2553,6 +2751,12 @@
    ],
    "noted": "2026-11-27"
   },
+  "Lowes Foods Grocery Stores": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2026-12-12"
+  },
   "Luminate": {
    "via": [
     "Greenhouse on its own site"
@@ -2564,6 +2768,12 @@
     "Oracle Cloud"
    ],
    "noted": "2026-11-03"
+  },
+  "Madison International Realty": {
+   "via": [
+    "BambooHR"
+   ],
+   "noted": "2026-12-12"
   },
   "MAG Aerospace": {
    "via": [
@@ -2588,6 +2798,18 @@
     "Jobright"
    ],
    "noted": "2026-11-06"
+  },
+  "Mativ": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
+  "Mayhill Hospital": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Mayo Clinic": {
    "via": [
@@ -2827,6 +3049,12 @@
    ],
    "noted": "2026-11-06"
   },
+  "North Carolina's Electric Cooperatives": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2026-12-12"
+  },
   "Northwell Health": {
    "via": [
     "Oracle Cloud"
@@ -2945,6 +3173,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Pennon": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "Peraton": {
    "via": [
     "iCIMS",
@@ -2993,6 +3227,12 @@
     "JazzHR"
    ],
    "noted": "2026-11-03"
+  },
+  "Port Authority NY NJ": {
+   "via": [
+    "Jobvite"
+   ],
+   "noted": "2026-12-12"
   },
   "Portland State University Foundation": {
    "via": [
@@ -3121,6 +3361,12 @@
    ],
    "noted": "2026-12-04"
   },
+  "RAVE Aerospace": {
+   "via": [
+    "Workable"
+   ],
+   "noted": "2026-12-12"
+  },
   "Red Ventures": {
    "via": [
     "Greenhouse on its own site"
@@ -3169,6 +3415,13 @@
     "Jobright"
    ],
    "noted": "2026-12-04"
+  },
+  "Richmond National": {
+   "via": [
+    "JazzHR",
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Ripple": {
    "via": [
@@ -3348,6 +3601,7 @@
   },
   "Shamrock Foods Company": {
    "via": [
+    "Jobright",
     "UKG"
    ],
    "noted": "2026-12-04"
@@ -3388,6 +3642,18 @@
     "Jobright"
    ],
    "noted": "2026-11-13"
+  },
+  "Skanska": {
+   "via": [
+    "iCIMS"
+   ],
+   "noted": "2026-12-12"
+  },
+  "Skyworks": {
+   "via": [
+    "careers.skyworksinc.com"
+   ],
+   "noted": "2026-12-12"
   },
   "Smarty": {
    "via": [
@@ -3617,6 +3883,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "TGS": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "The Friedkin Group": {
    "via": [
     "iCIMS"
@@ -3706,6 +3978,12 @@
    ],
    "noted": "2026-11-20"
   },
+  "UHS Physician Careers": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
+  },
   "UL Solutions": {
    "via": [
     "Oracle Cloud"
@@ -3723,6 +4001,12 @@
     "careers.united.com"
    ],
    "noted": "2026-11-03"
+  },
+  "United Educators": {
+   "via": [
+    "Greenhouse on its own site"
+   ],
+   "noted": "2026-12-12"
   },
   "United Wholesale Mortgage": {
    "via": [
@@ -3759,12 +4043,6 @@
     "iCIMS"
    ],
    "noted": "2026-11-03"
-  },
-  "USAFacts": {
-   "via": [
-    "Jobright"
-   ],
-   "noted": "2026-12-04"
   },
   "Vanasse Hangen Brustlin (VHB)": {
    "via": [
@@ -3833,6 +4111,12 @@
     "Jobright"
    ],
    "noted": "2026-11-20"
+  },
+  "Viking Forest Products": {
+   "via": [
+    "JazzHR"
+   ],
+   "noted": "2026-12-12"
   },
   "Viking Global Investors": {
    "via": [
@@ -4002,6 +4286,12 @@
     "Jobright"
    ],
    "noted": "2026-11-03"
+  },
+  "World Vision": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-12"
   },
   "Worthington Steel": {
    "via": [
