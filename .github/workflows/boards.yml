@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 16 * * 5"     # Fridays 16:00 UTC, 8am Pacific in winter
   workflow_dispatch:          # lets you trigger a run manually from the UI
+  push:                       # a merged change to the queue opens its PRs right away
+    branches: [main]
+    paths: [board_queue.json]
 
 permissions:
   contents: write             # push the PR branches and board_notes.json
@@ -34,7 +37,7 @@ jobs:
       - name: Save notes
         if: always()              # keep failed/unsupported notes even if a PR didn't open
         run: |
-          git add board_notes.json
+          git add board_notes.json board_queue.json
           git diff --staged --quiet && exit 0
           git commit -m "board notes: $(date -u +%F)"
           # The poller pushes to main every 30 minutes, so retry on a race.
