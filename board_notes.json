@@ -1,9 +1,19 @@
 {
  "proposed": {
+  "ashby/1password": {
+   "company": "1Password",
+   "pr": "https://github.com/plsdoant/data-openings/pull/100",
+   "proposed": "2026-12-15"
+  },
   "ashby/bayesianhealth": {
    "company": "Bayesian Health",
    "pr": "https://github.com/plsdoant/data-openings/pull/88",
    "proposed": "2026-12-12"
+  },
+  "ashby/crusoe": {
+   "company": "Crusoe",
+   "pr": "https://github.com/plsdoant/data-openings/pull/130",
+   "proposed": "2026-12-15"
   },
   "ashby/drivewealth": {
    "company": "DriveWealth",
@@ -40,10 +50,45 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/11",
    "proposed": "2026-11-13"
   },
+  "greenhouse/alarmcom": {
+   "company": "Alarm.com",
+   "pr": "https://github.com/plsdoant/data-openings/pull/103",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/alphasense": {
+   "company": "AlphaSense",
+   "pr": "https://github.com/plsdoant/data-openings/pull/106",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/anthropic": {
+   "company": "Anthropic",
+   "pr": "https://github.com/plsdoant/data-openings/pull/108",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/appian": {
+   "company": "Appian",
+   "pr": "https://github.com/plsdoant/data-openings/pull/110",
+   "proposed": "2026-12-15"
+  },
   "greenhouse/attainpartners": {
    "company": "Attain Partners",
    "pr": "https://github.com/plsdoant/data-openings/pull/31",
    "proposed": "2026-11-20"
+  },
+  "greenhouse/axon": {
+   "company": "Axon",
+   "pr": "https://github.com/plsdoant/data-openings/pull/113",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/axontalentcommunity": {
+   "company": "Axon",
+   "pr": "https://github.com/plsdoant/data-openings/pull/113",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/capco": {
+   "company": "Capco",
+   "pr": "https://github.com/plsdoant/data-openings/pull/121",
+   "proposed": "2026-12-15"
   },
   "greenhouse/capitaltg": {
    "company": "Capital Group",
@@ -55,10 +100,35 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/64",
    "proposed": "2026-12-04"
   },
+  "greenhouse/chanzuckerberginitiative": {
+   "company": "Chan Zuckerberg Initiative",
+   "pr": "https://github.com/plsdoant/data-openings/pull/123",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/civisanalytics": {
+   "company": "Civis Analytics",
+   "pr": "https://github.com/plsdoant/data-openings/pull/124",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/clearwayjobs": {
+   "company": "Clearway Energy",
+   "pr": "https://github.com/plsdoant/data-openings/pull/125",
+   "proposed": "2026-12-15"
+  },
+  "greenhouse/consumerreports": {
+   "company": "Consumer Reports",
+   "pr": "https://github.com/plsdoant/data-openings/pull/129",
+   "proposed": "2026-12-15"
+  },
   "greenhouse/ecjobb": {
    "company": "CarGurus",
    "pr": "https://github.com/plsdoant/data-openings/pull/44",
    "proposed": "2026-11-27"
+  },
+  "greenhouse/energyhub": {
+   "company": "EnergyHub",
+   "pr": "https://github.com/plsdoant/data-openings/pull/139",
+   "proposed": "2026-12-15"
   },
   "greenhouse/enova": {
    "company": "Enova",
@@ -69,6 +139,11 @@
    "company": "Eulerity",
    "pr": "https://github.com/plsdoant/data-openings/pull/2",
    "proposed": "2026-11-04"
+  },
+  "greenhouse/farmcreditbankoftexas": {
+   "company": "Farm Credit Bank of Texas",
+   "pr": "https://github.com/plsdoant/data-openings/pull/141",
+   "proposed": "2026-12-15"
   },
   "greenhouse/icapitalnetwork": {
    "company": "iCapital Network",
@@ -130,6 +205,11 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/95",
    "proposed": "2026-12-12"
   },
+  "greenhouse/thealleninstitute": {
+   "company": "The Allen Institute for AI",
+   "pr": "https://github.com/plsdoant/data-openings/pull/104",
+   "proposed": "2026-12-15"
+  },
   "greenhouse/thenewyorktimes": {
    "company": "The New York Times",
    "pr": "https://github.com/plsdoant/data-openings/pull/4",
@@ -149,6 +229,16 @@
    "company": "Zynga",
    "pr": "https://github.com/plsdoant/data-openings/pull/87",
    "proposed": "2026-12-04"
+  },
+  "lever/brooksrunning": {
+   "company": "Brooks Running",
+   "pr": "https://github.com/plsdoant/data-openings/pull/120",
+   "proposed": "2026-12-15"
+  },
+  "lever/cfsenergy": {
+   "company": "Commonwealth Fusion Systems",
+   "pr": "https://github.com/plsdoant/data-openings/pull/127",
+   "proposed": "2026-12-15"
   },
   "lever/duetti": {
    "company": "Duetti",
@@ -174,6 +264,11 @@
    "company": "Palantir",
    "pr": "https://github.com/plsdoant/data-openings/pull/22",
    "proposed": "2026-11-13"
+  },
+  "lever/questanalytics": {
+   "company": "Quest Analytics",
+   "pr": "https://github.com/plsdoant/data-openings/pull/145",
+   "proposed": "2026-12-15"
   },
   "lever/virginiagreen": {
    "company": "Virginia Green",
@@ -205,20 +300,60 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/24",
    "proposed": "2026-11-13"
   },
+  "workday/abglobal.wd1/abcampuscareers": {
+   "company": "AllianceBernstein",
+   "pr": "https://github.com/plsdoant/data-openings/pull/105",
+   "proposed": "2026-12-15"
+  },
+  "workday/abglobal.wd1/alliancebernsteincareers": {
+   "company": "AllianceBernstein",
+   "pr": "https://github.com/plsdoant/data-openings/pull/105",
+   "proposed": "2026-12-15"
+  },
+  "workday/abinbev.wd1/USA": {
+   "company": "Anheuser-Busch",
+   "pr": "https://github.com/plsdoant/data-openings/pull/107",
+   "proposed": "2026-12-15"
+  },
   "workday/advanceauto.wd5/advanceexternalcareers": {
    "company": "Advance Auto Parts",
    "pr": "https://github.com/plsdoant/data-openings/pull/40",
    "proposed": "2026-11-27"
+  },
+  "workday/aes.wd1/AES_US": {
+   "company": "AES",
+   "pr": "https://github.com/plsdoant/data-openings/pull/101",
+   "proposed": "2026-12-15"
+  },
+  "workday/agilent.wd5/Agilent_Careers": {
+   "company": "Agilent Technologies",
+   "pr": "https://github.com/plsdoant/data-openings/pull/102",
+   "proposed": "2026-12-15"
+  },
+  "workday/agilent.wd5/Agilent_Student_Careers": {
+   "company": "Agilent Technologies",
+   "pr": "https://github.com/plsdoant/data-openings/pull/102",
+   "proposed": "2026-12-15"
   },
   "workday/allegion.wd5/EarlyTalent_Careers": {
    "company": "Allegion",
    "pr": "https://github.com/plsdoant/data-openings/pull/41",
    "proposed": "2026-11-27"
   },
+  "workday/alliancedata.wd5/breadfinancial_us": {
+   "company": "Bread Financial",
+   "pr": "https://github.com/plsdoant/data-openings/pull/118",
+   "proposed": "2026-12-15"
+  },
   "workday/andersonsinc.wd1/TheAndersonsCareers": {
    "company": "The Andersons",
    "pr": "https://github.com/plsdoant/data-openings/pull/56",
    "proposed": "2026-12-04"
+  },
+  "workday/angc.wd5/ANGC": {
+   "company": "Augusta National Golf Club",
+   "pr": "https://github.com/plsdoant/data-openings/pull/111",
+   "proposed": "2026-12-15"
   },
   "workday/arkbluecross.wd1/abcbs_external_careers": {
    "company": "Arkansas Blue Cross",
@@ -230,6 +365,16 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/13",
    "proposed": "2026-11-13"
   },
+  "workday/autodesk.wd1/Ext": {
+   "company": "Autodesk",
+   "pr": "https://github.com/plsdoant/data-openings/pull/112",
+   "proposed": "2026-12-15"
+  },
+  "workday/autodesk.wd1/uni": {
+   "company": "Autodesk",
+   "pr": "https://github.com/plsdoant/data-openings/pull/112",
+   "proposed": "2026-12-15"
+  },
   "workday/badgermeter.wd5/US_CareerSite": {
    "company": "Badger Meter",
    "pr": "https://github.com/plsdoant/data-openings/pull/58",
@@ -239,6 +384,11 @@
    "company": "First Bank & Trust",
    "pr": "https://github.com/plsdoant/data-openings/pull/48",
    "proposed": "2026-11-27"
+  },
+  "workday/basspro.wd1/careers": {
+   "company": "Bass Pro Shops",
+   "pr": "https://github.com/plsdoant/data-openings/pull/115",
+   "proposed": "2026-12-15"
   },
   "workday/bcbsma.wd5/bcbsma": {
    "company": "Blue Cross Blue Shield of Massachusetts",
@@ -250,6 +400,11 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/60",
    "proposed": "2026-12-04"
   },
+  "workday/blueorigin.wd5/blueorigin": {
+   "company": "Blue Origin",
+   "pr": "https://github.com/plsdoant/data-openings/pull/116",
+   "proposed": "2026-12-15"
+  },
   "workday/bmo.wd3/Campus": {
    "company": "Bank of Montreal",
    "pr": "https://github.com/plsdoant/data-openings/pull/59",
@@ -259,6 +414,16 @@
    "company": "Bank of Montreal",
    "pr": "https://github.com/plsdoant/data-openings/pull/59",
    "proposed": "2026-12-04"
+  },
+  "workday/bostondynamics.wd1/Boston_Dynamics": {
+   "company": "Boston Dynamics",
+   "pr": "https://github.com/plsdoant/data-openings/pull/117",
+   "proposed": "2026-12-15"
+  },
+  "workday/broadridge.wd5/careers": {
+   "company": "Broadridge",
+   "pr": "https://github.com/plsdoant/data-openings/pull/119",
+   "proposed": "2026-12-15"
   },
   "workday/cambridgeassociates.wd5/Handshake": {
    "company": "Cambridge Associates",
@@ -275,15 +440,30 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/65",
    "proposed": "2026-12-04"
   },
+  "workday/cc.wd3/ChanelCareers": {
+   "company": "Chanel",
+   "pr": "https://github.com/plsdoant/data-openings/pull/122",
+   "proposed": "2026-12-15"
+  },
   "workday/centier.wd501/centierbankcareers": {
    "company": "Centier Bank",
    "pr": "https://github.com/plsdoant/data-openings/pull/45",
    "proposed": "2026-11-27"
   },
+  "workday/cohesity.wd5/Cohesity_Careers": {
+   "company": "Cohesity",
+   "pr": "https://github.com/plsdoant/data-openings/pull/126",
+   "proposed": "2026-12-15"
+  },
   "workday/compassion.wd5/compassioncareers": {
    "company": "Compassion International",
    "pr": "https://github.com/plsdoant/data-openings/pull/15",
    "proposed": "2026-11-13"
+  },
+  "workday/comscore.wd5/External": {
+   "company": "Comscore",
+   "pr": "https://github.com/plsdoant/data-openings/pull/128",
+   "proposed": "2026-12-15"
   },
   "workday/conning.wd503/conningcareers": {
    "company": "Conning",
@@ -299,6 +479,31 @@
    "company": "CrowdStrike",
    "pr": "https://github.com/plsdoant/data-openings/pull/6",
    "proposed": "2026-11-06"
+  },
+  "workday/cw.wd1/external": {
+   "company": "Cushman & Wakefield",
+   "pr": "https://github.com/plsdoant/data-openings/pull/131",
+   "proposed": "2026-12-15"
+  },
+  "workday/db.wd3/DBWebsite": {
+   "company": "Deutsche Bank",
+   "pr": "https://github.com/plsdoant/data-openings/pull/134",
+   "proposed": "2026-12-15"
+  },
+  "workday/dexcom.wd1/Dexcom": {
+   "company": "Dexcom",
+   "pr": "https://github.com/plsdoant/data-openings/pull/135",
+   "proposed": "2026-12-15"
+  },
+  "workday/draper.wd5/Draper_Careers": {
+   "company": "Draper",
+   "pr": "https://github.com/plsdoant/data-openings/pull/136",
+   "proposed": "2026-12-15"
+  },
+  "workday/empower.wd12/empower": {
+   "company": "Empower",
+   "pr": "https://github.com/plsdoant/data-openings/pull/138",
+   "proposed": "2026-12-15"
   },
   "workday/firstpremier.wd503/PREMIER_Careers": {
    "company": "First PREMIER Bank",
@@ -320,6 +525,11 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/68",
    "proposed": "2026-12-04"
   },
+  "workday/ghr.wd1/us-emplsv": {
+   "company": "Bank of America",
+   "pr": "https://github.com/plsdoant/data-openings/pull/114",
+   "proposed": "2026-12-15"
+  },
   "workday/godirect.wd5/voya_jobs": {
    "company": "Voya Financial",
    "pr": "https://github.com/plsdoant/data-openings/pull/86",
@@ -330,30 +540,60 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/69",
    "proposed": "2026-12-04"
   },
+  "workday/ilitch.wd5/detroit-tigers": {
+   "company": "Detroit Tigers",
+   "pr": "https://github.com/plsdoant/data-openings/pull/133",
+   "proposed": "2026-12-15"
+  },
   "workday/ilitch.wd5/lc": {
    "company": "Little Caesars Enterprises",
    "pr": "https://github.com/plsdoant/data-openings/pull/7",
    "proposed": "2026-11-06"
+  },
+  "workday/invenergyllc.wd1/invenergycareers": {
+   "company": "Invenergy",
+   "pr": "https://github.com/plsdoant/data-openings/pull/142",
+   "proposed": "2026-12-15"
   },
   "workday/jm.wd103/External": {
    "company": "Johns Manville",
    "pr": "https://github.com/plsdoant/data-openings/pull/53",
    "proposed": "2026-11-27"
   },
+  "workday/kauffman.wd1/External": {
+   "company": "Ewing Marion Kauffman Foundation",
+   "pr": "https://github.com/plsdoant/data-openings/pull/140",
+   "proposed": "2026-12-15"
+  },
   "workday/lifetime.wd1/lifetime": {
    "company": "Life Time",
    "pr": "https://github.com/plsdoant/data-openings/pull/70",
    "proposed": "2026-12-04"
+  },
+  "workday/lilly.wd115/cmp": {
+   "company": "Eli Lilly",
+   "pr": "https://github.com/plsdoant/data-openings/pull/137",
+   "proposed": "2026-12-15"
   },
   "workday/llbean.wd1/llbean_careers": {
    "company": "L.L.Bean",
    "pr": "https://github.com/plsdoant/data-openings/pull/20",
    "proposed": "2026-11-13"
   },
+  "workday/marmon.wd501/Marmon_Internships": {
+   "company": "Marmon Holdings",
+   "pr": "https://github.com/plsdoant/data-openings/pull/144",
+   "proposed": "2026-12-15"
+  },
   "workday/martinmarietta.wd5/Martin_Marietta_Careers": {
    "company": "Martin Marietta",
    "pr": "https://github.com/plsdoant/data-openings/pull/35",
    "proposed": "2026-11-20"
+  },
+  "workday/mtb.wd5/Campus": {
+   "company": "M&T Bank",
+   "pr": "https://github.com/plsdoant/data-openings/pull/143",
+   "proposed": "2026-12-15"
   },
   "workday/ncsecu.wd1/secu": {
    "company": "State Employees' Credit Union",
@@ -385,6 +625,11 @@
    "pr": "https://github.com/plsdoant/data-openings/pull/23",
    "proposed": "2026-11-13"
   },
+  "workday/peak6group.wd1/apexfintechsolutions": {
+   "company": "Apex Fintech Solutions",
+   "pr": "https://github.com/plsdoant/data-openings/pull/109",
+   "proposed": "2026-12-15"
+  },
   "workday/pipersandler.wd501/Piper_Sandler_Careers": {
    "company": "Piper Sandler",
    "pr": "https://github.com/plsdoant/data-openings/pull/38",
@@ -404,6 +649,11 @@
    "company": "Revelyst",
    "pr": "https://github.com/plsdoant/data-openings/pull/76",
    "proposed": "2026-12-04"
+  },
+  "workday/rhsc.wd5/delta_dental_of_michigan": {
+   "company": "Delta Dental",
+   "pr": "https://github.com/plsdoant/data-openings/pull/132",
+   "proposed": "2026-12-15"
   },
   "workday/roche.wd3/roche-ext": {
    "company": "Roche",
@@ -444,6 +694,11 @@
    "company": "Envita Solutions",
    "pr": "https://github.com/plsdoant/data-openings/pull/17",
    "proposed": "2026-11-13"
+  },
+  "workday/tp.wd107/TP-ICAP": {
+   "company": "TP-ICAP",
+   "pr": "https://github.com/plsdoant/data-openings/pull/146",
+   "proposed": "2026-12-15"
   },
   "workday/trimble.wd1/TrimbleCareers": {
    "company": "Trimble",
@@ -734,6 +989,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Air Transport Services Group, Inc.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Alaska Air Group": {
    "via": [
     "iCIMS"
@@ -746,6 +1007,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Alexander Group": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2026-12-15"
+  },
   "AlixPartners": {
    "via": [
     "Greenhouse on its own site"
@@ -757,6 +1024,12 @@
     "BambooHR"
    ],
    "noted": "2026-11-03"
+  },
+  "Allen Institute": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Alliance Laundry Systems": {
    "via": [
@@ -842,6 +1115,12 @@
     "Jobright"
    ],
    "noted": "2026-12-04"
+  },
+  "AMETEK": {
+   "via": [
+    "jobs.ametek.com"
+   ],
+   "noted": "2026-12-15"
   },
   "Ampersand": {
    "via": [
@@ -978,11 +1257,23 @@
    ],
    "noted": "2026-11-20"
   },
+  "ASRC Federal": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2026-12-15"
+  },
   "ASSA ABLOY": {
    "via": [
     "assaabloy.jobs2web.com"
    ],
    "noted": "2026-11-03"
+  },
+  "Associated": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Astrion": {
    "via": [
@@ -1060,12 +1351,6 @@
    ],
    "noted": "2026-11-06"
   },
-  "Bank of America": {
-   "via": [
-    "Jobright"
-   ],
-   "noted": "2026-11-03"
-  },
   "Bank of China USA": {
    "via": [
     "iCIMS"
@@ -1084,6 +1369,12 @@
     "Rippling"
    ],
    "noted": "2026-11-20"
+  },
+  "Baxter - Made in Italy": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "BBVA": {
    "via": [
@@ -1213,6 +1504,18 @@
    ],
    "noted": "2026-11-06"
   },
+  "Bombardier": {
+   "via": [
+    "jobs.bombardier.com"
+   ],
+   "noted": "2026-12-15"
+  },
+  "Border States": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Boston Properties": {
    "via": [
     "Oracle Cloud"
@@ -1300,7 +1603,8 @@
   },
   "Carnival Corporation": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Oracle Cloud"
    ],
    "noted": "2026-11-20"
   },
@@ -1309,6 +1613,12 @@
     "UKG"
    ],
    "noted": "2026-11-20"
+  },
+  "Catalent": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Catholic Charities of Kansas City-St. Joseph": {
    "via": [
@@ -1370,6 +1680,12 @@
     "Greenhouse on its own site"
    ],
    "noted": "2026-11-13"
+  },
+  "CIBC": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Cincinnati Financial": {
    "via": [
@@ -1456,6 +1772,12 @@
    ],
    "noted": "2026-11-27"
   },
+  "Coach USA": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Coherent": {
    "via": [
     "Oracle Cloud"
@@ -1503,6 +1825,13 @@
     "Workable"
    ],
    "noted": "2026-11-03"
+  },
+  "Connelly Partners": {
+   "via": [
+    "BambooHR",
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Consensus Cloud Solutions": {
    "via": [
@@ -1552,6 +1881,13 @@
    ],
    "noted": "2026-11-03"
   },
+  "Corcept Therapeutics": {
+   "via": [
+    "Greenhouse on its own site",
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Coretek Services": {
    "via": [
     "Workable"
@@ -1590,7 +1926,8 @@
   },
   "Crocs, Inc.": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "careers-crocsinc.jobs.hr.cloud.sap"
    ],
    "noted": "2026-12-12"
   },
@@ -1690,12 +2027,6 @@
     "Jobright"
    ],
    "noted": "2026-11-06"
-  },
-  "Deutsche Bank": {
-   "via": [
-    "db.recsolu.com"
-   ],
-   "noted": "2026-11-03"
   },
   "Dewberry": {
    "via": [
@@ -1799,6 +2130,12 @@
     "Jobright"
    ],
    "noted": "2026-12-04"
+  },
+  "Ededge Learning": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Edible Brands": {
    "via": [
@@ -2093,6 +2430,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "GAI Consultants": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2026-12-15"
+  },
   "GAINS": {
    "via": [
     "JazzHR"
@@ -2250,12 +2593,6 @@
    ],
    "noted": "2026-11-13"
   },
-  "Hearst": {
-   "via": [
-    "Oracle Cloud"
-   ],
-   "noted": "2026-11-03"
-  },
   "Hello Fresh": {
    "via": [
     "Greenhouse on its own site",
@@ -2292,6 +2629,12 @@
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "HighTower Advisors": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2026-12-15"
   },
   "Hill's Pet Nutrition": {
    "via": [
@@ -2391,6 +2734,12 @@
    ],
    "noted": "2026-12-12"
   },
+  "ICONIQ": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Idaho National Laboratory": {
    "via": [
     "Jobright"
@@ -2434,6 +2783,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Indianapolis Colts": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2026-12-15"
+  },
   "Ingredion Incorporated": {
    "via": [
     "Jobright"
@@ -2464,6 +2819,12 @@
     "Jobright"
    ],
    "noted": "2026-11-03"
+  },
+  "Interactive Brokers": {
+   "via": [
+    "Dayforce"
+   ],
+   "noted": "2026-12-15"
   },
   "Intercontinental Exchange": {
    "via": [
@@ -2668,9 +3029,16 @@
   },
   "Landmark Credit Union": {
    "via": [
+    "Dayforce",
     "Jobright"
    ],
    "noted": "2026-12-12"
+  },
+  "Lands' End": {
+   "via": [
+    "UKG"
+   ],
+   "noted": "2026-12-15"
   },
   "Latino Education Advancement Foundation": {
    "via": [
@@ -2793,12 +3161,6 @@
    ],
    "noted": "2026-12-04"
   },
-  "Match": {
-   "via": [
-    "Jobright"
-   ],
-   "noted": "2026-11-06"
-  },
   "Mativ": {
    "via": [
     "Jobright"
@@ -2863,6 +3225,7 @@
   },
   "Microsoft": {
    "via": [
+    "Jobright",
     "apply.careers.microsoft.com"
    ],
    "noted": "2026-11-03"
@@ -2970,6 +3333,12 @@
    ],
    "noted": "2026-11-27"
   },
+  "National Commission on Certification of Physician Assistants (NCCPA)": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Navy Federal": {
    "via": [
     "Oracle Cloud"
@@ -3054,6 +3423,12 @@
     "UKG"
    ],
    "noted": "2026-12-12"
+  },
+  "Northrop Grumman Federal Credit Union": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "Northwell Health": {
    "via": [
@@ -3288,6 +3663,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Propio Language Services": {
+   "via": [
+    "Paylocity"
+   ],
+   "noted": "2026-12-15"
+  },
   "Propopia": {
    "via": [
     "Jobright"
@@ -3367,9 +3748,16 @@
    ],
    "noted": "2026-12-12"
   },
+  "Red Bull New York": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Red Ventures": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Jobright"
    ],
    "noted": "2026-11-03"
   },
@@ -3797,6 +4185,12 @@
    ],
    "noted": "2026-12-04"
   },
+  "Strive Solutions": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
   "Sundt": {
    "via": [
     "Oracle Cloud"
@@ -3805,6 +4199,7 @@
   },
   "Susquehanna International Group": {
    "via": [
+    "Jobright",
     "iCIMS"
    ],
    "noted": "2026-11-06"
@@ -3829,12 +4224,6 @@
    "noted": "2026-11-03"
   },
   "TAB Bank": {
-   "via": [
-    "Jobright"
-   ],
-   "noted": "2026-11-20"
-  },
-  "Takeda": {
    "via": [
     "Jobright"
    ],
@@ -3914,6 +4303,18 @@
     "careers.usoncology.com"
    ],
    "noted": "2026-11-03"
+  },
+  "The Venetian Resort Las Vegas": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
+  },
+  "Tiffany & Co.": {
+   "via": [
+    "Oracle Cloud"
+   ],
+   "noted": "2026-12-15"
   },
   "TikTok": {
    "via": [
@@ -4304,6 +4705,12 @@
     "Oracle Cloud"
    ],
    "noted": "2026-11-03"
+  },
+  "WSP in the U.S.": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2026-12-15"
   },
   "WTW": {
    "via": [
