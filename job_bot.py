@@ -604,6 +604,10 @@ def export_site(hits, all_jobs):
 # A board that didn't respond when checked is tried again after this long.
 RETRY_FAILED_DAYS = 7
 
+# Queued companies checked per run, so a long board_queue.json opens its pull
+# requests over a few runs instead of all at once.
+QUEUE_PER_RUN = 40
+
 
 def _company_key(name):
     """'Expedia Group, Inc.' -> 'expedia': dedupe_key's company half."""
@@ -634,6 +638,10 @@ def suggest_boards(mode="write"):
     Jobright, which never links out) is noted under "unsupported" and left to
     the feeds, which keep fetching its listings either way.
 
+    Boards in board_queue.json count as if a feed had linked to them, for up
+    to QUEUE_PER_RUN companies a run. A queued board leaves the queue once it's polled or
+    proposed; one that fails stays and is retried like any other.
+
     mode "write" adds the new boards to boards/ directly, "dry-run" only
     prints them, and "prs" opens a pull request per company (the Friday
     workflow). A board already proposed in a pull request isn't proposed
@@ -661,6 +669,19 @@ def suggest_boards(mode="write"):
         if len(refs := links[(kind, where.lower())]) < 5:
             refs.append(j)
 
+    # Boards queued by hand, with the reason each was picked.
+    queue = ats.load_queue()
+    feed_boards = {(kind, slug.lower()) for bs in boards.values() for kind, slug in bs}
+    why = {}
+    for tag, q in queue.items():
+        kind, _, slug = tag.partition("/")
+        key = _company_key(q.get("company") or "")
+        if not key or not slug or kind not in ats._FETCHERS:
+            continue
+        names.setdefault(key, q["company"].strip())
+        boards[key].add((kind, slug))
+        why[(kind, slug.lower())] = q.get("why") or "added to board_queue.json"
+
     def due(kind, slug):
         failed = notes["failed"].get(f"{kind}/{slug}")
         return not failed or (today - date.fromisoformat(failed["checked"])).days \
@@ -668,17 +689,22 @@ def suggest_boards(mode="write"):
 
     # Links spell some slugs in more than one case ("BoschGroup", "boschgroup"),
     # and one board can be linked from two companies' listings: check it once.
-    todo, queued = [], set()
+    todo, queued, from_queue = [], set(), set()
     for key in sorted(boards):
         for kind, slug in sorted(boards[key]):
             board = (kind, slug.lower())
             if board in polled or board in proposed or board in queued \
                     or not due(kind, slug):
                 continue
+            if board not in feed_boards:
+                if key not in from_queue and len(from_queue) >= QUEUE_PER_RUN:
+                    continue
+                from_queue.add(key)
             queued.add(board)
             todo.append((key, kind, slug))
-    print(f"  {len(boards)} feed companies have a board link; "
-          f"{len(todo)} new board(s) to check")
+    print(f"  {len(boards)} feed or queued companies have a board; "
+          f"{len(todo)} new board(s) to check, {len(from_queue)} queued"
+          f" companies among them")
     results = ats.probe_boards(SSL_CTX, [(kind, slug) for _, kind, slug in todo])
 
     new = defaultdict(list)            # company key -> [(kind, slug, listings)]
@@ -737,11 +763,20 @@ def suggest_boards(mode="write"):
 
     missed = 0
     if mode == "prs":
-        missed = _open_board_prs(new, files, names, links, notes, today)
+        missed = _open_board_prs(new, files, names, links, notes, today, why)
     else:
         for stem, data in files.values():
             ats.save_found(stem, data)
+            polled |= {(b["kind"], b["slug"].lower()) for b in data["boards"]}
     ats.save_notes(notes)
+
+    # Drop queued boards that are now polled or offered in a pull request.
+    done = polled | {_tag_board(tag) for tag in notes["proposed"]}
+    left = {tag: q for tag, q in queue.items() if _tag_board(tag) not in done}
+    if left != queue:
+        ats.save_queue(left)
+        print(f"  board_queue.json: {len(queue) - len(left)} done,"
+              f" {len(left)} still queued")
     return missed
 
 
@@ -758,10 +793,19 @@ def _md(text):
     return str(text or "").replace("[", "(").replace("]", ")").strip()
 
 
-def _pr_body(company, found_boards, links):
-    lines = [f"Simplify links {company}'s analyst internships to "
-             f"{'a board' if len(found_boards) == 1 else 'boards'} the watcher"
-             f" doesn't poll yet.", "",
+def _pr_body(company, found_boards, links, why=None):
+    why = why or {}
+    reasons = [why[(kind, slug.lower())] for kind, slug, _ in found_boards
+               if (kind, slug.lower()) in why]
+    fed = any(links[(kind, slug.lower())] for kind, slug, _ in found_boards)
+    if reasons and not fed:
+        intro = (f"{company} was queued for review in board_queue.json: "
+                 f"{reasons[0]}")
+    else:
+        intro = (f"Simplify links {company}'s analyst internships to "
+                 f"{'a board' if len(found_boards) == 1 else 'boards'} the"
+                 f" watcher doesn't poll yet.")
+    lines = [intro, "",
              "| Board | Open roles | Pass your filters now |", "|---|---|---|"]
     hits = []
     for kind, slug, jobs in found_boards:
@@ -777,17 +821,18 @@ def _pr_body(company, found_boards, links):
                          + (f" ({where})" if where else ""))
         if len(hits) > 10:
             lines.append(f"- and {len(hits) - 10} more")
-    lines += ["", "Feed listings that link here:"]
-    for kind, slug, _ in found_boards:
-        for j in links[(kind, slug.lower())]:
-            lines.append(f"- [{_md(j.get('title'))}]({j.get('url')})")
+    if fed:
+        lines += ["", "Feed listings that link here:"]
+        for kind, slug, _ in found_boards:
+            for j in links[(kind, slug.lower())]:
+                lines.append(f"- [{_md(j.get('title'))}]({j.get('url')})")
     lines += ["", "Merge to start polling on the next run. Closing declines it:"
               " board_notes.json records this pull request, so the board isn't"
               " proposed again."]
     return "\n".join(lines)
 
 
-def _open_board_prs(new, files, names, links, notes, today):
+def _open_board_prs(new, files, names, links, notes, today, why=None):
     """One branch and pull request per company, each adding or updating that
     company's file in boards/. Expects a clean checkout of the base branch,
     git push access, and an authenticated gh; leaves the base checked out. A
@@ -809,7 +854,7 @@ def _open_board_prs(new, files, names, links, notes, today):
             pushed = True
             url = _run("gh", "pr", "create", "--base", base, "--head", branch,
                        "--title", f"Poll {company}'s {noun}", "--body-file", "-",
-                       stdin=_pr_body(company, new[key], links))
+                       stdin=_pr_body(company, new[key], links, why))
         except RuntimeError as e:
             print(f"  WARN: no pull request for {company}: {e}", file=sys.stderr)
         finally:

@@ -260,6 +260,33 @@ company's file to stop polling it.
 Without `--open-prs`, `--suggest-boards` writes new boards to `boards/`
 directly, for running by hand.
 
+### Queued boards
+
+Boards can also be picked by hand, for companies the feeds haven't linked to
+an analyst internship yet. Add them to `board_queue.json`, keyed like
+`proposed`, with the company name the feeds use and a line on why:
+
+```json
+{
+ "ashby/1password": {
+  "company": "1Password",
+  "why": "Tech & AI. Recent posting on this board: Data Intern (Remote in USA)",
+  "queued": "2026-12-14"
+ }
+}
+```
+
+`--suggest-boards` treats each queued board like one a feed linked to: it's
+fetched once to check it responds, then gets its own pull request whose
+description gives the reason. Merge the ones you want and close the rest;
+either way the board is recorded in `proposed` and leaves the queue. A board
+that fails stays queued and is tried again after `RETRY_FAILED_DAYS`. Up to
+`QUEUE_PER_RUN` (40) queued companies are taken per run, so a long queue opens
+its pull requests over a few runs.
+
+A change to `board_queue.json` that lands on `main` starts the **find
+boards** workflow straight away, so the pull requests don't wait for Friday.
+
 Feeds are `FEEDS` in `job_bot.py` and `REPOS` in `jobright.py`. Any repo
 using the same JSON schema or README table works.
 

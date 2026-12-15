@@ -482,9 +482,14 @@ def company_names(companies=None):
 # ("proposed", kept after merging or closing so a declined board isn't
 # offered again), boards that didn't respond ("failed"), and companies whose
 # links point somewhere this module can't poll ("unsupported").
+#
+# board_queue.json holds boards picked by hand, or by an assistant, for review:
+# --suggest-boards treats each like a board a feed linked to, so with
+# --open-prs every queued company gets its own pull request.
 # ---------------------------------------------------------------------------
 FOUND_DIR = Path(__file__).parent / "boards"
 NOTES_FILE = Path(__file__).parent / "board_notes.json"
+QUEUE_FILE = Path(__file__).parent / "board_queue.json"
 
 # Found boards' names, by whole slug rather than _NAMES's tenant: one Workday
 # tenant can host several companies' sites (relx is Elsevier and LexisNexis).
@@ -527,6 +532,17 @@ def load_notes():
 
 def save_notes(data):
     NOTES_FILE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
+
+
+def load_queue():
+    """board_queue.json: {"kind/slug": {"company", "why", "queued"}}, or {}."""
+    data = _read_json(QUEUE_FILE)
+    return {tag: v for tag, v in data.items() if isinstance(v, dict)} \
+        if isinstance(data, dict) else {}
+
+
+def save_queue(data):
+    QUEUE_FILE.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
 
 
 def board_url(kind, slug):
