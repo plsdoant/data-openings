@@ -1,8 +1,8 @@
 {
-"generated_at": 1797695469,
+"generated_at": 1797709553,
 "scanned": {
 "feeds": 18460,
-"ats": 82586,
+"ats": 73195,
 "boards": 1009
 },
 "companies_polled": [
@@ -962,25 +962,6 @@
 ],
 "jobs": [
 {
-"id": "wd-statestreet-R-800658",
-"title": "State Street Investment Management - Index Strategy Analyst - 2027 Summer Internship",
-"company": "State Street",
-"locations": [
-"BOSTON"
-],
-"terms": [],
-"url": "https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/BOSTON/State-Street-Investment-Management---Index-Strategy-Analyst---2027-Summer-Internship_R-800658",
-"posted": 1797695247,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
 "id": "a01b6daa-fc16-4e66-891f-ca5ed57862c4",
 "title": "Data Engineer Intern - Fleet Data, Self-Driving",
 "company": "Tesla",
@@ -1002,6 +983,44 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Tesla"
+},
+{
+"id": "jr-6b26bc73b389ac6326ac6007",
+"title": "Intern - Data Analytics",
+"company": "Sunoco LP",
+"locations": [
+"Dallas, TX, United States"
+],
+"terms": [],
+"url": "https://jobright.ai/jobs/info/6b26bc73b389ac6326ac6007",
+"posted": 1797638400,
+"updated": 0,
+"first_seen": 1797709553,
+"source": "jobright",
+"board": null,
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "jr-6b26bc6f6b78cb638370a683",
+"title": "Intern - Data Analytics / UNB",
+"company": "Sunoco LP",
+"locations": [
+"Dallas, TX, United States"
+],
+"terms": [],
+"url": "https://jobright.ai/jobs/info/6b26bc6f6b78cb638370a683",
+"posted": 1797638400,
+"updated": 0,
+"first_seen": 1797709553,
+"source": "jobright",
+"board": null,
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
 },
 {
 "id": "jr-6ad14671ae21edea94fd5047",
@@ -1042,7 +1061,7 @@
 "company_url": null
 },
 {
-"id": "jr-1477566174576750210",
+"id": "jr-6213834591730871385",
 "title": "[Data Science Intern [Summer 2027]](https://jobright.ai/jobs/info/6aee6b06d20350c7a507d25b?utm_campaign=1066&utm_source=git)",
 "company": "Zoox",
 "locations": [
@@ -1052,7 +1071,7 @@
 "url": "",
 "posted": 1797638400,
 "updated": 0,
-"first_seen": 1797695469,
+"first_seen": 1797709553,
 "source": "jobright",
 "board": null,
 "category": null,
@@ -1123,6 +1142,82 @@
 "company_url": "https://simplify.jobs/c/Burford-Capital"
 },
 {
+"id": "wd-gaig-R10015",
+"title": "Technical Analyst Intern - Summer 2027",
+"company": "Great American Insurance Company",
+"locations": [
+"Cincinnati, OH (USA)"
+],
+"terms": [],
+"url": "https://gaig.wd1.myworkdayjobs.com/en-US/GAIG_External/job/Cincinnati-OH-USA/Technical-Analyst-Intern---Summer-2027_R10015",
+"posted": 1797623052,
+"updated": 0,
+"first_seen": 1797636881,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-cccis-0015098",
+"title": "R&D & Data Science Internship Spring 2027",
+"company": "CCC Intelligent Solutions",
+"locations": [
+"Chicago (Green St), IL"
+],
+"terms": [],
+"url": "https://cccis.wd1.myworkdayjobs.com/en-US/broadbean_external/job/Chicago-Green-St-IL/R-D---Data-Science-Internship-Spring-2027_0015098",
+"posted": 1797623019,
+"updated": 0,
+"first_seen": 1797636881,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-biibhr-REQ24750",
+"title": "Intern, Real World Data Analytics",
+"company": "Biogen",
+"locations": [
+"Remote, USA"
+],
+"terms": [],
+"url": "https://biibhr.wd3.myworkdayjobs.com/en-US/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
+"posted": 1797623009,
+"updated": 0,
+"first_seen": 1797622996,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-elevancehealth-JR208613",
+"title": "Data Analytics Intern- Summer 2027",
+"company": "Elevance Health",
+"locations": [
+"IN-INDIANAPOLIS, 220 VIRGINIA AVE"
+],
+"terms": [],
+"url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/ELV-ET/job/IN-INDIANAPOLIS-220-VIRGINIA-AVE/Data-Analytics-Intern--Summer-2027_JR208613",
+"posted": 1797622955,
+"updated": 0,
+"first_seen": 1797622996,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "f60e2f00-5b07-427a-8810-4ffc0b4eaade",
 "title": "AI Data Scientist Intern",
 "company": "Tanium",
@@ -1190,120 +1285,6 @@
 "PhD"
 ],
 "company_url": "https://simplify.jobs/c/GM-Financial"
-},
-{
-"id": "wd-gaig-R10015",
-"title": "Technical Analyst Intern - Summer 2027",
-"company": "Great American Insurance Company",
-"locations": [
-"Cincinnati, OH (USA)"
-],
-"terms": [],
-"url": "https://gaig.wd1.myworkdayjobs.com/en-US/GAIG_External/job/Cincinnati-OH-USA/Technical-Analyst-Intern---Summer-2027_R10015",
-"posted": 1797608964,
-"updated": 0,
-"first_seen": 1797636881,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-cccis-0015098",
-"title": "R&D & Data Science Internship Spring 2027",
-"company": "CCC Intelligent Solutions",
-"locations": [
-"Chicago (Green St), IL"
-],
-"terms": [],
-"url": "https://cccis.wd1.myworkdayjobs.com/en-US/broadbean_external/job/Chicago-Green-St-IL/R-D---Data-Science-Internship-Spring-2027_0015098",
-"posted": 1797608926,
-"updated": 0,
-"first_seen": 1797636881,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-biibhr-REQ24750",
-"title": "Intern, Real World Data Analytics",
-"company": "Biogen",
-"locations": [
-"Remote, USA"
-],
-"terms": [],
-"url": "https://biibhr.wd3.myworkdayjobs.com/en-US/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
-"posted": 1797608916,
-"updated": 0,
-"first_seen": 1797622996,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-amfam-R39510",
-"title": "Enterprise Data Intern",
-"company": "American Family",
-"locations": [
-"WI Madison"
-],
-"terms": [],
-"url": "https://amfam.wd1.myworkdayjobs.com/en-US/AmFamGroupInternCareers/job/WI-Madison/Enterprise-Data-Intern_R39510-1",
-"posted": 1797608855,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-dow-R2069169",
-"title": "Local College Co-op: Infrastructure Mapping & Data Quality (Michigan Operations)",
-"company": "Dow",
-"locations": [
-"Midland (MI, USA)"
-],
-"terms": [],
-"url": "https://dow.wd1.myworkdayjobs.com/en-US/ExternalCareers/job/Midland-MI-USA/Local-College-Co-op--Infrastructure-Mapping---Data-Quality--Michigan-Operations-_R2069169",
-"posted": 1797608841,
-"updated": 0,
-"first_seen": 1797622996,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-elevancehealth-JR208613",
-"title": "Data Analytics Intern- Summer 2027",
-"company": "Elevance Health",
-"locations": [
-"IN-INDIANAPOLIS, 220 VIRGINIA AVE"
-],
-"terms": [],
-"url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/ELV-ET/job/IN-INDIANAPOLIS-220-VIRGINIA-AVE/Data-Analytics-Intern--Summer-2027_JR208613",
-"posted": 1797608822,
-"updated": 0,
-"first_seen": 1797622996,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "ab8ca9fd-72c4-49c4-a7a7-ba613d25b7f4",
@@ -1751,6 +1732,31 @@
 "company_url": "https://simplify.jobs/c/CSL"
 },
 {
+"id": "80b16f05-f7a0-4218-9cf4-25454ea7a29b",
+"title": "Enterprise Data Intern - Enablement, Service & Support",
+"company": "American Family Insurance Group",
+"locations": [
+"Madison, WI"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://amfam.wd1.myworkdayjobs.com/AmFamGroupInternCareers/job/WI-Madison/Enterprise-Data-Intern_R39527-1",
+"posted": 1797552000,
+"updated": 1797635523,
+"first_seen": 1797709553,
+"source": "simplify",
+"board": null,
+"category": "AI/ML/Data",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's",
+"Master's",
+"PhD"
+],
+"company_url": "https://simplify.jobs/c/American-Family-Insurance-Group"
+},
+{
 "id": "2c6af738-52c0-4ce6-9e9e-2fa011000f02",
 "title": "Data & Analytics Intern",
 "company": "Santander",
@@ -2173,14 +2179,14 @@
 "company_url": null
 },
 {
-"id": "jr-6a95e9704c22023a07936ddf",
+"id": "jr-6afda979806cd61967ea4b78",
 "title": "Information Systems, IT, Data Science Intern - Summer 2027",
 "company": "Honeywell Aerospace",
 "locations": [
-"Remote — United States"
+"United States"
 ],
 "terms": [],
-"url": "https://jobright.ai/jobs/info/6a95e9704c22023a07936ddf",
+"url": "https://jobright.ai/jobs/info/6afda979806cd61967ea4b78",
 "posted": 1797552000,
 "updated": 0,
 "first_seen": 1797622996,
@@ -2315,6 +2321,44 @@
 "company_url": "https://simplify.jobs/c/Honeywell"
 },
 {
+"id": "wd-aaaie-R7999",
+"title": "Insurance Product Analyst Intern",
+"company": "CSAA Insurance Group",
+"locations": [
+"Arizona - Home Teleworkers"
+],
+"terms": [],
+"url": "https://aaaie.wd1.myworkdayjobs.com/en-US/CSAACareers2/job/Arizona---Home-Teleworkers/Insurance-Product-Analyst-Intern_R7999",
+"posted": 1797536630,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-humana-R-437906",
+"title": "Supply Chain & Business Intelligence Intern - Summer 2027",
+"company": "Humana",
+"locations": [
+"Remote Ohio"
+],
+"terms": [],
+"url": "https://humana.wd5.myworkdayjobs.com/en-US/Humana_External_Career_Site/job/Remote-Ohio/Supply-Chain---Business-Intelligence-Intern---Summer-2027_R-437906",
+"posted": 1797536557,
+"updated": 0,
+"first_seen": 1797531725,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "8a5da3a8-9d5d-4f5b-8bd3-fdfafdd0bc9b",
 "title": "Data Analyst Intern",
 "company": "Paccar",
@@ -2337,63 +2381,6 @@
 "Master's"
 ],
 "company_url": "https://simplify.jobs/c/Paccar"
-},
-{
-"id": "wd-aaaie-R7999",
-"title": "Insurance Product Analyst Intern",
-"company": "CSAA Insurance Group",
-"locations": [
-"Arizona - Home Teleworkers"
-],
-"terms": [],
-"url": "https://aaaie.wd1.myworkdayjobs.com/en-US/CSAACareers2/job/Arizona---Home-Teleworkers/Insurance-Product-Analyst-Intern_R7999",
-"posted": 1797522540,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-statestreet-R-802496",
-"title": "State Street Product Team - Data Intelligence - Summer Internship 2027",
-"company": "State Street",
-"locations": [
-"Boston, Massachusetts"
-],
-"terms": [],
-"url": "https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/Boston-Massachusetts/State-Street-Product-Team---Data-Intelligence---Summer-Internship-2027_R-802496",
-"posted": 1797522447,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-humana-R-437906",
-"title": "Supply Chain & Business Intelligence Intern - Summer 2027",
-"company": "Humana",
-"locations": [
-"Remote Ohio"
-],
-"terms": [],
-"url": "https://humana.wd5.myworkdayjobs.com/en-US/Humana_External_Career_Site/job/Remote-Ohio/Supply-Chain---Business-Intelligence-Intern---Summer-2027_R-437906",
-"posted": 1797522423,
-"updated": 0,
-"first_seen": 1797531725,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "85a11d36-c013-4c97-9f76-c2b12553f741",
@@ -2525,6 +2512,29 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/WPS-Health-Solutions"
+},
+{
+"id": "99ee61c9-6bf3-47a5-a1ce-f0f25ae64639",
+"title": "Product Intern - Data Intelligence",
+"company": "State Street",
+"locations": [
+"Boston, MA"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://statestreet.wd1.myworkdayjobs.com/Global/job/Boston-Massachusetts/State-Street-Product-Team---Data-Intelligence---Summer-Internship-2027_R-802496",
+"posted": 1797465600,
+"updated": 1797527938,
+"first_seen": 1797709553,
+"source": "simplify",
+"board": null,
+"category": "Product",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's"
+],
+"company_url": "https://simplify.jobs/c/State-Street"
 },
 {
 "id": "6e0ee736-d65b-4efb-8487-9903d51aed2f",
@@ -2746,36 +2756,17 @@
 "company_url": null
 },
 {
-"id": "jr-6b24121e79cb96bfd8bf010e",
-"title": "Technical Analyst Intern",
-"company": "HCA Healthcare",
+"id": "jr-6b25a5058adab3bec560b0d1",
+"title": "Enterprise Data Intern",
+"company": "American Family Insurance",
 "locations": [
-"Largo, FL, United States"
+"Madison, WI, United States"
 ],
 "terms": [],
-"url": "https://jobright.ai/jobs/info/6b24121e79cb96bfd8bf010e",
+"url": "https://jobright.ai/jobs/info/6b25a5058adab3bec560b0d1",
 "posted": 1797465600,
 "updated": 0,
-"first_seen": 1797546555,
-"source": "jobright",
-"board": null,
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "jr-6b23287fd650a1260a42b2c0",
-"title": "Data Scientist",
-"company": "Amazon",
-"locations": [
-"Seattle, WA, United States"
-],
-"terms": [],
-"url": "https://jobright.ai/jobs/info/6b23287fd650a1260a42b2c0",
-"posted": 1797465600,
-"updated": 0,
-"first_seen": 1797486096,
+"first_seen": 1797709553,
 "source": "jobright",
 "board": null,
 "category": null,
@@ -2869,6 +2860,120 @@
 "company_url": "https://simplify.jobs/c/BarracudaNetworks"
 },
 {
+"id": "wd-rideuta-26-820",
+"title": "Data Reporting and Analytics Intern",
+"company": "UTA",
+"locations": [
+"Salt Lake City, UT"
+],
+"terms": [],
+"url": "https://rideuta.wd12.myworkdayjobs.com/en-US/uta/job/Salt-Lake-City-UT/Data-Reporting-and-Analytics-Intern_26-820",
+"posted": 1797450340,
+"updated": 0,
+"first_seen": 1797465646,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-marmon-JR0000047462",
+"title": "ERP Data Reporting Intern",
+"company": "Marmon Holdings",
+"locations": [
+"Chicago, IL"
+],
+"terms": [],
+"url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/ERP-Data-Reporting-Intern_JR0000047462-1",
+"posted": 1797450275,
+"updated": 0,
+"first_seen": 1796749811,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-roche-202612-132040",
+"title": "2027 Summer Intern - Computational Sciences Center of Excellence (CsCOE) - Analytics and Workflows (A&W)",
+"company": "Genentech",
+"locations": [
+"South San Francisco"
+],
+"terms": [],
+"url": "https://roche.wd3.myworkdayjobs.com/en-US/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME-2027-Summer-Intern---Computational-Sciences-Center-of-Excellence--CsCOE----Analytics-and-Workflows--A-W-_202612-132040",
+"posted": 1797450246,
+"updated": 0,
+"first_seen": 1797465646,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-roche-202612-132043",
+"title": "2027 Summer Intern - Data and Digital Catalysts",
+"company": "Genentech",
+"locations": [
+"South San Francisco"
+],
+"terms": [],
+"url": "https://roche.wd3.myworkdayjobs.com/en-US/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME-2027-Summer-Intern---Data-and-Digital-Catalysts_202612-132043",
+"posted": 1797450246,
+"updated": 0,
+"first_seen": 1797465646,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-asml-J-00361796",
+"title": "Internship - Data Science & Computer Vision",
+"company": "ASML",
+"locations": [
+"San Diego, CA, USA"
+],
+"terms": [],
+"url": "https://asml.wd3.myworkdayjobs.com/en-US/asmlext1/job/San-Diego-CA-USA/Internship---Data-Science---Computer-Vision_J-00361796",
+"posted": 1797450204,
+"updated": 0,
+"first_seen": 1797465646,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-target-R0000450965",
+"title": "Inventory Analyst Intern - Minneapolis, MN (Starting Summer, 2027)",
+"company": "Target",
+"locations": [
+"1000 Nicollet Mall, Minneapolis,MN 55403-2542"
+],
+"terms": [],
+"url": "https://target.wd5.myworkdayjobs.com/en-US/targetcareers/job/1000-Nicollet-Mall-MinneapolisMN-55403-2542/Inventory-Analyst-Intern---Minneapolis--MN--Starting-Summer--2027-_R0000450965",
+"posted": 1797450142,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "45da6521-aa8f-45c9-9b7b-488927638d7f",
 "title": "Summer Intern - Data Analytics & Digital Products",
 "company": "Port Authority NY NJ",
@@ -2906,196 +3011,6 @@
 "first_seen": 1797465646,
 "source": "ats",
 "board": "SmartRecruiters",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-rideuta-26-820",
-"title": "Data Reporting and Analytics Intern",
-"company": "UTA",
-"locations": [
-"Salt Lake City, UT"
-],
-"terms": [],
-"url": "https://rideuta.wd12.myworkdayjobs.com/en-US/uta/job/Salt-Lake-City-UT/Data-Reporting-and-Analytics-Intern_26-820",
-"posted": 1797436255,
-"updated": 0,
-"first_seen": 1797465646,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-marmon-JR0000047462",
-"title": "ERP Data Reporting Intern",
-"company": "Marmon Holdings",
-"locations": [
-"Chicago, IL"
-],
-"terms": [],
-"url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/ERP-Data-Reporting-Intern_JR0000047462-1",
-"posted": 1797436187,
-"updated": 0,
-"first_seen": 1796749811,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-roche-202612-132040",
-"title": "2027 Summer Intern - Computational Sciences Center of Excellence (CsCOE) - Analytics and Workflows (A&W)",
-"company": "Genentech",
-"locations": [
-"South San Francisco"
-],
-"terms": [],
-"url": "https://roche.wd3.myworkdayjobs.com/en-US/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME-2027-Summer-Intern---Computational-Sciences-Center-of-Excellence--CsCOE----Analytics-and-Workflows--A-W-_202612-132040",
-"posted": 1797436157,
-"updated": 0,
-"first_seen": 1797465646,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-roche-202612-132043",
-"title": "2027 Summer Intern - Data and Digital Catalysts",
-"company": "Genentech",
-"locations": [
-"South San Francisco"
-],
-"terms": [],
-"url": "https://roche.wd3.myworkdayjobs.com/en-US/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME-2027-Summer-Intern---Data-and-Digital-Catalysts_202612-132043",
-"posted": 1797436157,
-"updated": 0,
-"first_seen": 1797465646,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-asml-J-00361796",
-"title": "Internship - Data Science & Computer Vision",
-"company": "ASML",
-"locations": [
-"San Diego, CA, USA"
-],
-"terms": [],
-"url": "https://asml.wd3.myworkdayjobs.com/en-US/asmlext1/job/San-Diego-CA-USA/Internship---Data-Science---Computer-Vision_J-00361796",
-"posted": 1797436106,
-"updated": 0,
-"first_seen": 1797465646,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-fis-JR0310464",
-"title": "Intern, MBA Financial Analyst, FIS University Program",
-"company": "FIS",
-"locations": [
-"US FL JAX 347"
-],
-"terms": [],
-"url": "https://fis.wd5.myworkdayjobs.com/en-US/SearchJobs/job/US-FL-JAX-347/Intern--MBA-Financial-Analyst--FIS-University-Program_JR0310464",
-"posted": 1797436058,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-amfam-R39401",
-"title": "Internal Data and Analytics Audit Intern - Summer 2027",
-"company": "American Family",
-"locations": [
-"WI Madison"
-],
-"terms": [],
-"url": "https://amfam.wd1.myworkdayjobs.com/en-US/AmFamGroupInternCareers/job/WI-Madison/Internal-Data-and-Analytics-Intern---Summer-2027_R39401",
-"posted": 1797436055,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-statestreet-R-801091",
-"title": "Cyber Security Operations Center Analyst, Full-time Internship (Jan - June 2027)",
-"company": "State Street",
-"locations": [
-"Quincy, Massachusetts"
-],
-"terms": [],
-"url": "https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/Quincy-Massachusetts/Cyber-Security-Operations-Center-Analyst--Full-time-Internship--Jan---June-2027-_R-801091",
-"posted": 1797436047,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-statestreet-R-801274",
-"title": "Data Engineering & Product, Technology Intern - Full-time Internship (Jan - June 2027)",
-"company": "State Street",
-"locations": [
-"Boston, Massachusetts"
-],
-"terms": [],
-"url": "https://statestreet.wd1.myworkdayjobs.com/en-US/Global/job/Boston-Massachusetts/Data-Engineering---Product--Technology-Intern---Full-time-Internship--Jan---June-2027-_R-801274",
-"posted": 1797436047,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-target-R0000450965",
-"title": "Inventory Analyst Intern - Minneapolis, MN (Starting Summer, 2027)",
-"company": "Target",
-"locations": [
-"1000 Nicollet Mall, Minneapolis,MN 55403-2542"
-],
-"terms": [],
-"url": "https://target.wd5.myworkdayjobs.com/en-US/targetcareers/job/1000-Nicollet-Mall-MinneapolisMN-55403-2542/Inventory-Analyst-Intern---Minneapolis--MN--Starting-Summer--2027-_R0000450965",
-"posted": 1797436009,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
 "category": null,
 "sponsorship": null,
 "degrees": [],
@@ -3241,6 +3156,158 @@
 "company_url": "https://simplify.jobs/c/Metropolitan-Transportation-Authority"
 },
 {
+"id": "wd-sterlingmets-R1508",
+"title": "Intern, Data Science",
+"company": "New York Mets",
+"locations": [
+"Citi Field – Queens, New York"
+],
+"terms": [],
+"url": "https://sterlingmets.wd5.myworkdayjobs.com/en-US/Mets/job/Citi-Field--Queens-New-York/Intern--Data-Science_R1508",
+"posted": 1797363890,
+"updated": 0,
+"first_seen": 1797375508,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-moog-R-26-21766",
+"title": "Intern, IT Computer Science - Data Analytics",
+"company": "Moog",
+"locations": [
+"Buffalo, NY"
+],
+"terms": [],
+"url": "https://moog.wd5.myworkdayjobs.com/en-US/moog_external_career_site/job/Buffalo-NY/Intern--IT-Computer-Science---Data-Analytics_R-26-21766",
+"posted": 1797363882,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-roche-202612-131986",
+"title": " 2027 Summer Intern - AI Biology & Translation, Data Science & Statistics",
+"company": "Genentech",
+"locations": [
+"South San Francisco"
+],
+"terms": [],
+"url": "https://roche.wd3.myworkdayjobs.com/en-US/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME--2027-Summer-Intern---AI-Biology---Translation--Data-Science---Statistics_202612-131986",
+"posted": 1797363847,
+"updated": 0,
+"first_seen": 1797375508,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-asml-J-00361195",
+"title": "Internship - Diagnostics and Data Intelligence",
+"company": "ASML",
+"locations": [
+"Austin, TX, USA"
+],
+"terms": [],
+"url": "https://asml.wd3.myworkdayjobs.com/en-US/asmlext1/job/Austin-TX-USA/Internship---Diagnostics-and-Data-Intelligence_J-00361195",
+"posted": 1797363805,
+"updated": 0,
+"first_seen": 1797403716,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-asml-J-00358071",
+"title": "Internship - Finance Analyst",
+"company": "ASML",
+"locations": [
+"Wilton, CT, USA"
+],
+"terms": [],
+"url": "https://asml.wd3.myworkdayjobs.com/en-US/asmlext1/job/Wilton-CT-USA/Internship---Finance-Analyst_J-00358071",
+"posted": 1797363805,
+"updated": 0,
+"first_seen": 1797375508,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-radiancetech-HR102439",
+"title": "2027 Modeling, Analytics, & Simulation Sciences (MASS) Engineer Intern",
+"company": "Radiance Technologies",
+"locations": [
+"Beavercreek, OH"
+],
+"terms": [],
+"url": "https://radiancetech.wd12.myworkdayjobs.com/en-US/Radiance_External/job/Beavercreek-OH/XMLNAME-2027-Modeling--Analytics----Simulation-Sciences--MASS--Engineer-Intern_HR102439",
+"posted": 1797363787,
+"updated": 0,
+"first_seen": 1797375508,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-qtsdatacenters-R2026-2724",
+"title": "Summer 2027 Internship: Utility Engagement Analyst",
+"company": "QTS",
+"locations": [
+"US GA Atlanta Metro 1 DC1"
+],
+"terms": [],
+"url": "https://qtsdatacenters.wd5.myworkdayjobs.com/en-US/qts/job/US-GA-Atlanta-Metro-1-DC1/Summer-2027-Internship--Utility-Engagement-Analyst_R2026-2724",
+"posted": 1797363782,
+"updated": 0,
+"first_seen": 1797709553,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-intel-JR0290044",
+"title": "Agentic AI - Data Science & Analytics (Graduate Intern)",
+"company": "Intel",
+"locations": [
+"US, Oregon, Hillsboro"
+],
+"terms": [],
+"url": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/US-Oregon-Hillsboro/Agentic-AI---Data-Science---Analytics--Graduate-Intern-_JR0290044",
+"posted": 1797363743,
+"updated": 0,
+"first_seen": 1797403716,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "a89f9547-cc00-46e5-8834-dc05a3cd9ac1",
 "title": "Data Science & Engineering Intern - Market Planning & Operations",
 "company": "Corcept Therapeutics",
@@ -3286,196 +3353,6 @@
 "Master's"
 ],
 "company_url": "https://simplify.jobs/c/Lands-End"
-},
-{
-"id": "wd-sterlingmets-R1508",
-"title": "Intern, Data Science",
-"company": "New York Mets",
-"locations": [
-"Citi Field – Queens, New York"
-],
-"terms": [],
-"url": "https://sterlingmets.wd5.myworkdayjobs.com/en-US/Mets/job/Citi-Field--Queens-New-York/Intern--Data-Science_R1508",
-"posted": 1797349803,
-"updated": 0,
-"first_seen": 1797375508,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-moog-R-26-21766",
-"title": "Intern, IT Computer Science - Data Analytics",
-"company": "Moog",
-"locations": [
-"Buffalo, NY"
-],
-"terms": [],
-"url": "https://moog.wd5.myworkdayjobs.com/en-US/moog_external_career_site/job/Buffalo-NY/Intern--IT-Computer-Science---Data-Analytics_R-26-21766",
-"posted": 1797349796,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-roche-202612-131986",
-"title": " 2027 Summer Intern - AI Biology & Translation, Data Science & Statistics",
-"company": "Genentech",
-"locations": [
-"South San Francisco"
-],
-"terms": [],
-"url": "https://roche.wd3.myworkdayjobs.com/en-US/ROG-A2O-GENE/job/South-San-Francisco/XMLNAME--2027-Summer-Intern---AI-Biology---Translation--Data-Science---Statistics_202612-131986",
-"posted": 1797349757,
-"updated": 0,
-"first_seen": 1797375508,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-bloomenergy-JR-25272",
-"title": "Sales Development Analyst Intern",
-"company": "Bloom Energy",
-"locations": [
-"San Jose, California"
-],
-"terms": [],
-"url": "https://bloomenergy.wd1.myworkdayjobs.com/en-US/bloomenergycareers/job/San-Jose-California/Sales-Development-Analyst-Intern_JR-25272",
-"posted": 1797349717,
-"updated": 0,
-"first_seen": 1797636881,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-barclays-JR-0000137789",
-"title": "Banking Analyst Summer Internship Program 2028 Houston",
-"company": "Barclays",
-"locations": [
-"Houston, 609 Main Street"
-],
-"terms": [],
-"url": "https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays/job/Houston-609-Main-Street/Banking-Analyst-Summer-Internship-Program-2028-Houston_JR-0000137789",
-"posted": 1797349715,
-"updated": 0,
-"first_seen": 1797375508,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-asml-J-00361195",
-"title": "Internship - Diagnostics and Data Intelligence",
-"company": "ASML",
-"locations": [
-"Austin, TX, USA"
-],
-"terms": [],
-"url": "https://asml.wd3.myworkdayjobs.com/en-US/asmlext1/job/Austin-TX-USA/Internship---Diagnostics-and-Data-Intelligence_J-00361195",
-"posted": 1797349706,
-"updated": 0,
-"first_seen": 1797403716,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-asml-J-00358071",
-"title": "Internship - Finance Analyst",
-"company": "ASML",
-"locations": [
-"Wilton, CT, USA"
-],
-"terms": [],
-"url": "https://asml.wd3.myworkdayjobs.com/en-US/asmlext1/job/Wilton-CT-USA/Internship---Finance-Analyst_J-00358071",
-"posted": 1797349706,
-"updated": 0,
-"first_seen": 1797375508,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-radiancetech-HR102439",
-"title": "2027 Modeling, Analytics, & Simulation Sciences (MASS) Engineer Intern",
-"company": "Radiance Technologies",
-"locations": [
-"Beavercreek, OH"
-],
-"terms": [],
-"url": "https://radiancetech.wd12.myworkdayjobs.com/en-US/Radiance_External/job/Beavercreek-OH/XMLNAME-2027-Modeling--Analytics----Simulation-Sciences--MASS--Engineer-Intern_HR102439",
-"posted": 1797349678,
-"updated": 0,
-"first_seen": 1797375508,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-fanniemae-JR2815",
-"title": "Campus – Data Science Intern (Analytics & Modeling Program)",
-"company": "Fannie Mae",
-"locations": [
-"Washington, DC"
-],
-"terms": [],
-"url": "https://fanniemae.wd1.myworkdayjobs.com/en-US/FannieMaeCareers/job/Washington-DC/Campus---Data-Science-Intern--Analytics---Modeling-Program-_JR2815",
-"posted": 1797349657,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-intel-JR0290044",
-"title": "Agentic AI - Data Science & Analytics (Graduate Intern)",
-"company": "Intel",
-"locations": [
-"US, Oregon, Hillsboro"
-],
-"terms": [],
-"url": "https://intel.wd1.myworkdayjobs.com/en-US/External/job/US-Oregon-Hillsboro/Agentic-AI---Data-Science---Analytics--Graduate-Intern-_JR0290044",
-"posted": 1797349608,
-"updated": 0,
-"first_seen": 1797403716,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "sr-RedBull-744000167090889",
@@ -3762,6 +3639,44 @@
 "company_url": "https://simplify.jobs/c/Farm-Credit-Bank-Of-Texas"
 },
 {
+"id": "wd-gafsgi-26427",
+"title": "HR Analytics & Workforce Planning Intern",
+"company": "GAF",
+"locations": [
+"Parsippany, NJ"
+],
+"terms": [],
+"url": "https://gafsgi.wd5.myworkdayjobs.com/en-US/GAF_Careers/job/Parsippany-NJ/Human-Resources-Intern_26427",
+"posted": 1797277442,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-crowe-R-71041",
+"title": "Data Analytics Developer Intern",
+"company": "Crowe",
+"locations": [
+"Chicago IL USA"
+],
+"terms": [],
+"url": "https://crowe.wd12.myworkdayjobs.com/en-US/external_careers/job/Chicago-IL-USA/Data-Analytics-Developer-Intern_R-71041",
+"posted": 1797277385,
+"updated": 0,
+"first_seen": 1797268572,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "f318c7ae-005b-4286-a465-f34c659dde23",
 "title": "Data Analytics Intern",
 "company": "Panasonic Holdings",
@@ -3781,82 +3696,6 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Panasonic"
-},
-{
-"id": "wd-gafsgi-26427",
-"title": "HR Analytics & Workforce Planning Intern",
-"company": "GAF",
-"locations": [
-"Parsippany, NJ"
-],
-"terms": [],
-"url": "https://gafsgi.wd5.myworkdayjobs.com/en-US/GAF_Careers/job/Parsippany-NJ/Human-Resources-Intern_26427",
-"posted": 1797263353,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-bloomenergy-JR-26063",
-"title": "Procurement Data Analyst Intern",
-"company": "Bloom Energy",
-"locations": [
-"San Jose, California"
-],
-"terms": [],
-"url": "https://bloomenergy.wd1.myworkdayjobs.com/en-US/bloomenergycareers/job/San-Jose-California/Procurement-Data-Analyst-Intern_JR-26063-1",
-"posted": 1797263317,
-"updated": 0,
-"first_seen": 1797622996,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-crowe-R-71041",
-"title": "Data Analytics Developer Intern",
-"company": "Crowe",
-"locations": [
-"Chicago IL USA"
-],
-"terms": [],
-"url": "https://crowe.wd12.myworkdayjobs.com/en-US/external_careers/job/Chicago-IL-USA/Data-Analytics-Developer-Intern_R-71041",
-"posted": 1797263277,
-"updated": 0,
-"first_seen": 1797268572,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-freddiemac-JR17892",
-"title": "Software Engineering and Data Intern - Summer 2027",
-"company": "Freddie Mac",
-"locations": [
-"McLean, VA"
-],
-"terms": [],
-"url": "https://freddiemac.wd5.myworkdayjobs.com/en-US/External/job/McLean-VA/Software-Engineering-and-Data-Intern---Summer-2027_JR17892",
-"posted": 1797263257,
-"updated": 0,
-"first_seen": 1797403716,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "94646868-eec3-4ebb-96ab-f7d0410181da",
@@ -3975,6 +3814,30 @@
 "company_url": "https://simplify.jobs/c/Invenergy"
 },
 {
+"id": "7c0852a6-c318-4991-b967-971ce5d678b4",
+"title": "Software Engineering and Data Intern",
+"company": "Freddie Mac",
+"locations": [
+"McLean, VA"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://freddiemac.wd5.myworkdayjobs.com/External/job/McLean-VA/Software-Engineering-and-Data-Intern---Summer-2027_JR17892",
+"posted": 1797206400,
+"updated": 1797261671,
+"first_seen": 1797709553,
+"source": "simplify",
+"board": null,
+"category": "Software",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's",
+"Master's"
+],
+"company_url": "https://simplify.jobs/c/Freddie-Mac"
+},
+{
 "id": "366274e0-e64f-4640-aa6c-e415b2b75d05",
 "title": "Data Science Intern",
 "company": "Global Partners",
@@ -4062,6 +3925,35 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Baxter-International"
+},
+{
+"id": "00a4133b-56f0-4954-9ccf-f676b318c678",
+"title": "Procurement Data Analyst Intern",
+"company": "Bloom Energy",
+"locations": [
+"San Jose, CA"
+],
+"terms": [
+"Spring 2027",
+"Summer 2027",
+"Fall 2027",
+"Winter 2028",
+"Spring 2028",
+"Summer 2028"
+],
+"url": "https://bloomenergy.wd1.myworkdayjobs.com/bloomenergycareers/job/San-Jose-California/Procurement-Data-Analyst-Intern_JR-26063-1",
+"posted": 1797206400,
+"updated": 1797292261,
+"first_seen": 1797709553,
+"source": "simplify",
+"board": null,
+"category": "AI/ML/Data",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's",
+"Master's"
+],
+"company_url": "https://simplify.jobs/c/Bloom-Energy"
 },
 {
 "id": "a693592d-f4d2-458c-8493-e0f948817450",
@@ -4168,25 +4060,6 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Lawrence-Berkeley-National-Laboratory"
-},
-{
-"id": "wd-bloomenergy-JR-25478",
-"title": "Data Center Operations Intern (Business Operations and Strategy)",
-"company": "Bloom Energy",
-"locations": [
-"San Jose, California"
-],
-"terms": [],
-"url": "https://bloomenergy.wd1.myworkdayjobs.com/en-US/bloomenergycareers/job/San-Jose-California/Data-Center-Operations-Intern--Business-Operations-and-Strategy-_JR-25478",
-"posted": 1797004117,
-"updated": 0,
-"first_seen": 1797636881,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "d2611cb0-845a-4f2a-ba12-ca18c805cd48",
@@ -4536,6 +4409,120 @@
 "company_url": null
 },
 {
+"id": "wd-aero-R016848",
+"title": "2027 Signal Processing and RF Engineering Grad Intern",
+"company": "The Aerospace Corporation",
+"locations": [
+"El Segundo, CA"
+],
+"terms": [],
+"url": "https://aero.wd5.myworkdayjobs.com/en-US/external/job/El-Segundo-CA/XMLNAME-2027-Signal-Processing-and-RF-Engineering-Grad-Intern_R016848",
+"posted": 1796931932,
+"updated": 0,
+"first_seen": 1796945279,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-menasha-R16455",
+"title": "Supply Chain Analytics Intern",
+"company": "Menasha Corporation",
+"locations": [
+"Neenah, Wisconsin"
+],
+"terms": [],
+"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Supply-Chain-Analytics-Intern_R16455-1",
+"posted": 1796931879,
+"updated": 0,
+"first_seen": 1796945279,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-menasha-R16535",
+"title": "Data Analytics Intern",
+"company": "Menasha Corporation",
+"locations": [
+"Neenah, Wisconsin"
+],
+"terms": [],
+"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Data-Analytics-Intern_R16535",
+"posted": 1796931878,
+"updated": 0,
+"first_seen": 1796945279,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-menasha-R16500",
+"title": "Data Analyst Intern",
+"company": "Menasha Corporation",
+"locations": [
+"Neenah, Wisconsin"
+],
+"terms": [],
+"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Data-Analyst-Intern_R16500",
+"posted": 1796931878,
+"updated": 0,
+"first_seen": 1796945279,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-theirc-JR00004162",
+"title": "Asylum Program Data and Operations Intern (Unpaid)",
+"company": "International Rescue Committee",
+"locations": [
+"New York, NY RAI USA"
+],
+"terms": [],
+"url": "https://theirc.wd1.myworkdayjobs.com/en-US/External_Careers/job/New-York-NY-RAI-USA/Asylum-Program-Data-and-Operations-Intern--Unpaid-_JR00004162",
+"posted": 1796931864,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-entegris-REQ-14413",
+"title": "IT Digital Ops & Supply Chain Data Co-Op",
+"company": "Entegris",
+"locations": [
+"Round Rock, TX"
+],
+"terms": [],
+"url": "https://entegris.wd1.myworkdayjobs.com/en-US/entegriscareers/job/Round-Rock-TX/IT-Digital-Ops---Supply-Chain-Data-Co-Op_REQ-14413",
+"posted": 1796931784,
+"updated": 0,
+"first_seen": 1797709553,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "70cb6079-a9e1-4a12-8d5a-600e91995397",
 "title": "Data Analytics Intern",
 "company": "Rivian",
@@ -4558,101 +4545,6 @@
 "Master's"
 ],
 "company_url": "https://simplify.jobs/c/Rivian"
-},
-{
-"id": "wd-aero-R016848",
-"title": "2027 Signal Processing and RF Engineering Grad Intern",
-"company": "The Aerospace Corporation",
-"locations": [
-"El Segundo, CA"
-],
-"terms": [],
-"url": "https://aero.wd5.myworkdayjobs.com/en-US/external/job/El-Segundo-CA/XMLNAME-2027-Signal-Processing-and-RF-Engineering-Grad-Intern_R016848",
-"posted": 1796917846,
-"updated": 0,
-"first_seen": 1796945279,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-menasha-R16535",
-"title": "Data Analytics Intern",
-"company": "Menasha Corporation",
-"locations": [
-"Neenah, Wisconsin"
-],
-"terms": [],
-"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Data-Analytics-Intern_R16535",
-"posted": 1796917791,
-"updated": 0,
-"first_seen": 1796945279,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-menasha-R16500",
-"title": "Data Analyst Intern",
-"company": "Menasha Corporation",
-"locations": [
-"Neenah, Wisconsin"
-],
-"terms": [],
-"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Data-Analyst-Intern_R16500",
-"posted": 1796917791,
-"updated": 0,
-"first_seen": 1796945279,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-menasha-R16455",
-"title": "Supply Chain Analytics Intern",
-"company": "Menasha Corporation",
-"locations": [
-"Neenah, Wisconsin"
-],
-"terms": [],
-"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Supply-Chain-Analytics-Intern_R16455-1",
-"posted": 1796917791,
-"updated": 0,
-"first_seen": 1796945279,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-theirc-JR00004162",
-"title": "Asylum Program Data and Operations Intern (Unpaid)",
-"company": "International Rescue Committee",
-"locations": [
-"New York, NY RAI USA"
-],
-"terms": [],
-"url": "https://theirc.wd1.myworkdayjobs.com/en-US/External_Careers/job/New-York-NY-RAI-USA/Asylum-Program-Data-and-Operations-Intern--Unpaid-_JR00004162",
-"posted": 1796917776,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "c1f2a906-b157-4430-a8b2-6f744c7e5059",
@@ -4845,6 +4737,101 @@
 "company_url": "https://simplify.jobs/c/Westinghouse-Electric-Company"
 },
 {
+"id": "wd-menasha-R16565",
+"title": "Pricing Data Governance Intern",
+"company": "Menasha Corporation",
+"locations": [
+"Neenah, Wisconsin"
+],
+"terms": [],
+"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Pricing-Data-Governance-Intern_R16565-1",
+"posted": 1796845479,
+"updated": 0,
+"first_seen": 1796833526,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-hcsc-R0059516",
+"title": "Early Careers - Operations Performance Analytics Intern",
+"company": "HCSC",
+"locations": [
+"IL - Chicago"
+],
+"terms": [],
+"url": "https://hcsc.wd1.myworkdayjobs.com/en-US/HCSC_External/job/IL---Chicago/Early-Careers---Operations-Performance-Analytics-Intern_R0059516",
+"posted": 1796845452,
+"updated": 0,
+"first_seen": 1797695469,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-baird-R20261394",
+"title": "Internship - Finance Data & Analytics (Year-Roud, Immediate Start)",
+"company": "Baird",
+"locations": [
+"WI-Milwaukee"
+],
+"terms": [],
+"url": "https://baird.wd1.myworkdayjobs.com/en-US/careers/job/WI-Milwaukee/Internship---Finance-Data---Analytics--Year-Roud--Immediate-Start-_R20261394-2",
+"posted": 1796845404,
+"updated": 0,
+"first_seen": 1797636881,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-qtsdatacenters-R2026-2090",
+"title": "Summer 2027 Internship: Tableau Analytics and Business Intelligence",
+"company": "QTS",
+"locations": [
+"Overland Park, KS"
+],
+"terms": [],
+"url": "https://qtsdatacenters.wd5.myworkdayjobs.com/en-US/qts/job/Overland-Park-KS/Summer-2027-Internship--Tableau-Analytics-and-Business-Intelligence_R2026-2090",
+"posted": 1796845382,
+"updated": 0,
+"first_seen": 1797709553,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-elevancehealth-JR211120",
+"title": "CarelonRx Business & Data Services Intern – Summer 2027",
+"company": "Elevance Health",
+"locations": [
+"FL-LAKE MARY, 3200 LAKE EMMA RD, STE 1000"
+],
+"terms": [],
+"url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/ANT/job/FL-LAKE-MARY-3200-LAKE-EMMA-RD-STE-1000/CarelonRx-Intern---Summer-2027_JR211120-1",
+"posted": 1796845355,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "3f20ccc1-67d1-495b-8542-c3d6aa2307a3",
 "title": "Applied Analytics Intern",
 "company": "Post Holdings",
@@ -4866,82 +4853,6 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Post-Holdings"
-},
-{
-"id": "wd-menasha-R16565",
-"title": "Pricing Data Governance Intern",
-"company": "Menasha Corporation",
-"locations": [
-"Neenah, Wisconsin"
-],
-"terms": [],
-"url": "https://menasha.wd12.myworkdayjobs.com/en-US/menashacorp/job/Neenah-Wisconsin/Pricing-Data-Governance-Intern_R16565-1",
-"posted": 1796831391,
-"updated": 0,
-"first_seen": 1796833526,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-hcsc-R0059516",
-"title": "Early Careers - Operations Performance Analytics Intern",
-"company": "HCSC",
-"locations": [
-"IL - Chicago"
-],
-"terms": [],
-"url": "https://hcsc.wd1.myworkdayjobs.com/en-US/HCSC_External/job/IL---Chicago/Early-Careers---Operations-Performance-Analytics-Intern_R0059516",
-"posted": 1796831365,
-"updated": 0,
-"first_seen": 1797695469,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-baird-R20261394",
-"title": "Internship - Finance Data & Analytics (Year-Roud, Immediate Start)",
-"company": "Baird",
-"locations": [
-"WI-Milwaukee"
-],
-"terms": [],
-"url": "https://baird.wd1.myworkdayjobs.com/en-US/careers/job/WI-Milwaukee/Internship---Finance-Data---Analytics--Year-Roud--Immediate-Start-_R20261394-2",
-"posted": 1796831309,
-"updated": 0,
-"first_seen": 1797636881,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-elevancehealth-JR211120",
-"title": "CarelonRx Business & Data Services Intern – Summer 2027",
-"company": "Elevance Health",
-"locations": [
-"FL-LAKE MARY, 3200 LAKE EMMA RD, STE 1000"
-],
-"terms": [],
-"url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/ANT/job/FL-LAKE-MARY-3200-LAKE-EMMA-RD-STE-1000/CarelonRx-Intern---Summer-2027_JR211120-1",
-"posted": 1796831222,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "23ea0c88-6c4a-40e3-b961-b506a58cf873",
@@ -5118,6 +5029,158 @@
 "company_url": "https://simplify.jobs/c/ShamrockFoodsCompany"
 },
 {
+"id": "wd-workday-JR-0111919",
+"title": "Functional Analyst Intern",
+"company": "Workday",
+"locations": [
+"USA, CA, Pleasanton"
+],
+"terms": [],
+"url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday_Early_Career/job/USA-CA-Pleasanton/Functional-Analyst-Intern_JR-0111919",
+"posted": 1796759149,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-workday-JR-0111918",
+"title": "Technical Analyst Intern",
+"company": "Workday",
+"locations": [
+"USA, CA, Pleasanton"
+],
+"terms": [],
+"url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday_Early_Career/job/USA-CA-Pleasanton/Technical-Analyst-Intern_JR-0111918",
+"posted": 1796759149,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-racetrac-R10021042",
+"title": "Data Governance Intern",
+"company": "RaceTrac",
+"locations": [
+"200 Galleria Parkway SE Suite 900 Atlanta, GA 30339"
+],
+"terms": [],
+"url": "https://racetrac.wd5.myworkdayjobs.com/en-US/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Data-Governance-Intern_R10021042",
+"posted": 1796759101,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-racetrac-R10021041",
+"title": "Data Science Intern",
+"company": "RaceTrac",
+"locations": [
+"200 Galleria Parkway SE Suite 900 Atlanta, GA 30339"
+],
+"terms": [],
+"url": "https://racetrac.wd5.myworkdayjobs.com/en-US/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Data-Science-Intern_R10021041-1",
+"posted": 1796759101,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-racetrac-R10021040",
+"title": "Enterprise Analytics Intern",
+"company": "RaceTrac",
+"locations": [
+"200 Galleria Parkway SE Suite 900 Atlanta, GA 30339"
+],
+"terms": [],
+"url": "https://racetrac.wd5.myworkdayjobs.com/en-US/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Enterprise-Analytics-Intern_R10021040",
+"posted": 1796759101,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-marmon-JR0000047460",
+"title": "AI Development Intern, Data Services Intern",
+"company": "Marmon Holdings",
+"locations": [
+"Chicago, IL"
+],
+"terms": [],
+"url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/AI-Development-Intern--Data-Services-Intern_JR0000047460-1",
+"posted": 1796759075,
+"updated": 0,
+"first_seen": 1797636881,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-marvell-2603783",
+"title": "Business Analyst Intern, BS - Summer 2027",
+"company": "Marvell",
+"locations": [
+"Burlington, VT"
+],
+"terms": [],
+"url": "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers2/job/Burlington-VT/Business-Analyst-Intern--BS---Summer-2027_2603783-1",
+"posted": 1796758983,
+"updated": 0,
+"first_seen": 1797709553,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-kla-2643745",
+"title": "Installation OpEx Intern - Systems Modernization & AI Analytics",
+"company": "KLA",
+"locations": [
+"Ann Arbor, MI"
+],
+"terms": [],
+"url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Ann-Arbor-MI/Installation-OpEx-Intern---Systems-Modernization---AI-Analytics_2643745-1",
+"posted": 1796758941,
+"updated": 0,
+"first_seen": 1797443826,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "3a2ef4e9-1761-48ff-91d2-fcc41c10a567",
 "title": "AI and Business Analytics Intern",
 "company": "Keysight Technologies",
@@ -5138,139 +5201,6 @@
 "MBA"
 ],
 "company_url": "https://simplify.jobs/c/Keysight-Technologies-Inc"
-},
-{
-"id": "wd-workday-JR-0111919",
-"title": "Functional Analyst Intern",
-"company": "Workday",
-"locations": [
-"USA, CA, Pleasanton"
-],
-"terms": [],
-"url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday_Early_Career/job/USA-CA-Pleasanton/Functional-Analyst-Intern_JR-0111919",
-"posted": 1796745064,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-workday-JR-0111918",
-"title": "Technical Analyst Intern",
-"company": "Workday",
-"locations": [
-"USA, CA, Pleasanton"
-],
-"terms": [],
-"url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday_Early_Career/job/USA-CA-Pleasanton/Technical-Analyst-Intern_JR-0111918",
-"posted": 1796745064,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-racetrac-R10021042",
-"title": "Data Governance Intern",
-"company": "RaceTrac",
-"locations": [
-"200 Galleria Parkway SE Suite 900 Atlanta, GA 30339"
-],
-"terms": [],
-"url": "https://racetrac.wd5.myworkdayjobs.com/en-US/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Data-Governance-Intern_R10021042",
-"posted": 1796745015,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-racetrac-R10021041",
-"title": "Data Science Intern",
-"company": "RaceTrac",
-"locations": [
-"200 Galleria Parkway SE Suite 900 Atlanta, GA 30339"
-],
-"terms": [],
-"url": "https://racetrac.wd5.myworkdayjobs.com/en-US/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Data-Science-Intern_R10021041-1",
-"posted": 1796745015,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-racetrac-R10021040",
-"title": "Enterprise Analytics Intern",
-"company": "RaceTrac",
-"locations": [
-"200 Galleria Parkway SE Suite 900 Atlanta, GA 30339"
-],
-"terms": [],
-"url": "https://racetrac.wd5.myworkdayjobs.com/en-US/ssc/job/200-Galleria-Parkway-SE-Suite-900-Atlanta-GA-30339/Enterprise-Analytics-Intern_R10021040",
-"posted": 1796745015,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-marmon-JR0000047460",
-"title": "AI Development Intern, Data Services Intern",
-"company": "Marmon Holdings",
-"locations": [
-"Chicago, IL"
-],
-"terms": [],
-"url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/AI-Development-Intern--Data-Services-Intern_JR0000047460-1",
-"posted": 1796744987,
-"updated": 0,
-"first_seen": 1797636881,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-kla-2643745",
-"title": "Installation OpEx Intern - Systems Modernization & AI Analytics",
-"company": "KLA",
-"locations": [
-"Ann Arbor, MI"
-],
-"terms": [],
-"url": "https://kla.wd1.myworkdayjobs.com/en-US/Search/job/Ann-Arbor-MI/Installation-OpEx-Intern---Systems-Modernization---AI-Analytics_2643745-1",
-"posted": 1796744808,
-"updated": 0,
-"first_seen": 1797443826,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "gh-nationallifeinsurancecompany-4489020009",
@@ -5439,6 +5369,63 @@
 "company_url": "https://simplify.jobs/c/RAVE-Aerospace"
 },
 {
+"id": "wd-nrel-R14678",
+"title": "Graduate Year Round Intern – Data Center Dynamic Modeling and Bulk Power System Impact Assessment",
+"company": "National Laboratory of the Rockies",
+"locations": [
+"Golden, CO"
+],
+"terms": [],
+"url": "https://nrel.wd5.myworkdayjobs.com/en-US/NLR/job/Golden-CO/Graduate-Year-Round-Intern---Data-Center-Dynamic-Modeling-and-Bulk-Power-System-Impact-Assessment_R14678",
+"posted": 1796672688,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-nrel-R14650",
+"title": "Graduate Intern (Year-Round) – Engineered Wood, Roll-to-Roll Processing, and Latex Report Writing – Chemist/Mechanical Engineer/Civil Engineer",
+"company": "National Laboratory of the Rockies",
+"locations": [
+"Golden, CO"
+],
+"terms": [],
+"url": "https://nrel.wd5.myworkdayjobs.com/en-US/NLR/job/Golden-CO/Graduate-Intern--Year-Round----Engineered-Wood--Roll-to-Roll-Processing--and-Latex-Report-Writing---Chemist-Mechanical-Engineer-Civil-Engineer_R14650",
+"posted": 1796672688,
+"updated": 0,
+"first_seen": 1797676810,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-copart-JR113116",
+"title": "Technology Product Analyst Intern",
+"company": "Copart",
+"locations": [
+"Dallas, TX - Headquarters"
+],
+"terms": [],
+"url": "https://copart.wd12.myworkdayjobs.com/en-US/copart/job/Dallas-TX---Headquarters/Technology-Product-Analyst-Intern_JR113116",
+"posted": 1796672581,
+"updated": 0,
+"first_seen": 1796660102,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "7d9eccdc-eab4-44b8-a9e5-1371d3561fad",
 "title": "Data Governance Intern - Engineering and Analytics",
 "company": "iCapital Network",
@@ -5475,63 +5462,6 @@
 "first_seen": 1796686177,
 "source": "ats",
 "board": "Greenhouse",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-nrel-R14678",
-"title": "Graduate Year Round Intern – Data Center Dynamic Modeling and Bulk Power System Impact Assessment",
-"company": "National Laboratory of the Rockies",
-"locations": [
-"Golden, CO"
-],
-"terms": [],
-"url": "https://nrel.wd5.myworkdayjobs.com/en-US/NLR/job/Golden-CO/Graduate-Year-Round-Intern---Data-Center-Dynamic-Modeling-and-Bulk-Power-System-Impact-Assessment_R14678",
-"posted": 1796658600,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-nrel-R14650",
-"title": "Graduate Intern (Year-Round) – Engineered Wood, Roll-to-Roll Processing, and Latex Report Writing – Chemist/Mechanical Engineer/Civil Engineer",
-"company": "National Laboratory of the Rockies",
-"locations": [
-"Golden, CO"
-],
-"terms": [],
-"url": "https://nrel.wd5.myworkdayjobs.com/en-US/NLR/job/Golden-CO/Graduate-Intern--Year-Round----Engineered-Wood--Roll-to-Roll-Processing--and-Latex-Report-Writing---Chemist-Mechanical-Engineer-Civil-Engineer_R14650",
-"posted": 1796658600,
-"updated": 0,
-"first_seen": 1797676810,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-copart-JR113116",
-"title": "Technology Product Analyst Intern",
-"company": "Copart",
-"locations": [
-"Dallas, TX - Headquarters"
-],
-"terms": [],
-"url": "https://copart.wd12.myworkdayjobs.com/en-US/copart/job/Dallas-TX---Headquarters/Technology-Product-Analyst-Intern_JR113116",
-"posted": 1796658475,
-"updated": 0,
-"first_seen": 1796660102,
-"source": "ats",
-"board": "Workday",
 "category": null,
 "sponsorship": null,
 "degrees": [],
@@ -5741,25 +5671,6 @@
 "posted": 0,
 "updated": 0,
 "first_seen": 1797546555,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-athene-R255241",
-"title": "Operations Analyst Intern",
-"company": "Athene",
-"locations": [
-"West Des Moines, Iowa"
-],
-"terms": [],
-"url": "https://athene.wd5.myworkdayjobs.com/en-US/athene_careers/job/West-Des-Moines-Iowa/Operations-Analyst-Intern_R255241",
-"posted": 0,
-"updated": 0,
-"first_seen": 1797581041,
 "source": "ats",
 "board": "Workday",
 "category": null,
