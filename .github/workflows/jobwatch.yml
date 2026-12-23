@@ -2,8 +2,8 @@ name: job watch
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # every 30 min (GitHub often runs late; see notes)
-  workflow_dispatch:          # lets you trigger a run manually from the UI
+    - cron: "17 */4 * * *"    # backup only; GitHub often starts these hours late
+  workflow_dispatch:          # hourly trigger from cron-job.org, or manual from the UI
 
 permissions:
   contents: write             # needed to commit seen.json back
@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main           # latest state, even if this run waited behind another
 
       - uses: actions/setup-python@v5
         with:

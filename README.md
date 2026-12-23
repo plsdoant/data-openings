@@ -1,6 +1,6 @@
 # data-openings
 
-A watcher for US data analyst internships. Every 30 minutes it checks three
+A watcher for US data analyst internships. Every hour it checks three
 sources, keeps the roles that look like analyst internships, posts anything
 new to Discord, and publishes the current set as a small website.
 
@@ -330,12 +330,13 @@ python3 -c "import jobright, job_bot; print(len(jobright.fetch_jobright(job_bot.
 
 Feed listings have a latency floor of an hour or two because the upstream
 lists are rebuilt on their own schedule. Direct board polling has no such
-floor and is limited only by the 30-minute cron, which GitHub often runs
-late.
+floor and is limited only by the hourly trigger. That comes from cron-job.org,
+which starts the workflow through GitHub's API, because GitHub's own cron often
+runs hours late. The cron in `jobwatch.yml` stays as a backup.
 
 A run takes about seven minutes, nearly all of it the company boards: about
 950 of them once the found boards are added, the Workday ones paged eight at
-a time, twenty requests each. That's inside the cron interval, but it's the
+a time, twenty requests each. That's inside the hour between runs, but it's the
 number to watch as `boards/` grows. The Friday run takes seconds when nothing
 is new, since only boards it hasn't seen are fetched. Its first pass, which
 checked about 690 boards, took under five minutes.
