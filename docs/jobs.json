@@ -1,8 +1,8 @@
 {
-"generated_at": 1798297059,
+"generated_at": 1798297353,
 "scanned": {
 "feeds": 18883,
-"ats": 59136,
+"ats": 51408,
 "boards": 1044
 },
 "companies_polled": [
@@ -2596,7 +2596,7 @@
 "company_url": null
 },
 {
-"id": "jr-7292223470737000621",
+"id": "jr-1808097678935724519",
 "title": "[Data Scientist Intern [Summer 2027]](https://jobright.ai/jobs/info/6af656b0a4a5218a07e85748?utm_campaign=1066&utm_source=git)",
 "company": "Zoox",
 "locations": [
@@ -2606,7 +2606,7 @@
 "url": "",
 "posted": 1798156800,
 "updated": 0,
-"first_seen": 1798297059,
+"first_seen": 1798297353,
 "source": "jobright",
 "board": null,
 "category": null,
@@ -2769,25 +2769,6 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Summit-Credit-Union"
-},
-{
-"id": "wd-meijer-R000699579",
-"title": "Data Science Intern - Summer 2027",
-"company": "Meijer",
-"locations": [
-"Grand Rapids, MI"
-],
-"terms": [],
-"url": "https://meijer.wd5.myworkdayjobs.com/en-US/Meijer/job/Grand-Rapids-MI/Data-Science-Intern---Summer-2027_R000699579",
-"posted": 1798124209,
-"updated": 0,
-"first_seen": 1798268513,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "0eb864e8-269a-4a89-a2e2-e2e6ba5555fd",
@@ -3524,6 +3505,25 @@
 "company_url": "https://simplify.jobs/c/Silna-Health"
 },
 {
+"id": "jr-6b2da5141ed0bb0535071d54",
+"title": "Data Science Intern - Summer 2027",
+"company": "Meijer",
+"locations": [
+"Grand Rapids, MI, United States"
+],
+"terms": [],
+"url": "https://jobright.ai/jobs/info/6b2da5141ed0bb0535071d54",
+"posted": 1797984000,
+"updated": 0,
+"first_seen": 1798297353,
+"source": "jobright",
+"board": null,
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "jr-6b2c55083e6a59afa76cd6eb",
 "title": "Data Analysis Intern (Summer 2027)",
 "company": "KIPP DC",
@@ -3773,63 +3773,6 @@
 "company_url": null
 },
 {
-"id": "wd-hdsupply-R26004952",
-"title": "Graduate Intern, Artificial Intelligence & Data Science - Summer 2027",
-"company": "HD Supply",
-"locations": [
-"Atlanta-GA-US"
-],
-"terms": [],
-"url": "https://hdsupply.wd1.myworkdayjobs.com/en-US/External/job/Atlanta-GA-US/Graduate-Intern--Artificial-Intelligence---Data-Science---Summer-2027_R26004952",
-"posted": 1797951390,
-"updated": 0,
-"first_seen": 1798294772,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-cranecompany-JR103198",
-"title": "Operations Analyst Intern",
-"company": "Crane Co.",
-"locations": [
-"Lynnwood, Washington"
-],
-"terms": [],
-"url": "https://cranecompany.wd5.myworkdayjobs.com/en-US/Careers/job/Lynnwood-Washington/Operations-Analyst-Intern_JR103198",
-"posted": 1797951370,
-"updated": 0,
-"first_seen": 1798283058,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
-"id": "wd-biibhr-REQ24750",
-"title": "Intern, Real World Data Analytics",
-"company": "Biogen",
-"locations": [
-"Remote, USA"
-],
-"terms": [],
-"url": "https://biibhr.wd3.myworkdayjobs.com/en-US/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
-"posted": 1797951357,
-"updated": 0,
-"first_seen": 1798273014,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
 "id": "wd-copart-JR111446",
 "title": "Strategic Analyst Intern - Remote",
 "company": "Copart",
@@ -3838,7 +3781,7 @@
 ],
 "terms": [],
 "url": "https://copart.wd12.myworkdayjobs.com/en-US/copart/job/Dallas-TX---Headquarters/Strategic-Analyst-Intern---Remote_JR111446",
-"posted": 1797951341,
+"posted": 1797951659,
 "updated": 0,
 "first_seen": 1797974731,
 "source": "ats",
@@ -4072,6 +4015,29 @@
 "company_url": "https://simplify.jobs/c/Faith-Technologies"
 },
 {
+"id": "f865983d-c272-4cf2-a8bb-45bb67716c6e",
+"title": "Operations Analyst Intern",
+"company": "Crane Co.",
+"locations": [
+"Lynnwood, WA"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://cranecompany.wd5.myworkdayjobs.com/Careers/job/Lynnwood-Washington/Operations-Analyst-Intern_JR103198",
+"posted": 1797897600,
+"updated": 1797980766,
+"first_seen": 1798297353,
+"source": "simplify",
+"board": null,
+"category": "AI/ML/Data",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's"
+],
+"company_url": "https://simplify.jobs/c/Crane-Co"
+},
+{
 "id": "417b777f-b3c1-493e-ad1c-f062177322c8",
 "title": "Deviation Data Analysis and Continuous Improvement Intern",
 "company": "Takeda",
@@ -4284,25 +4250,6 @@
 "sponsorship": "Other",
 "degrees": [],
 "company_url": "https://simplify.jobs/c/Paccar"
-},
-{
-"id": "wd-hilbgroup-JR100866",
-"title": "Benefits Analytics Intern",
-"company": "Hilb Group",
-"locations": [
-"Hunt Valley MD"
-],
-"terms": [],
-"url": "https://hilbgroup.wd5.myworkdayjobs.com/en-US/HG-Careers/job/Hunt-Valley-MD/Benefits-Analytics-Intern_JR100866",
-"posted": 1797864991,
-"updated": 0,
-"first_seen": 1798289372,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "a83e3682-96ba-4ccb-9ca1-c9069371efc1",
@@ -4618,25 +4565,6 @@
 "company_url": "https://simplify.jobs/c/TeknorApexCompany"
 },
 {
-"id": "wd-elevancehealth-JR208613",
-"title": "Data Analytics Intern- Summer 2027",
-"company": "Elevance Health",
-"locations": [
-"IN-INDIANAPOLIS, 220 VIRGINIA AVE"
-],
-"terms": [],
-"url": "https://elevancehealth.wd1.myworkdayjobs.com/en-US/ELV-ET/job/IN-INDIANAPOLIS-220-VIRGINIA-AVE/Data-Analytics-Intern--Summer-2027_JR208613",
-"posted": 1797605709,
-"updated": 0,
-"first_seen": 1798273014,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
 "id": "6a346774-dde3-4a51-a606-f760912c9acf",
 "title": "Systems Analytics Intern",
 "company": "Corsair",
@@ -4845,6 +4773,52 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Envita-Solutions"
+},
+{
+"id": "e5217e17-90e2-41dc-82d1-4ece15675868",
+"title": "Real World Data Analytics Intern",
+"company": "Biogen",
+"locations": [
+"Remote in USA"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
+"posted": 1797552000,
+"updated": 1797622040,
+"first_seen": 1798297353,
+"source": "simplify",
+"board": null,
+"category": "AI/ML/Data",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's",
+"Master's",
+"PhD"
+],
+"company_url": "https://simplify.jobs/c/Biogen"
+},
+{
+"id": "fcc7fdf1-9e08-456e-b23b-eaf30b709838",
+"title": "Data Analytics Intern",
+"company": "Elevance Health",
+"locations": [
+"Indianapolis, IN"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://elevancehealth.wd1.myworkdayjobs.com/ELV-ET/job/IN-INDIANAPOLIS-220-VIRGINIA-AVE/Data-Analytics-Intern--Summer-2027_JR208613",
+"posted": 1797552000,
+"updated": 1797621344,
+"first_seen": 1798297353,
+"source": "simplify",
+"board": null,
+"category": "AI/ML/Data",
+"sponsorship": "Other",
+"degrees": [],
+"company_url": "https://simplify.jobs/c/Elevance-Health"
 },
 {
 "id": "69d41f41-cb6e-46f0-b965-65c0095a486b",
@@ -5236,25 +5210,6 @@
 "company_url": "https://simplify.jobs/c/NinjaHoldings"
 },
 {
-"id": "wd-aaaie-R7999",
-"title": "Insurance Product Analyst Intern",
-"company": "CSAA Insurance Group",
-"locations": [
-"Arizona - Home Teleworkers"
-],
-"terms": [],
-"url": "https://aaaie.wd1.myworkdayjobs.com/en-US/CSAACareers2/job/Arizona---Home-Teleworkers/Insurance-Product-Analyst-Intern_R7999",
-"posted": 1797519371,
-"updated": 0,
-"first_seen": 1798294772,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
 "id": "26a661fc-89be-4fa6-937b-fb944cd87b46",
 "title": "Marketing Insights & Analytics Intern",
 "company": "Equitable Holdings",
@@ -5571,7 +5526,7 @@
 ],
 "terms": [],
 "url": "https://rideuta.wd12.myworkdayjobs.com/en-US/uta/job/Salt-Lake-City-UT/Data-Reporting-and-Analytics-Intern_26-820",
-"posted": 1797433047,
+"posted": 1797433341,
 "updated": 0,
 "first_seen": 1797465646,
 "source": "ats",
@@ -5590,7 +5545,7 @@
 ],
 "terms": [],
 "url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/ERP-Data-Reporting-Intern_JR0000047462-1",
-"posted": 1797433007,
+"posted": 1797433310,
 "updated": 0,
 "first_seen": 1798267800,
 "source": "ats",
@@ -5809,6 +5764,25 @@
 "company_url": "https://simplify.jobs/c/Lands-End"
 },
 {
+"id": "wd-sterlingmets-R1508",
+"title": "Intern, Data Science",
+"company": "New York Mets",
+"locations": [
+"Citi Field – Queens, New York"
+],
+"terms": [],
+"url": "https://sterlingmets.wd5.myworkdayjobs.com/en-US/Mets/job/Citi-Field--Queens-New-York/Intern--Data-Science_R1508",
+"posted": 1797346915,
+"updated": 0,
+"first_seen": 1798297353,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "wd-radiancetech-HR102439",
 "title": "2027 Modeling, Analytics, & Simulation Sciences (MASS) Engineer Intern",
 "company": "Radiance Technologies",
@@ -5817,7 +5791,7 @@
 ],
 "terms": [],
 "url": "https://radiancetech.wd12.myworkdayjobs.com/en-US/Radiance_External/job/Beavercreek-OH/XMLNAME-2027-Modeling--Analytics----Simulation-Sciences--MASS--Engineer-Intern_HR102439",
-"posted": 1797346544,
+"posted": 1797346860,
 "updated": 0,
 "first_seen": 1798267800,
 "source": "ats",
@@ -6165,25 +6139,6 @@
 "company_url": "https://simplify.jobs/c/BioMarin"
 },
 {
-"id": "wd-gafsgi-26427",
-"title": "HR Analytics & Workforce Planning Intern",
-"company": "GAF",
-"locations": [
-"Parsippany, NJ"
-],
-"terms": [],
-"url": "https://gafsgi.wd5.myworkdayjobs.com/en-US/GAF_Careers/job/Parsippany-NJ/Human-Resources-Intern_26427",
-"posted": 1797260182,
-"updated": 0,
-"first_seen": 1798294772,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
 "id": "wd-crowe-R-71041",
 "title": "Data Analytics Developer Intern",
 "company": "Crowe",
@@ -6192,7 +6147,7 @@
 ],
 "terms": [],
 "url": "https://crowe.wd12.myworkdayjobs.com/en-US/external_careers/job/Chicago-IL-USA/Data-Analytics-Developer-Intern_R-71041",
-"posted": 1797260143,
+"posted": 1797260460,
 "updated": 0,
 "first_seen": 1798267800,
 "source": "ats",
