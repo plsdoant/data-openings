@@ -1,8 +1,8 @@
 {
-"generated_at": 1798254146,
+"generated_at": 1798255043,
 "scanned": {
 "feeds": 18672,
-"ats": 49156,
+"ats": 59378,
 "boards": 1035
 },
 "companies_polled": [
@@ -1551,6 +1551,25 @@
 "company_url": "https://simplify.jobs/c/Institute-Of-Nuclear-Power-Operations"
 },
 {
+"id": "wd-meijer-R000699579",
+"title": "Data Science Intern - Summer 2027",
+"company": "Meijer",
+"locations": [
+"Grand Rapids, MI"
+],
+"terms": [],
+"url": "https://meijer.wd5.myworkdayjobs.com/en-US/Meijer/job/Grand-Rapids-MI/Data-Science-Intern---Summer-2027_R000699579",
+"posted": 1798168572,
+"updated": 0,
+"first_seen": 1798254146,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "382c1d7e-9dff-42e8-ad1e-6ad82f23a391",
 "title": "Data Integration Intern",
 "company": "Boise Cascade",
@@ -1802,7 +1821,7 @@
 "company_url": null
 },
 {
-"id": "jr-2850522659706602498",
+"id": "jr-782797350452878163",
 "title": "[Data Scientist Intern [Summer 2027]](https://jobright.ai/jobs/info/6af656b0a4a5218a07e85748?utm_campaign=1066&utm_source=git)",
 "company": "Zoox",
 "locations": [
@@ -1812,7 +1831,7 @@
 "url": "",
 "posted": 1798156800,
 "updated": 0,
-"first_seen": 1798254146,
+"first_seen": 1798255043,
 "source": "jobright",
 "board": null,
 "category": null,
@@ -2555,25 +2574,6 @@
 "company_url": "https://simplify.jobs/c/Honda"
 },
 {
-"id": "wd-biibhr-REQ24750",
-"title": "Intern, Real World Data Analytics",
-"company": "Biogen",
-"locations": [
-"Remote, USA"
-],
-"terms": [],
-"url": "https://biibhr.wd3.myworkdayjobs.com/en-US/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
-"posted": 1797994869,
-"updated": 0,
-"first_seen": 1798240817,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
-},
-{
 "id": "wd-copart-JR111446",
 "title": "Strategic Analyst Intern - Remote",
 "company": "Copart",
@@ -2582,7 +2582,7 @@
 ],
 "terms": [],
 "url": "https://copart.wd12.myworkdayjobs.com/en-US/copart/job/Dallas-TX---Headquarters/Strategic-Analyst-Intern---Remote_JR111446",
-"posted": 1797994851,
+"posted": 1797995732,
 "updated": 0,
 "first_seen": 1797974731,
 "source": "ats",
@@ -2728,25 +2728,6 @@
 "sponsorship": "Other",
 "degrees": [],
 "company_url": "https://simplify.jobs/c/Silna-Health"
-},
-{
-"id": "jr-6b2da5141ed0bb0535071d54",
-"title": "Data Science Intern - Summer 2027",
-"company": "Meijer",
-"locations": [
-"Grand Rapids, MI, United States"
-],
-"terms": [],
-"url": "https://jobright.ai/jobs/info/6b2da5141ed0bb0535071d54",
-"posted": 1797984000,
-"updated": 0,
-"first_seen": 1798254146,
-"source": "jobright",
-"board": null,
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "jr-6b2c55083e6a59afa76cd6eb",
@@ -3049,6 +3030,44 @@
 "first_seen": 1797974731,
 "source": "ats",
 "board": "Greenhouse",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-sec-R122815",
+"title": "Sales Data Analyst Intern",
+"company": "Samsung",
+"locations": [
+"6625 Excellence Way, Plano, TX, USA"
+],
+"terms": [],
+"url": "https://sec.wd3.myworkdayjobs.com/en-US/Samsung_Careers/job/6625-Excellence-Way-Plano-TX-USA/Sales-Data-Analyst-Intern_R122815",
+"posted": 1797909405,
+"updated": 0,
+"first_seen": 1798254146,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-sec-R122866",
+"title": "Logistics Analyst – Transportation Innovation Intern",
+"company": "Samsung",
+"locations": [
+"3 MacArthur Place, Santa Ana, CA, USA"
+],
+"terms": [],
+"url": "https://sec.wd3.myworkdayjobs.com/en-US/Samsung_Careers/job/3-MacArthur-Place-Santa-Ana-CA-USA/Logistics-Analyst---Transportation-Innovation-Intern_R122866",
+"posted": 1797909405,
+"updated": 0,
+"first_seen": 1798255043,
+"source": "ats",
+"board": "Workday",
 "category": null,
 "sponsorship": null,
 "degrees": [],
@@ -3580,27 +3599,6 @@
 "company_url": "https://simplify.jobs/c/Nissan"
 },
 {
-"id": "a75b1426-d9fa-4367-8876-b8f0a755adbc",
-"title": "Sales Data Analyst Intern",
-"company": "Samsung",
-"locations": [
-"Plano, TX"
-],
-"terms": [],
-"url": "https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/6625-Excellence-Way-Plano-TX-USA/Sales-Data-Analyst-Intern_R122815",
-"posted": 1797811200,
-"updated": 1797897611,
-"first_seen": 1798254146,
-"source": "simplify",
-"board": null,
-"category": "AI/ML/Data",
-"sponsorship": "Other",
-"degrees": [
-"Bachelor's"
-],
-"company_url": "https://simplify.jobs/c/Samsung"
-},
-{
 "id": "sr-AbbVie-3743990017553036",
 "title": "2027 Business Technology Solutions Intern - Data & Software Engineering (Undergraduate)",
 "company": "AbbVie",
@@ -3994,6 +3992,31 @@
 "company_url": "https://simplify.jobs/c/Envita-Solutions"
 },
 {
+"id": "e5217e17-90e2-41dc-82d1-4ece15675868",
+"title": "Real World Data Analytics Intern",
+"company": "Biogen",
+"locations": [
+"Remote in USA"
+],
+"terms": [
+"Summer 2027"
+],
+"url": "https://biibhr.wd3.myworkdayjobs.com/external/job/Remote-USA/Intern--Real-World-Data-Analytics_REQ24750",
+"posted": 1797552000,
+"updated": 1797622040,
+"first_seen": 1798255043,
+"source": "simplify",
+"board": null,
+"category": "AI/ML/Data",
+"sponsorship": "Other",
+"degrees": [
+"Bachelor's",
+"Master's",
+"PhD"
+],
+"company_url": "https://simplify.jobs/c/Biogen"
+},
+{
 "id": "fcc7fdf1-9e08-456e-b23b-eaf30b709838",
 "title": "Data Analytics Intern",
 "company": "Elevance Health",
@@ -4324,9 +4347,28 @@
 ],
 "terms": [],
 "url": "https://rideuta.wd12.myworkdayjobs.com/en-US/uta/job/Salt-Lake-City-UT/Data-Reporting-and-Analytics-Intern_26-820",
-"posted": 1797476538,
+"posted": 1797477432,
 "updated": 0,
 "first_seen": 1797465646,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
+"id": "wd-marmon-JR0000047462",
+"title": "ERP Data Reporting Intern",
+"company": "Marmon Holdings",
+"locations": [
+"Chicago, IL"
+],
+"terms": [],
+"url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/ERP-Data-Reporting-Intern_JR0000047462-1",
+"posted": 1797477369,
+"updated": 0,
+"first_seen": 1796749811,
 "source": "ats",
 "board": "Workday",
 "category": null,
@@ -4356,25 +4398,6 @@
 "Bachelor's"
 ],
 "company_url": "https://simplify.jobs/c/Equitable-Holdings"
-},
-{
-"id": "wd-marmon-JR0000047462",
-"title": "ERP Data Reporting Intern",
-"company": "Marmon Holdings",
-"locations": [
-"Chicago, IL"
-],
-"terms": [],
-"url": "https://marmon.wd501.myworkdayjobs.com/en-US/Marmon_Careers/job/Chicago-IL/ERP-Data-Reporting-Intern_JR0000047462-1",
-"posted": 1797476504,
-"updated": 0,
-"first_seen": 1796749811,
-"source": "ats",
-"board": "Workday",
-"category": null,
-"sponsorship": null,
-"degrees": [],
-"company_url": null
 },
 {
 "id": "gh-lucidmotors-5290762007",
@@ -4639,6 +4662,25 @@
 "company_url": "https://simplify.jobs/c/Port-Authority-NY-NJ"
 },
 {
+"id": "wd-sterlingmets-R1508",
+"title": "Intern, Data Science",
+"company": "New York Mets",
+"locations": [
+"Citi Field – Queens, New York"
+],
+"terms": [],
+"url": "https://sterlingmets.wd5.myworkdayjobs.com/en-US/Mets/job/Citi-Field--Queens-New-York/Intern--Data-Science_R1508",
+"posted": 1797390983,
+"updated": 0,
+"first_seen": 1798255043,
+"source": "ats",
+"board": "Workday",
+"category": null,
+"sponsorship": null,
+"degrees": [],
+"company_url": null
+},
+{
 "id": "wd-radiancetech-HR102439",
 "title": "2027 Modeling, Analytics, & Simulation Sciences (MASS) Engineer Intern",
 "company": "Radiance Technologies",
@@ -4647,7 +4689,7 @@
 ],
 "terms": [],
 "url": "https://radiancetech.wd12.myworkdayjobs.com/en-US/Radiance_External/job/Beavercreek-OH/XMLNAME-2027-Modeling--Analytics----Simulation-Sciences--MASS--Engineer-Intern_HR102439",
-"posted": 1797390054,
+"posted": 1797390934,
 "updated": 0,
 "first_seen": 1797375508,
 "source": "ats",
@@ -4893,7 +4935,7 @@
 ],
 "terms": [],
 "url": "https://crowe.wd12.myworkdayjobs.com/en-US/external_careers/job/Chicago-IL-USA/Data-Analytics-Developer-Intern_R-71041",
-"posted": 1797303653,
+"posted": 1797304533,
 "updated": 0,
 "first_seen": 1797268572,
 "source": "ats",
