@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   APPLICATION_STATUSES,
   type Application,
@@ -51,12 +51,12 @@ interface TrackerViewProps {
     locations: string[];
     source: string;
     notes: string;
-  }) => Promise<void>;
+  }) => Promise<boolean>;
   onUpdateApplication: (
     id: string,
     patch: Partial<Application>
-  ) => Promise<void>;
-  onDeleteApplication: (id: string) => Promise<void>;
+  ) => Promise<boolean>;
+  onDeleteApplication: (id: string) => Promise<boolean>;
 }
 
 export function TrackerView({
@@ -139,7 +139,19 @@ export function TrackerView({
         })
         .catch(() => {});
     }
-  }, [selectedApp, configured]);
+    // Keyed on the id: a failed save rolls the row back, and must not wipe the form
+  }, [selectedApp?.id, configured]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Move focus into the drawer when it opens, and back to the row when it closes
+  const drawerHeadingRef = useRef<HTMLHeadingElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const drawerOpen = Boolean(selectedApp);
+  useEffect(() => {
+    if (!drawerOpen) return;
+    openerRef.current = document.activeElement as HTMLElement | null;
+    drawerHeadingRef.current?.focus({ preventScroll: true });
+    return () => openerRef.current?.focus({ preventScroll: true });
+  }, [drawerOpen]);
 
   const stats = useMemo(() => {
     const byStatus: Record<string, number> = {};
@@ -232,7 +244,7 @@ export function TrackerView({
     setSubmitting(true);
     try {
       const parsed = parsePostingLink(addUrl, addRole);
-      await onAddApplication({
+      const added = await onAddApplication({
         company: addCompany.trim(),
         role: addRole.trim() || "Data Analyst Intern",
         req_id: addReqId.trim() || parsed.reqId,
@@ -243,6 +255,7 @@ export function TrackerView({
         source: addSource,
         notes: addNotes.trim(),
       });
+      if (!added) return;
       setShowAddModal(false);
       setAddUrl("");
       setAddCompany("");
@@ -260,18 +273,21 @@ export function TrackerView({
     if (!selectedApp) return;
     setSavingEdit(true);
     try {
-      await onUpdateApplication(selectedApp.id, {
+      const saved = await onUpdateApplication(selectedApp.id, {
         company: editCompany.trim(),
         role: editRole.trim(),
         req_id: editReqId.trim(),
         status: editStatus,
         applied_date: editApplied,
-        last_update: editUpdated,
+        // Only send a date the user changed; otherwise a new status sets today
+        ...(editUpdated !== (selectedApp.last_update || todayISO())
+          ? { last_update: editUpdated }
+          : {}),
         latest_email: editEmail.trim(),
         job_url: editJobUrl.trim(),
         notes: editNotes,
       });
-      setSelectedId(null);
+      if (saved) setSelectedId(null);
     } finally {
       setSavingEdit(false);
     }
@@ -423,7 +439,7 @@ export function TrackerView({
                   <tr>
                     <th className="px-4 py-3">Company &amp; Role</th>
                     <th className="px-3 py-3 hidden md:table-cell">Req ID</th>
-                    <th className="px-3 py-3">Status</th>
+                    <th className="px-3 py-3 hidden sm:table-cell">Status</th>
                     <th className="px-3 py-3 hidden sm:table-cell">Applied</th>
                     <th className="px-3 py-3 hidden lg:table-cell">Updated</th>
                     <th className="px-3 py-3 hidden xl:table-cell">Notes</th>
@@ -437,10 +453,18 @@ export function TrackerView({
                       onClick={() => setSelectedId(app.id)}
                       className="hover:bg-zinc-50/90 dark:hover:bg-zinc-800/40 cursor-pointer transition"
                     >
-                      <td className="px-4 py-3 max-w-[280px]">
-                        <div className="font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                      <td className="px-4 py-3 w-full max-w-0 sm:w-auto sm:max-w-[280px]">
+                        <button
+                          type="button"
+                          aria-label={`Open ${app.company}, ${app.role}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedId(app.id);
+                          }}
+                          className="block max-w-full truncate rounded text-left font-semibold text-zinc-900 dark:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                        >
                           {app.company}
-                        </div>
+                        </button>
                         <div
                           className={`truncate mt-0.5 ${
                             app.role.includes("not named")
@@ -449,6 +473,16 @@ export function TrackerView({
                           }`}
                         >
                           {app.role}
+                        </div>
+                        <div className="mt-2 sm:hidden">
+                          <StatusSelect
+                            label={`Status for ${app.company}`}
+                            value={app.status}
+                            disabled={!configured}
+                            onChange={(next) =>
+                              onUpdateApplication(app.id, { status: next })
+                            }
+                          />
                         </div>
                         {app.notes && (
                           <div className="xl:hidden mt-1 text-[11px] text-zinc-400 truncate">
@@ -459,8 +493,9 @@ export function TrackerView({
                       <td className="px-3 py-3 hidden md:table-cell font-mono text-[11px] text-zinc-500">
                         {app.req_id || "—"}
                       </td>
-                      <td className="px-3 py-3">
+                      <td className="px-3 py-3 hidden sm:table-cell">
                         <StatusSelect
+                          label={`Status for ${app.company}`}
                           value={app.status}
                           disabled={!configured}
                           onChange={(next) =>
@@ -540,9 +575,17 @@ export function TrackerView({
                       className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 shadow-sm hover:border-indigo-400 cursor-pointer transition space-y-1.5"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                        <button
+                          type="button"
+                          aria-label={`Open ${app.company}, ${app.role}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedId(app.id);
+                          }}
+                          className="min-w-0 break-words rounded text-left text-xs font-semibold text-zinc-900 dark:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                        >
                           {app.company}
-                        </span>
+                        </button>
                         <span className="font-mono text-[10px] text-zinc-400 shrink-0">
                           {app.last_update?.slice(5)}
                         </span>
@@ -775,11 +818,15 @@ export function TrackerView({
         <div className="fixed inset-0 z-50 flex justify-end bg-black/40">
           <div className="w-full max-w-lg h-full overflow-y-auto bg-white dark:bg-zinc-900 border-l border-zinc-200 dark:border-zinc-800 p-6 shadow-2xl space-y-5">
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400">
                   Application Details
                 </span>
-                <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                <h2
+                  ref={drawerHeadingRef}
+                  tabIndex={-1}
+                  className="text-lg font-bold text-zinc-900 dark:text-zinc-100 break-words focus:outline-none"
+                >
                   {selectedApp.company}
                 </h2>
                 <p className="text-xs text-zinc-500">{selectedApp.role}</p>
@@ -787,6 +834,7 @@ export function TrackerView({
               <button
                 type="button"
                 onClick={() => setSelectedId(null)}
+                aria-label="Close details"
                 className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
               >
                 <X className="h-4 w-4" />
@@ -950,8 +998,9 @@ export function TrackerView({
                           `Delete ${selectedApp.role} at ${selectedApp.company}?`
                         )
                       ) {
-                        await onDeleteApplication(selectedApp.id);
-                        setSelectedId(null);
+                        if (await onDeleteApplication(selectedApp.id)) {
+                          setSelectedId(null);
+                        }
                       }
                     }}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 px-3 py-2 font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50"

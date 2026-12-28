@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import type {
   Application,
   CompanyRule,
@@ -84,6 +84,15 @@ export function FeedView({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  const listRef = useRef<HTMLDivElement>(null);
+  const detailHeadingRef = useRef<HTMLHeadingElement>(null);
+  // Last list position of the selection, so j/k carry on after it leaves the list
+  const lastIndexRef = useRef(-1);
+  // Set by a keyboard action: where to go if the acted-on listing leaves the list
+  const advanceRef = useRef<{ from: string; order: string[] } | null>(null);
+  // Where focus should land once the selection has rendered
+  const focusNextRef = useRef<"row" | "detail" | null>(null);
 
   const ruleByCompany = useMemo(() => {
     const m = new Map<string, CompanyRuleKind>();
@@ -275,6 +284,55 @@ export function FeedView({
     );
   }, [enrichedJobs, selectedJob]);
 
+  function rowTitle(id: string) {
+    return listRef.current?.querySelector<HTMLButtonElement>(
+      `[data-job-title="${CSS.escape(id)}"]`
+    );
+  }
+
+  useEffect(() => {
+    const idx = filteredJobs.findIndex((j) => j.id === selectedId);
+    const advance = advanceRef.current;
+    advanceRef.current = null;
+    if (idx < 0 && advance && advance.from === selectedId) {
+      const visible = new Set(filteredJobs.map((j) => j.id));
+      focusNextRef.current = "row";
+      setSelectedId(advance.order.find((id) => visible.has(id)) || null);
+    }
+  }, [filteredJobs]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    const idx = filteredJobs.findIndex((j) => j.id === selectedId);
+    if (idx >= 0) lastIndexRef.current = idx;
+    else if (!selectedId) lastIndexRef.current = -1;
+  }, [filteredJobs, selectedId]);
+
+  useEffect(() => {
+    const target = focusNextRef.current;
+    focusNextRef.current = null;
+    if (!selectedId || !target) return;
+    if (target === "detail") {
+      detailHeadingRef.current?.focus({ preventScroll: true });
+      return;
+    }
+    const title = rowTitle(selectedId);
+    title?.focus({ preventScroll: true });
+    title?.closest("[data-job-row]")?.scrollIntoView({ block: "nearest" });
+  }, [selectedId]);
+
+  function openDetails(id: string) {
+    if (id === selectedId) detailHeadingRef.current?.focus({ preventScroll: true });
+    else {
+      focusNextRef.current = "detail";
+      setSelectedId(id);
+    }
+  }
+
+  function closeDetails() {
+    if (selectedId) rowTitle(selectedId)?.focus({ preventScroll: true });
+    setSelectedId(null);
+  }
+
   // Keyboard navigation: j/k move, o open link, a mark applied, x pass, p prefer co, h hide co
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -290,26 +348,44 @@ export function FeedView({
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.key === "Escape" && selectedId) {
-        setSelectedId(null);
+        closeDetails();
         return;
       }
       if (!filteredJobs.length) return;
 
       const idx = filteredJobs.findIndex((j) => j.id === selectedId);
+      const last = filteredJobs.length - 1;
+      const moveTo = (i: number) => {
+        const target = filteredJobs[Math.max(0, Math.min(i, last))];
+        if (target.id === selectedId) return;
+        focusNextRef.current = "row";
+        setSelectedId(target.id);
+      };
+      const planAdvance = () => {
+        if (!selectedId || idx < 0) return;
+        advanceRef.current = {
+          from: selectedId,
+          order: [
+            ...filteredJobs.slice(idx + 1),
+            ...filteredJobs.slice(0, idx).reverse(),
+          ].map((j) => j.id),
+        };
+      };
       if (e.key === "j" || e.key === "ArrowDown") {
         e.preventDefault();
-        const next = filteredJobs[Math.min(idx + 1, filteredJobs.length - 1)];
-        if (next) setSelectedId(next.id);
+        // If the selection just left the list, its old slot holds the next one
+        moveTo(idx >= 0 ? idx + 1 : lastIndexRef.current);
       } else if (e.key === "k" || e.key === "ArrowUp") {
         e.preventDefault();
-        const prev = filteredJobs[Math.max(idx <= 0 ? 0 : idx - 1, 0)];
-        if (prev) setSelectedId(prev.id);
-      } else if (selectedJob) {
+        moveTo((idx >= 0 ? idx : lastIndexRef.current) - 1);
+      } else if (selectedJob && !e.repeat) {
         if (e.key === "o") {
           window.open(selectedJob.url, "_blank", "noopener");
         } else if (e.key === "a" && configured && !selectedJob._app) {
+          planAdvance();
           onQuickApply(selectedJob, "Waiting response");
         } else if (e.key === "x" && configured) {
+          planAdvance();
           onDismissJob(selectedJob, selectedJob._dismissed);
         } else if (e.key === "p" && configured) {
           onSetCompanyRule(
@@ -318,6 +394,7 @@ export function FeedView({
             selectedJob._companyRule === "prefer" ? null : "prefer"
           );
         } else if (e.key === "h" && configured) {
+          planAdvance();
           onSetCompanyRule(
             selectedJob.company,
             selectedJob.company_key,
@@ -598,6 +675,7 @@ export function FeedView({
       {/* Main split pane */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <div
+          ref={listRef}
           className={`${
             selectedJob ? "lg:col-span-7" : "lg:col-span-12"
           } space-y-2`}
@@ -632,8 +710,9 @@ export function FeedView({
               return (
                 <div
                   key={job.id}
+                  data-job-row
                   onClick={() => setSelectedId(job.id)}
-                  className={`group relative rounded-2xl border p-4 cursor-pointer transition ${
+                  className={`group relative scroll-mt-20 scroll-mb-4 rounded-2xl border p-4 cursor-pointer transition ${
                     isSelected
                       ? "border-indigo-500 dark:border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 shadow-sm"
                       : job._companyRule === "prefer"
@@ -669,8 +748,19 @@ export function FeedView({
                         )}
                       </div>
 
-                      <h3 className="mt-1 text-sm sm:text-[15px] font-semibold text-zinc-900 dark:text-zinc-100 leading-snug">
-                        {job.title}
+                      <h3 className="mt-1 text-sm sm:text-[15px] font-semibold text-zinc-900 dark:text-zinc-100 leading-snug break-words">
+                        <button
+                          type="button"
+                          data-job-title={job.id}
+                          aria-current={isSelected || undefined}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openDetails(job.id);
+                          }}
+                          className="max-w-full break-words text-left rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+                        >
+                          {job.title}
+                        </button>
                       </h3>
 
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -872,10 +962,10 @@ export function FeedView({
 
         {/* Detail Split Pane (Desktop sticky panel, Mobile modal sheet) */}
         {selectedJob && (
-          <div className="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4 lg:static lg:z-auto lg:bg-transparent lg:p-0 lg:block lg:col-span-5">
-            <div className="w-full max-h-[88vh] lg:max-h-[calc(100vh-8rem)] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xl lg:shadow-sm lg:sticky lg:top-20">
+          <div className="fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4 lg:sticky lg:inset-auto lg:top-20 lg:z-auto lg:bg-transparent lg:p-0 lg:block lg:col-span-5">
+            <div className="w-full max-h-[88vh] lg:max-h-[calc(100vh-8rem)] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 shadow-xl lg:shadow-sm">
               <div className="flex items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
                     <span>{sourceLabel(selectedJob)}</span>
                     {selectedJob.req_id && (
@@ -885,7 +975,11 @@ export function FeedView({
                       </>
                     )}
                   </div>
-                  <h2 className="mt-1 text-lg font-bold text-zinc-900 dark:text-zinc-100">
+                  <h2
+                    ref={detailHeadingRef}
+                    tabIndex={-1}
+                    className="mt-1 text-lg font-bold text-zinc-900 dark:text-zinc-100 break-words focus:outline-none"
+                  >
                     {selectedJob.title}
                   </h2>
                   <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
@@ -894,7 +988,8 @@ export function FeedView({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setSelectedId(null)}
+                  onClick={closeDetails}
+                  aria-label="Close details"
                   className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-700"
                 >
                   <X className="h-4 w-4" />

@@ -38,13 +38,16 @@ export function StatusSelect({
   value,
   onChange,
   disabled,
+  label = "Status",
 }: {
   value: ApplicationStatus;
   onChange: (next: ApplicationStatus) => void;
   disabled?: boolean;
+  label?: string;
 }) {
   return (
     <select
+      aria-label={label}
       value={value}
       disabled={disabled}
       onClick={(e) => e.stopPropagation()}

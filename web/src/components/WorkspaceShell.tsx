@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import type {
   Application,
   ApplicationStatus,
@@ -29,6 +29,46 @@ import {
 
 type TabId = "feed" | "tracker" | "companies" | "sync";
 
+interface Toast {
+  msg: string;
+  isError?: boolean;
+  action?: { label: string; run: () => void };
+}
+
+const NETWORK_ERROR = "Can't reach the server. Check your connection.";
+
+/** Fetch JSON without ever throwing, so no failed action goes unreported. */
+async function requestJson(
+  url: string,
+  init?: RequestInit
+): Promise<{ ok: boolean; status: number; data: any; error: string }> {
+  let res: Response;
+  try {
+    res = await fetch(url, init);
+  } catch {
+    return { ok: false, status: 0, data: {}, error: NETWORK_ERROR };
+  }
+  const data = await res.json().catch(() => null);
+  if (res.ok && data) return { ok: true, status: res.status, data, error: "" };
+  return {
+    ok: false,
+    status: res.status,
+    data: data || {},
+    error:
+      res.status === 401
+        ? "You've been signed out. Reload to sign in again."
+        : data?.error || `The server returned an error (${res.status}).`,
+  };
+}
+
+function jsonInit(method: string, body: unknown): RequestInit {
+  return {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  };
+}
+
 export function WorkspaceShell() {
   const [tab, setTab] = useState<TabId>("feed");
   const [loading, setLoading] = useState(true);
@@ -44,7 +84,10 @@ export function WorkspaceShell() {
   const [companiesPolled, setCompaniesPolled] = useState<string[]>([]);
 
   const [focusAppId, setFocusAppId] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [hasLoaded, setHasLoaded] = useState(false);
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -64,11 +107,20 @@ export function WorkspaceShell() {
     window.history.replaceState(null, "", url.toString());
   }
 
-  function showToast(msg: string) {
-    setToast(msg);
-    setTimeout(() => {
-      setToast((cur) => (cur === msg ? null : cur));
-    }, 3000);
+  function showToast(msg: string, opts: Omit<Toast, "msg"> = {}) {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    setToast({ msg, ...opts });
+    toastTimer.current = setTimeout(
+      () => setToast(null),
+      opts.isError ? 12000 : opts.action ? 6000 : 3000
+    );
+  }
+
+  function showFailure(what: string, reason: string, retry?: () => void) {
+    showToast(`${what} ${reason}`, {
+      isError: true,
+      action: retry ? { label: "Retry", run: retry } : undefined,
+    });
   }
 
   function toggleTheme() {
@@ -84,15 +136,14 @@ export function WorkspaceShell() {
     if (isRefresh) setRefreshing(true);
     else setLoading(true);
 
-    try {
-      const res = await fetch("/api/workspace", { cache: "no-store" });
-      if (res.status === 401) {
-        window.location.href = "/login";
-        return;
-      }
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to load workspace");
-
+    const { ok, status, data, error } = await requestJson("/api/workspace", {
+      cache: "no-store",
+    });
+    if (status === 401) {
+      window.location.href = "/login";
+      return;
+    }
+    if (ok) {
       setConfigured(Boolean(data.configured));
       setUserEmail(data.userEmail || null);
       setJobs(data.jobs || []);
@@ -101,12 +152,13 @@ export function WorkspaceShell() {
       setDismissedJobs(data.dismissedJobs || []);
       setPollMeta(data.pollMeta || null);
       setCompaniesPolled(data.companiesPolled || []);
-    } catch (err: any) {
-      showToast(err?.message || "Could not load workspace data");
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
+      setHasLoaded(true);
+      setLoadError(null);
+    } else {
+      setLoadError(error);
     }
+    setLoading(false);
+    setRefreshing(false);
   }, []);
 
   useEffect(() => {
@@ -115,14 +167,21 @@ export function WorkspaceShell() {
 
   // --- Mutations ---
 
+  function upsertApplication(saved: Application) {
+    setApplications((prev) =>
+      prev.some((a) => a.id === saved.id)
+        ? prev.map((a) => (a.id === saved.id ? saved : a))
+        : [saved, ...prev]
+    );
+  }
+
   async function handleQuickApply(
     job: Job,
     status: "Waiting response" | "Saved" = "Waiting response"
   ) {
-    const res = await fetch("/api/applications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const { ok, data, error } = await requestJson(
+      "/api/applications",
+      jsonInit("POST", {
         job_id: job.id,
         company: job.company,
         role: job.title,
@@ -133,20 +192,19 @@ export function WorkspaceShell() {
         job_url: job.url,
         locations: job.locations,
         source: job.source,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showToast(data.error || "Could not save application");
+      })
+    );
+    if (!ok) {
+      showFailure(
+        status === "Saved"
+          ? `Couldn't save ${job.title}.`
+          : `Couldn't mark ${job.title} applied.`,
+        error,
+        () => handleQuickApply(job, status)
+      );
       return;
     }
-    const saved = data.application as Application;
-    setApplications((prev) => {
-      const exists = prev.some((a) => a.id === saved.id);
-      return exists
-        ? prev.map((a) => (a.id === saved.id ? saved : a))
-        : [saved, ...prev];
-    });
+    upsertApplication(data.application as Application);
     showToast(
       status === "Saved"
         ? `Saved ${job.title} at ${job.company}`
@@ -154,6 +212,7 @@ export function WorkspaceShell() {
     );
   }
 
+  /** Resolves false on failure so the form can stay open with its contents. */
   async function handleAddManualApplication(payload: {
     company: string;
     role: string;
@@ -164,31 +223,26 @@ export function WorkspaceShell() {
     locations: string[];
     source: string;
     notes: string;
-  }) {
-    const res = await fetch("/api/applications", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showToast(data.error || "Failed to add application");
-      return;
+  }): Promise<boolean> {
+    const { ok, data, error } = await requestJson(
+      "/api/applications",
+      jsonInit("POST", payload)
+    );
+    if (!ok) {
+      showFailure("Couldn't add the application.", error);
+      return false;
     }
     const saved = data.application as Application;
-    setApplications((prev) => {
-      const exists = prev.some((a) => a.id === saved.id);
-      return exists
-        ? prev.map((a) => (a.id === saved.id ? saved : a))
-        : [saved, ...prev];
-    });
+    upsertApplication(saved);
     showToast(`Added ${saved.role} at ${saved.company}`);
+    return true;
   }
 
   async function handleUpdateApplication(
     id: string,
     patch: Partial<Application>
-  ) {
+  ): Promise<boolean> {
+    const before = applications.find((a) => a.id === id);
     // Optimistic update
     setApplications((prev) =>
       prev.map((a) =>
@@ -200,71 +254,107 @@ export function WorkspaceShell() {
                 ? companyKey(patch.company)
                 : a.company_key,
               last_update:
-                patch.status && !patch.last_update ? todayISO() : a.last_update,
+                patch.last_update ||
+                (patch.status && patch.status !== a.status
+                  ? todayISO()
+                  : a.last_update),
             }
           : a
       )
     );
 
-    const res = await fetch(`/api/applications/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(patch),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      showToast(data.error || "Update failed");
-      await loadWorkspace(true);
-      return;
+    const { ok, data, error } = await requestJson(
+      `/api/applications/${id}`,
+      jsonInit("PATCH", patch)
+    );
+    if (!ok) {
+      if (before) {
+        setApplications((prev) => prev.map((a) => (a.id === id ? before : a)));
+      }
+      showFailure(
+        `Couldn't update ${before?.company || "the application"}.`,
+        error
+      );
+      return false;
     }
     setApplications((prev) =>
       prev.map((a) => (a.id === id ? (data.application as Application) : a))
     );
     showToast("Updated application");
+    return true;
   }
 
-  async function handleDeleteApplication(id: string) {
-    const res = await fetch(`/api/applications/${id}`, { method: "DELETE" });
-    if (!res.ok) {
-      showToast("Failed to delete application");
-      return;
+  async function handleDeleteApplication(id: string): Promise<boolean> {
+    const { ok, error } = await requestJson(`/api/applications/${id}`, {
+      method: "DELETE",
+    });
+    if (!ok) {
+      showFailure("Couldn't delete the application.", error);
+      return false;
     }
     setApplications((prev) => prev.filter((a) => a.id !== id));
     showToast("Removed application");
+    return true;
+  }
+
+  function setDismissedLocally(job: Job, dismissed: boolean) {
+    setDismissedJobs((prev) => {
+      const rest = prev.filter((d) => d.job_id !== job.id);
+      if (!dismissed) return rest;
+      return [
+        {
+          job_id: job.id,
+          company: job.company,
+          title: job.title,
+          dismissed_at: new Date().toISOString(),
+        },
+        ...rest,
+      ];
+    });
   }
 
   async function handleDismissJob(job: Job, undo = false) {
-    if (undo) {
-      setDismissedJobs((prev) => prev.filter((d) => d.job_id !== job.id));
-      const res = await fetch(
-        `/api/jobs/dismiss?job_id=${encodeURIComponent(job.id)}`,
-        { method: "DELETE" }
+    setDismissedLocally(job, !undo);
+    const { ok, error } = undo
+      ? await requestJson(
+          `/api/jobs/dismiss?job_id=${encodeURIComponent(job.id)}`,
+          { method: "DELETE" }
+        )
+      : await requestJson(
+          "/api/jobs/dismiss",
+          jsonInit("POST", {
+            job_id: job.id,
+            company: job.company,
+            title: job.title,
+          })
+        );
+    if (!ok) {
+      setDismissedLocally(job, undo);
+      showFailure(
+        undo ? `Couldn't restore ${job.title}.` : `Couldn't pass on ${job.title}.`,
+        error,
+        () => handleDismissJob(job, undo)
       );
-      if (!res.ok) await loadWorkspace(true);
-      else showToast(`Restored ${job.title}`);
       return;
     }
+    if (undo) showToast(`Restored ${job.title}`);
+    else
+      showToast(`Passed on ${job.title}`, {
+        action: { label: "Undo", run: () => handleDismissJob(job, true) },
+      });
+  }
 
-    const optimistic: DismissedJob = {
-      job_id: job.id,
-      company: job.company,
-      title: job.title,
-      dismissed_at: new Date().toISOString(),
-    };
-    setDismissedJobs((prev) => [
-      optimistic,
-      ...prev.filter((d) => d.job_id !== job.id),
-    ]);
-    const res = await fetch("/api/jobs/dismiss", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        job_id: job.id,
-        company: job.company,
-        title: job.title,
-      }),
+  function setRuleLocally(
+    companyName: string,
+    key: string,
+    rule: CompanyRuleKind | null
+  ) {
+    setCompanyRules((prev) => {
+      const rest = prev.filter((r) => r.company_key !== key);
+      return rule
+        ? [{ company_key: key, company_name: companyName, rule, notes: "" }, ...rest]
+        : rest;
     });
-    if (!res.ok) await loadWorkspace(true);
   }
 
   async function handleSetCompanyRule(
@@ -272,44 +362,38 @@ export function WorkspaceShell() {
     key: string,
     rule: CompanyRuleKind | null
   ) {
-    if (!rule) {
-      setCompanyRules((prev) => prev.filter((r) => r.company_key !== key));
-      const res = await fetch(
-        `/api/companies/rules?company_key=${encodeURIComponent(key)}`,
-        { method: "DELETE" }
+    const before =
+      companyRules.find((r) => r.company_key === key)?.rule || null;
+    setRuleLocally(companyName, key, rule);
+    const { ok, error } = rule
+      ? await requestJson(
+          "/api/companies/rules",
+          jsonInit("POST", {
+            company_key: key,
+            company_name: companyName,
+            rule,
+          })
+        )
+      : await requestJson(
+          `/api/companies/rules?company_key=${encodeURIComponent(key)}`,
+          { method: "DELETE" }
+        );
+    if (!ok) {
+      setRuleLocally(companyName, key, before);
+      showFailure(
+        `Couldn't change the rule for ${companyName}.`,
+        error,
+        () => handleSetCompanyRule(companyName, key, rule)
       );
-      if (!res.ok) await loadWorkspace(true);
-      else showToast(`Removed rule for ${companyName}`);
       return;
     }
-
-    const optimistic: CompanyRule = {
-      company_key: key,
-      company_name: companyName,
-      rule,
-      notes: "",
-    };
-    setCompanyRules((prev) => [
-      optimistic,
-      ...prev.filter((r) => r.company_key !== key),
-    ]);
-
-    const res = await fetch("/api/companies/rules", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        company_key: key,
-        company_name: companyName,
-        rule,
-      }),
-    });
-    if (!res.ok) await loadWorkspace(true);
-    else
-      showToast(
-        rule === "prefer"
-          ? `★ Preferred ${companyName}`
-          : `⊘ Hid ${companyName}`
-      );
+    showToast(
+      rule === "prefer"
+        ? `★ Preferred ${companyName}`
+        : rule === "hide"
+          ? `⊘ Hid ${companyName}`
+          : `Removed rule for ${companyName}`
+    );
   }
 
   function handleOpenInTracker(appId: string) {
@@ -448,7 +532,45 @@ export function WorkspaceShell() {
 
       {/* Main Content */}
       <main className="mx-auto max-w-7xl w-full flex-1 px-4 pt-5">
-        {loading ? (
+        {!loading && loadError && hasLoaded && (
+          <div
+            role="alert"
+            className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/40 px-4 py-2.5 text-xs text-rose-700 dark:text-rose-300"
+          >
+            <span>
+              Couldn&apos;t refresh. {loadError} You&apos;re seeing the last
+              loaded data.
+            </span>
+            <button
+              type="button"
+              onClick={() => loadWorkspace(true)}
+              disabled={refreshing}
+              className="font-semibold underline underline-offset-2 disabled:opacity-50"
+            >
+              {refreshing ? "Retrying..." : "Retry"}
+            </button>
+          </div>
+        )}
+        {!loading && !hasLoaded ? (
+          <div
+            role="alert"
+            className="rounded-2xl border border-rose-200 dark:border-rose-900/60 bg-white dark:bg-zinc-900 p-12 text-center"
+          >
+            <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
+              Your workspace didn&apos;t load
+            </p>
+            <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
+              {loadError}
+            </p>
+            <button
+              type="button"
+              onClick={() => loadWorkspace(false)}
+              className="mt-4 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 hover:opacity-90 transition"
+            >
+              Retry
+            </button>
+          </div>
+        ) : loading ? (
           <div className="space-y-3">
             {[1, 2, 3, 4, 5].map((i) => (
               <div
@@ -534,8 +656,24 @@ export function WorkspaceShell() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-16 sm:bottom-6 right-4 z-50 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-white dark:text-zinc-900 shadow-lg">
-          {toast}
+        <div
+          role={toast.isError ? "alert" : "status"}
+          className="fixed bottom-16 sm:bottom-6 left-4 sm:left-auto right-4 z-[60] flex items-center justify-between gap-4 sm:max-w-md rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2.5 text-xs font-medium text-white dark:text-zinc-900 shadow-lg"
+        >
+          <span className="min-w-0 break-words">{toast.msg}</span>
+          {toast.action && (
+            <button
+              type="button"
+              onClick={() => {
+                const { run } = toast.action!;
+                setToast(null);
+                run();
+              }}
+              className="shrink-0 font-semibold underline underline-offset-2"
+            >
+              {toast.action.label}
+            </button>
+          )}
         </div>
       )}
     </div>
