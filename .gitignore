@@ -1,2 +1,12 @@
 __pycache__/
 .claude/
+.DS_Store
+.env
+.env.*
+!.env.example
+details.json
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+web/*.tsbuildinfo
