@@ -264,3 +264,17 @@ drop trigger if exists trg_company_rules_updated_at on public.company_rules;
 create trigger trg_company_rules_updated_at
   before update on public.company_rules
   for each row execute function public.touch_updated_at();
+
+-- ----------------------------------------------------------------------------
+-- 6. API Role Grants (RLS still restricts authenticated access solely to owner)
+-- ----------------------------------------------------------------------------
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant execute on function public.is_owner() to authenticated, service_role;
+grant execute on function public.claim_workspace_if_unclaimed() to authenticated, service_role;
+alter default privileges in schema public
+  grant select, insert, update, delete on tables to authenticated, service_role;
+
+notify pgrst, 'reload schema';
+
