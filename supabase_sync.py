@@ -26,7 +26,8 @@ SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 PAGE_SIZE = 1000
 BATCH_SIZE = 500
 _TIMEOUT = 30
-_UA = "Mozilla/5.0 (job-watcher-supabase)"
+# Must NOT start with "Mozilla/": Supabase blocks sb_secret_ keys when User-Agent looks like a browser.
+_UA = "job-watcher-python/1.0"
 
 
 def enabled():
@@ -36,13 +37,21 @@ def enabled():
 def _headers(extra=None):
     h = {
         "apikey": SUPABASE_SERVICE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_KEY}",
         "Content-Type": "application/json",
         "User-Agent": _UA,
     }
+    # Legacy JWT service_role keys (eyJ...) require Authorization: Bearer;
+    # newer opaque sb_secret_... keys are passed solely in the apikey header.
+    if not SUPABASE_SERVICE_KEY.startswith(("sb_secret_", "sb_publishable_")):
+        h["Authorization"] = f"Bearer {SUPABASE_SERVICE_KEY}"
     if extra:
         h.update(extra)
     return h
+
+
+def verify_connection(ctx):
+    """Fail fast in <1s before spending 5+ minutes polling 1,000 ATS boards."""
+    _request("GET", "watcher_meta", ctx, query={"select": "key", "limit": "1"})
 
 
 def _request(method, path, ctx, query=None, body=None, prefer=None):

@@ -1068,6 +1068,8 @@ def main():
         sys.exit(1 if suggest_boards(mode) else 0)   # a PR that didn't open
 
     print(f"[{datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}] polling...")
+    if supabase_sync.enabled():
+        supabase_sync.verify_connection(SSL_CTX)
     all_jobs = fetch_all()
     hits = [j for j in all_jobs if matches(j)]
     deduped = drop_cross_source_dupes(hits)
