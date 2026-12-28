@@ -1,8 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
+import { cleanSupabaseUrl } from "./client";
 
 export function isAdminConfigured(): boolean {
   return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    cleanSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL) &&
       process.env.SUPABASE_SERVICE_ROLE_KEY
   );
 }
@@ -14,8 +15,8 @@ export function createAdminSupabase() {
     );
   }
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    cleanSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
+    process.env.SUPABASE_SERVICE_ROLE_KEY!.trim(),
     {
       auth: {
         autoRefreshToken: false,

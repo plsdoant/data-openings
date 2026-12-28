@@ -15,7 +15,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+def _clean_supabase_url(raw):
+    u = (raw or "").strip().rstrip("/")
+    return re.sub(r"/(?:rest|auth|storage)/v1$", "", u, flags=re.I)
+
+
+SUPABASE_URL = _clean_supabase_url(os.environ.get("SUPABASE_URL", ""))
 SUPABASE_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
 
 PAGE_SIZE = 1000
