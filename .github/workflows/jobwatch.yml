@@ -3,10 +3,10 @@ name: job watch
 on:
   schedule:
     - cron: "17 */4 * * *"    # backup only; GitHub often starts these hours late
-  workflow_dispatch:          # hourly trigger from cron-job.org, or manual from the UI
+  workflow_dispatch:          # 15-min / hourly trigger from cron-job.org, or manual from the UI
 
 permissions:
-  contents: write             # needed to commit seen.json back
+  contents: write             # only used when Supabase secrets are not yet set
 
 concurrency:
   group: jobwatch
@@ -15,10 +15,13 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main           # latest state, even if this run waited behind another
+          ref: main           # latest code, even if this run waited behind another
 
       - uses: actions/setup-python@v5
         with:
@@ -31,7 +34,8 @@ jobs:
           WEBHOOK_KIND: discord
         run: python job_bot.py
 
-      - name: Save state
+      - name: Save state (legacy git fallback when Supabase is not configured)
+        if: ${{ env.SUPABASE_URL == '' || env.SUPABASE_SERVICE_ROLE_KEY == '' }}
         run: |
           git config user.name  "job-bot"
           git config user.email "job-bot@users.noreply.github.com"

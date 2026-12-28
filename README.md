@@ -1,10 +1,57 @@
 # data-openings
 
-A watcher for US data analyst internships. Every hour it checks three
-sources, keeps the roles that look like analyst internships, posts anything
-new to Discord, and publishes the current set as a small website.
+A watcher for US data analyst and data science internships, paired with a
+private Next.js + Supabase personal workspace (`web/`) for cross-device job
+triage, company preferences, and automated application tracking.
 
-Site: https://plsdoant.github.io/data-openings/
+Every 15 minutes (via `workflow_dispatch`), the Python watcher polls Simplify,
+Jobright, and ~1,044 direct ATS company boards, alerts Discord on new openings,
+reads full posting requirements via `details.py`, and syncs active jobs + state
+into Supabase.
+
+## Personal Workspace Setup (Supabase + Vercel + Claude Mailbox Agent)
+
+1. **Create a Supabase project** and run
+   [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql)
+   once in the Supabase SQL Editor.
+2. **Add GitHub Actions secrets** (Settings → Secrets and variables → Actions):
+   - `SUPABASE_URL` — your Supabase project URL (`https://xxxx.supabase.co`)
+   - `SUPABASE_SERVICE_ROLE_KEY` — your Supabase `service_role` secret key
+   - Keep `WEBHOOK_URL` (and optional `WEBHOOK_URL_ATS`) unchanged for Discord.
+   - Once those two secrets are added, the 15-minute watcher automatically
+     bootstraps from `seen.json` on its first run (no duplicate Discord pings)
+     and stops committing `state: ...` commits to `main`. You can also seed
+     immediately from your terminal:
+     ```bash
+     SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... python3 job_bot.py --sync-supabase
+     ```
+3. **Deploy `web/` to Vercel**:
+   - Import this repository in Vercel and set **Root Directory** to `web`.
+   - Add environment variables (see [`web/.env.example`](web/.env.example)):
+     - `NEXT_PUBLIC_SUPABASE_URL`
+     - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+     - `SUPABASE_SERVICE_ROLE_KEY`
+     - `ALLOWED_USER_EMAIL` (your email address — locks login & RLS strictly to you)
+     - `AGENT_API_KEY` (any random secret token, e.g. `openssl rand -hex 24`)
+   - In Supabase → Authentication → URL Configuration, set **Site URL** to your
+     Vercel domain and add `https://<your-vercel-domain>/auth/callback` under
+     **Redirect URLs**.
+4. **Import your Google Sheet & connect your Claude Mailbox Scheduled Task**:
+   - Sign in on your Vercel site, open the **Agent & Import** tab, paste your
+     Google Sheet link (or upload CSV), and click **Sync Sheet Now**.
+   - Copy the ready-made prompt in **Claude 4x/Day Mailbox Agent API** into your
+     scheduled Claude task so Gmail status updates (`Waiting response`,
+     `Assessment`, `Interviewing`, `Offer`, `Rejected`) write directly to your
+     workspace.
+
+To run the web app locally:
+
+```bash
+cd web
+cp .env.example .env.local   # fill in your Supabase keys (or run without them for local read-only preview)
+npm install
+npm run dev
+```
 
 ## How it works
 

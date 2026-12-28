@@ -27,7 +27,9 @@ from itertools import combinations
 from pathlib import Path
 
 import ats
+import details
 import jobright
+import supabase_sync
 
 # ---------------------------------------------------------------------------
 # CONFIG
@@ -543,53 +545,105 @@ def _site_source(job):
     return "simplify", None
 
 
-def export_site(hits, all_jobs):
-    """Write docs/jobs.json: every listing that currently passes the filters,
-    newest first, plus a little metadata for the page header.
+def export_site(hits, all_jobs, details_cache=None):
+    """Export every listing that currently passes the filters.
 
-    first_seen is carried over from the previous export so the site can say
-    when the watcher first noticed a role, not just when it was posted. It
-    comes from whichever copy of the role was noticed first, so it holds when
-    dedupe swaps the kept copy."""
+    When Supabase is configured, upserts listings + extracted details into
+    Supabase (and marks dropped listings inactive without deleting them).
+    Otherwise writes docs/jobs.json as a local/static fallback."""
+    use_sb = supabase_sync.enabled()
     prev = {}
-    if SITE_FILE.exists():
+    prev_active_ids = set()
+    if use_sb:
+        prev, prev_active_ids = supabase_sync.load_existing_first_seen(SSL_CTX, SITE_FILE)
+    elif SITE_FILE.exists():
         try:
             prev = {j["id"]: j.get("first_seen")
                     for j in json.loads(SITE_FILE.read_text()).get("jobs", [])}
         except (ValueError, KeyError, TypeError):
             pass
+
     now = int(time.time())
+    info = details_cache if details_cache is not None else details.load(SSL_CTX if use_sb else None)
     jobs = []
+    sb_rows = []
     for j in sorted(hits, key=lambda x: x.get("date_posted") or 0, reverse=True):
         source, board = _site_source(j)
-        jobs.append({
-            "id": job_key(j),
-            "title": j.get("title", ""),
-            "company": j.get("company_name", ""),
-            "locations": [l for l in (j.get("locations") or []) if l],
-            "terms": [t for t in (j.get("terms") or [])
-                      if t.strip().lower() not in ("n/a", "na", "")],
-            "url": j.get("url", ""),
-            "posted": j.get("date_posted") or 0,
-            "updated": j.get("date_updated") or 0,
-            "first_seen": min((prev[k] for k in seen_keys(j) if prev.get(k)),
-                              default=now),
+        jid = job_key(j)
+        company = j.get("company_name", "")
+        title = j.get("title", "")
+        url = j.get("url", "")
+        locations = [l for l in (j.get("locations") or []) if l]
+        terms = [t for t in (j.get("terms") or [])
+                 if t.strip().lower() not in ("n/a", "na", "")]
+        posted = j.get("date_posted") or 0
+        updated = j.get("date_updated") or 0
+        s_keys = sorted(seen_keys(j))
+        first_seen = min((prev[k] for k in s_keys if prev.get(k)), default=now)
+        read_details = details.public(info.get(jid))
+
+        entry = {
+            "id": jid,
+            "title": title,
+            "company": company,
+            "locations": locations,
+            "terms": terms,
+            "url": url,
+            "posted": posted,
+            "updated": updated,
+            "first_seen": first_seen,
             "source": source,
             "board": board,
             "category": j.get("category"),
             "sponsorship": j.get("sponsorship"),
             "degrees": j.get("degrees") or [],
             "company_url": j.get("company_url"),
+        }
+        if read_details:
+            entry["details"] = read_details
+        jobs.append(entry)
+
+        sb_rows.append({
+            "id": jid,
+            "dedupe_key": dedupe_key(j),
+            "req_id": supabase_sync.extract_req_id(jid, url, title) or None,
+            "title": title,
+            "company": company,
+            "company_key": _company_key(company) or _norm(company).replace(" ", "") or "unknown",
+            "locations": locations,
+            "terms": terms,
+            "url": url,
+            "posted_ts": posted,
+            "updated_ts": updated,
+            "first_seen_ts": first_seen,
+            "last_seen_ts": now,
+            "source": source,
+            "board": board,
+            "category": j.get("category"),
+            "sponsorship": j.get("sponsorship"),
+            "degrees": j.get("degrees") or [],
+            "company_url": j.get("company_url"),
+            "details": read_details,
+            "seen_keys": s_keys,
+            "is_active": True,
         })
+
     is_ats = lambda j: str(j.get("source", "")).startswith("ats:")
+    scanned = {
+        "feeds": sum(1 for j in all_jobs if not is_ats(j)),
+        "ats": sum(1 for j in all_jobs if is_ats(j)),
+        "boards": len(ats.COMPANIES),
+    }
+    polled_names = ats.company_names()
+
+    if use_sb:
+        supabase_sync.sync_jobs(sb_rows, prev_active_ids, scanned, polled_names, now, SSL_CTX)
+        return
+
     payload = {
         "generated_at": now,
-        "scanned": {
-            "feeds": sum(1 for j in all_jobs if not is_ats(j)),
-            "ats": sum(1 for j in all_jobs if is_ats(j)),
-            "boards": len(ats.COMPANIES),
-        },
-        "companies_polled": ats.company_names(),
+        "scanned": scanned,
+        "companies_polled": polled_names,
         "jobs": jobs,
     }
     SITE_FILE.parent.mkdir(exist_ok=True)
@@ -989,8 +1043,14 @@ def main():
                     help="post the N newest matches to check formatting; "
                          "does not modify seen.json")
     ap.add_argument("--export", action="store_true",
-                    help="write docs/jobs.json for the site and exit; "
-                         "posts nothing, leaves seen.json alone")
+                    help="sync active listings to Supabase (or docs/jobs.json) "
+                         "and exit; posts nothing, leaves seen state alone")
+    ap.add_argument("--details", action="store_true",
+                    help="read every unread matching posting now, export "
+                         "listings, and exit; posts nothing")
+    ap.add_argument("--sync-supabase", action="store_true",
+                    help="bootstrap/sync seen state, posting details, and "
+                         "active listings into Supabase without posting to Discord")
     ap.add_argument("--suggest-boards", action="store_true",
                     help="add boards/ files for feed companies that aren't "
                          "polled directly yet, then exit (with --dry-run, "
@@ -1008,6 +1068,8 @@ def main():
         sys.exit(1 if suggest_boards(mode) else 0)   # a PR that didn't open
 
     print(f"[{datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}] polling...")
+    if supabase_sync.enabled():
+        supabase_sync.verify_connection(SSL_CTX)
     all_jobs = fetch_all()
     hits = [j for j in all_jobs if matches(j)]
     deduped = drop_cross_source_dupes(hits)
@@ -1022,10 +1084,29 @@ def main():
         export_site(hits, all_jobs)
         return
 
-    state = {}
-    if STATE_FILE.exists():
-        state = json.loads(STATE_FILE.read_text())
+    if args.details:
+        d_cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX, limit=None)
+        export_site(hits, all_jobs, details_cache=d_cache)
+        return
+
+    use_sb = supabase_sync.enabled()
+    initial_seen = set()
+    if use_sb:
+        state, initial_seen = supabase_sync.load_watcher_state(SSL_CTX, STATE_FILE)
+    else:
+        state = json.loads(STATE_FILE.read_text()) if STATE_FILE.exists() else {}
     seen = set(state.get("seen", []))
+
+    if args.sync_supabase:
+        if not use_sb:
+            sys.exit("ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set for --sync-supabase")
+        d_cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX, limit=None)
+        export_site(hits, all_jobs, details_cache=d_cache)
+        for j in hits:
+            seen |= seen_keys(j)
+        state["seen"] = sorted(seen)
+        supabase_sync.save_watcher_state(state, initial_seen, SSL_CTX)
+        return
 
     fresh = [j for j in hits if not (seen_keys(j) & seen)]
     fresh.sort(key=lambda j: j.get("date_posted", 0), reverse=True)
@@ -1039,9 +1120,14 @@ def main():
         return
 
     if args.seed:
-        state["seen"] = sorted(set().union(*(seen_keys(j) for j in hits))
-                               if hits else [])
-        STATE_FILE.write_text(json.dumps(state))
+        seeded = set(seen)
+        if hits:
+            seeded |= set().union(*(seen_keys(j) for j in hits))
+        state["seen"] = sorted(seeded)
+        if use_sb:
+            supabase_sync.save_watcher_state(state, initial_seen, SSL_CTX)
+        else:
+            STATE_FILE.write_text(json.dumps(state))
         print(f"  seeded {len(hits)} listings. Future runs alert on new ones only.")
         return
 
@@ -1057,12 +1143,20 @@ def main():
     # briefly disappears from the feed doesn't re-alert when it comes back.
     # post_status may stash heartbeat message ids in state, so save after.
     if not args.dry_run:
-        export_site(hits, all_jobs)
+        d_cache = None
+        try:
+            d_cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX)
+        except Exception as e:
+            print(f"  WARN: reading postings failed: {e}", file=sys.stderr)
+        export_site(hits, all_jobs, details_cache=d_cache)
         post_status(fresh, all_jobs, state)
         for j in hits:
             seen |= seen_keys(j)
         state["seen"] = sorted(seen)
-        STATE_FILE.write_text(json.dumps(state))
+        if use_sb:
+            supabase_sync.save_watcher_state(state, initial_seen, SSL_CTX)
+        else:
+            STATE_FILE.write_text(json.dumps(state))
 
 
 if __name__ == "__main__":

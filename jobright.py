@@ -25,7 +25,9 @@ REPOS = [
 ]
 
 _TIMEOUT = 30
-_LINK = re.compile(r"\[([^\]]*)\]\(([^)]*)\)")
+# The text may hold one level of its own brackets: "[Intern [Summer 2027]](url)".
+_LINK = re.compile(
+    r"\[((?:[^\[\]]|\[[^\[\]]*\])*|[^\]]*)\]\(([^)]*)\)")
 _JOB_ID = re.compile(r"/jobs/info/([0-9a-zA-Z]+)")
 _MONTHS = {m: i for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun",
