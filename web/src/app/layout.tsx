@@ -1,17 +1,33 @@
 import type { Metadata, Viewport } from "next";
+import { Alegreya_Sans, Literata } from "next/font/google";
 import "./globals.css";
 
+const alegreyaSans = Alegreya_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-alegreya-sans",
+  display: "swap",
+});
+
+// Only fetched where Iowan Old Style isn't installed.
+const literata = Literata({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-literata",
+  display: "swap",
+  preload: false,
+});
+
 export const metadata: Metadata = {
-  title: "Data Openings — Personal Workspace",
-  description:
-    "Data analyst & data science internship feed, company preferences, and application tracker.",
+  title: "Data Openings",
+  description: "Data internships to sort, and the applications sent so far.",
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  viewportFit: "cover",
 };
 
 const themeInitScript = `
@@ -32,11 +48,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${alegreyaSans.variable} ${literata.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen font-sans">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

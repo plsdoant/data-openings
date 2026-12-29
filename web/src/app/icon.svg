@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- One leaf of the plant: an outline shape from components/plant/leaves.ts -->
+  <style>.k{fill:#2c3c25}@media(prefers-color-scheme:dark){.k{fill:#d3dabf}}</style>
+  <g transform="translate(4.6 27.4) rotate(-48) scale(1.05 1.3)">
+    <path fill="#86ad55" d="M0 -.8 3-5.4 9.6-8.6 18-7.9 26-3.8 33.5 3.6 25 1.4 12-1.1z"/>
+    <path class="k" d="M.4 1.2 12 1 24.6 3.3 33 5 25 6.4 15.4 8.7 6.4 7.2 1.8 3.8z"/>
+    <path class="k" d="M-5.6.6-.4-1.5 1.6.9-5 2.8z"/>
+  </g>
+</svg>
