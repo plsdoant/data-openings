@@ -6,6 +6,7 @@ import { companyKey } from "@/lib/utils";
 import { SearchField } from "./feed/FilterSentence";
 import { useMedia } from "./hooks";
 import { STRIP } from "./plant/marks";
+import { Icon } from "./plant/Plant";
 import type { Workspace } from "./useWorkspace";
 import { plural } from "./words";
 
@@ -27,21 +28,55 @@ function Strip() {
   );
 }
 
+const OPEN_RULES = "do_open_rules";
+
+/** Which lists of rules were left open. They start closed. */
+function readOpen(): CompanyRuleKind[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(OPEN_RULES) || "null");
+    if (Array.isArray(saved)) return saved;
+  } catch {
+    /* start closed */
+  }
+  return [];
+}
+
 function RuleList({
+  kind,
   title,
   rules,
   jobs,
   ws,
 }: {
+  kind: CompanyRuleKind;
   title: string;
   rules: CompanyRule[];
   jobs: Map<string, number>;
   ws: Workspace;
 }) {
+  // The page only draws this once the workspace has loaded, so storage is there.
+  const [open, setOpen] = useState(() => readOpen().includes(kind));
+
+  function toggle() {
+    setOpen(!open);
+    try {
+      const others = readOpen().filter((k) => k !== kind);
+      localStorage.setItem(OPEN_RULES, JSON.stringify(open ? others : [...others, kind]));
+    } catch {
+      /* not remembered */
+    }
+  }
+
   return (
     <section>
-      <h2>{title}</h2>
-      <ul>
+      <h2>
+        <button type="button" aria-expanded={open} aria-controls={`rules-${kind}`} onClick={toggle}>
+          <span className="rules-title">{title}</span>{" "}
+          <span className="rules-count">{plural(rules.length, "company", "companies")}</span>
+          <Icon name="arrow" size={14} />
+        </button>
+      </h2>
+      <ul id={`rules-${kind}`} hidden={!open}>
         {rules.map((r) => {
           const other = r.rule === "prefer" ? "hide" : "prefer";
           return (
@@ -145,8 +180,8 @@ export function CompaniesView({ ws }: { ws: Workspace }) {
 
       {preferred.length + hidden.length > 0 ? (
         <div className="rules">
-          {preferred.length > 0 && <RuleList title="Preferred" rules={preferred} jobs={jobs} ws={ws} />}
-          {hidden.length > 0 && <RuleList title="Hidden" rules={hidden} jobs={jobs} ws={ws} />}
+          {preferred.length > 0 && <RuleList kind="prefer" title="Preferred" rules={preferred} jobs={jobs} ws={ws} />}
+          {hidden.length > 0 && <RuleList kind="hide" title="Hidden" rules={hidden} jobs={jobs} ws={ws} />}
         </div>
       ) : (
         <p className="companies-help">

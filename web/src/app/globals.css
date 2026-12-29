@@ -1516,11 +1516,36 @@ dialog::backdrop {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 24px 60px;
   max-width: 900px;
-  margin-top: 20px;
+  margin-top: 13px;
 }
 .rules h2 {
   font-size: var(--head);
   line-height: var(--head-line);
+}
+.rules h2 button {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 7px;
+}
+.rules-count {
+  font-family: var(--sans);
+  font-size: var(--body);
+  line-height: var(--body-line);
+  color: var(--muted);
+}
+.rules h2 button:hover .rules-title {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.rules h2 svg {
+  align-self: center;
+  transition: rotate 120ms var(--ease);
+}
+.rules h2 button[aria-expanded="false"] svg {
+  rotate: -90deg;
 }
 .rules li {
   display: flex;
