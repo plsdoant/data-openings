@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ParsedSheetRow } from "./csv";
 import type { Application, ApplicationStatus, Job } from "./types";
 import {
   companyKey,
@@ -374,4 +375,125 @@ export async function upsertSmartApplication(
     from_status: null,
     to_status: status,
   };
+}
+
+/** Work out what a sheet or CSV would add and change, without saving anything. */
+export function planSheetImport(
+  existingApps: Application[],
+  knownJobs: Pick<
+    Job,
+    "id" | "company_key" | "title" | "req_id" | "url" | "locations"
+  >[],
+  rows: ParsedSheetRow[]
+) {
+  const toInsert: Record<string, any>[] = [];
+  const toUpdate: { id: string; patch: Record<string, any> }[] = [];
+  let unchanged = 0;
+
+  // Keep an in-memory working copy so duplicate rows inside the same CSV also merge cleanly
+  const workingApps: Application[] = [...existingApps];
+
+  for (const row of rows) {
+    const match = findMatchingApplication(workingApps, {
+      company: row.company,
+      role: row.role,
+      req_id: row.req_id,
+      applied_date: row.applied_date,
+      last_update: row.last_update,
+      latest_email: row.latest_email,
+    });
+
+    const matchedJob = findMatchingJob(
+      knownJobs,
+      row.company,
+      row.role,
+      row.req_id
+    );
+
+    if (match && !match.id.startsWith("pending-")) {
+      const nextRole =
+        isUnnamedRole(match.role) && !isUnnamedRole(row.role)
+          ? row.role
+          : isUnnamedRole(match.role) && matchedJob
+            ? matchedJob.title
+            : match.role;
+      const nextReq = match.req_id || row.req_id || matchedJob?.req_id || "";
+      const nextEmail = row.latest_email || match.latest_email || "";
+      const nextNotes = row.notes
+        ? match.notes && !row.notes.includes(match.notes)
+          ? `${match.notes}\n${row.notes}`
+          : row.notes
+        : match.notes;
+      const nextUrl = match.job_url || row.job_url || matchedJob?.url || "";
+      const nextJobId = match.job_id || matchedJob?.id || null;
+
+      const useIncomingStatus =
+        row.last_update >= (match.last_update || match.applied_date);
+      const nextStatus = useIncomingStatus ? row.status : match.status;
+      const nextLastUpdate =
+        row.last_update > match.last_update
+          ? row.last_update
+          : match.last_update;
+
+      if (
+        nextRole !== match.role ||
+        nextReq !== match.req_id ||
+        nextEmail !== match.latest_email ||
+        nextNotes !== match.notes ||
+        nextStatus !== match.status ||
+        nextLastUpdate !== match.last_update ||
+        nextUrl !== match.job_url
+      ) {
+        const patch = {
+          job_id: nextJobId,
+          role: nextRole,
+          req_id: nextReq,
+          status: nextStatus,
+          last_update: nextLastUpdate,
+          latest_email: nextEmail,
+          job_url: nextUrl,
+          notes: nextNotes,
+        };
+        toUpdate.push({ id: match.id, patch });
+        Object.assign(match, patch);
+      } else {
+        unchanged++;
+      }
+      continue;
+    }
+
+    if (match && match.id.startsWith("pending-")) {
+      unchanged++;
+      continue;
+    }
+
+    const resolvedRole =
+      isUnnamedRole(row.role) && matchedJob ? matchedJob.title : row.role;
+    const cKey = companyKey(row.company);
+
+    const newRow = {
+      job_id: matchedJob?.id || null,
+      company: row.company,
+      company_key: cKey,
+      role: resolvedRole,
+      req_id: row.req_id || matchedJob?.req_id || "",
+      status: row.status,
+      applied_date: row.applied_date,
+      last_update: row.last_update,
+      latest_email: row.latest_email,
+      job_url: row.job_url || matchedJob?.url || "",
+      locations: matchedJob?.locations || [],
+      source: "sheet",
+      notes: row.notes,
+    };
+    toInsert.push(newRow);
+    workingApps.push({
+      id: `pending-${toInsert.length}`,
+      created_at: "",
+      updated_at: "",
+      ...newRow,
+    });
+  }
+
+  return { toInsert, toUpdate, unchanged };
 }

@@ -14,8 +14,9 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
 
-  // Agent API authenticates with its own AGENT_API_KEY bearer token
-  if (pathname.startsWith("/api/agent")) {
+  // Agent API authenticates with its own AGENT_API_KEY bearer token, and
+  // /api/browse serves nothing but the public listings
+  if (pathname.startsWith("/api/agent") || pathname === "/api/browse") {
     return NextResponse.next();
   }
 
@@ -46,9 +47,10 @@ export async function middleware(request: NextRequest) {
 
   const isAuthPage =
     pathname.startsWith("/login") || pathname.startsWith("/auth/");
+  const isGuestPage = pathname === "/browse";
 
   if (!user) {
-    if (isAuthPage) return supabaseResponse;
+    if (isAuthPage || isGuestPage) return supabaseResponse;
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -58,6 +60,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (!isAllowedEmail(user.email)) {
+    if (isGuestPage) return supabaseResponse;
     await supabase.auth.signOut();
     if (pathname.startsWith("/api/")) {
       return NextResponse.json(
@@ -71,7 +74,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (pathname === "/login") {
+  if (pathname === "/login" || isGuestPage) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     return NextResponse.redirect(url);
