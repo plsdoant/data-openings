@@ -1,269 +1,220 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import type { CompanyRule, CompanyRuleKind, Job } from "@/lib/types";
+import type { CompanyRule, CompanyRuleKind } from "@/lib/types";
 import { companyKey } from "@/lib/utils";
-import { EyeOff, Plus, Star, Trash2 } from "lucide-react";
+import { SearchField } from "./feed/FilterSentence";
+import { useMedia } from "./hooks";
+import { STRIP } from "./plant/marks";
+import type { Workspace } from "./useWorkspace";
+import { plural } from "./words";
 
-interface CompaniesViewProps {
-  companyRules: CompanyRule[];
-  jobs: Job[];
-  companiesPolled: string[];
-  configured: boolean;
-  onSetCompanyRule: (
-    companyName: string,
-    key: string,
-    rule: CompanyRuleKind | null
-  ) => Promise<void>;
+interface Entry {
+  /** What a rule on this company is stored under. */
+  key: string;
+  name: string;
+  jobs: number;
+  rule: CompanyRuleKind | null;
 }
 
-export function CompaniesView({
-  companyRules,
+/** The paper strip from the stalk, here beside a preferred name. */
+function Strip() {
+  return (
+    <svg width="9" height="17" viewBox="-5 5 10 21" aria-hidden="true" focusable="false" className="strip">
+      <path d={STRIP.paper} fill="var(--strip)" />
+      <path d={STRIP.fold} fill="var(--bg)" />
+    </svg>
+  );
+}
+
+function RuleList({
+  title,
+  rules,
   jobs,
-  companiesPolled,
-  configured,
-  onSetCompanyRule,
-}: CompaniesViewProps) {
-  const [nameInput, setNameInput] = useState("");
-  const [ruleKind, setRuleKind] = useState<CompanyRuleKind>("prefer");
-  const [saving, setSaving] = useState(false);
-
-  const openJobsByCompany = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const j of jobs) {
-      m.set(j.company_key, (m.get(j.company_key) || 0) + 1);
-    }
-    return m;
-  }, [jobs]);
-
-  const knownCompanyNames = useMemo(() => {
-    const names = new Set<string>(companiesPolled);
-    for (const j of jobs) names.add(j.company);
-    return [...names].sort((a, b) => a.localeCompare(b));
-  }, [companiesPolled, jobs]);
-
-  const preferred = useMemo(
-    () =>
-      companyRules
-        .filter((r) => r.rule === "prefer")
-        .sort((a, b) => a.company_name.localeCompare(b.company_name)),
-    [companyRules]
+  ws,
+}: {
+  title: string;
+  rules: CompanyRule[];
+  jobs: Map<string, number>;
+  ws: Workspace;
+}) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      <ul>
+        {rules.map((r) => {
+          const other = r.rule === "prefer" ? "hide" : "prefer";
+          return (
+            <li key={r.company_key}>
+              <span className="rule-name">
+                {r.rule === "prefer" && <Strip />}
+                {r.company_name}, {plural(jobs.get(r.company_key) || 0, "open job")}
+              </span>
+              {ws.configured && (
+                <span className="rule-acts">
+                  <button type="button" className="link" onClick={() => ws.setCompanyRule(r.company_name, r.company_key, other)}>
+                    {other === "hide" ? "Hide instead" : "Prefer instead"}
+                  </button>
+                  <button type="button" className="link" aria-label={`Remove the rule for ${r.company_name}`} onClick={() => ws.setCompanyRule(r.company_name, r.company_key, null)}>
+                    Remove
+                  </button>
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
+}
 
-  const hidden = useMemo(
-    () =>
-      companyRules
-        .filter((r) => r.rule === "hide")
-        .sort((a, b) => a.company_name.localeCompare(b.company_name)),
-    [companyRules]
-  );
+export function CompaniesView({ ws }: { ws: Workspace }) {
+  const [find, setFind] = useState("");
+  const [everyone, setEveryone] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  const touch = useMedia("(hover: none)");
 
-  async function handleAdd(e: React.FormEvent) {
-    e.preventDefault();
-    const raw = nameInput.trim();
-    if (!raw) return;
-    const canonical =
-      knownCompanyNames.find((c) => c.toLowerCase() === raw.toLowerCase()) ||
-      raw;
-    setSaving(true);
-    try {
-      await onSetCompanyRule(canonical, companyKey(canonical), ruleKind);
-      setNameInput("");
-    } finally {
-      setSaving(false);
+  // One entry per company, even where a job, a rule and the list of boards
+  // spell its name or key differently.
+  const { entries, jobs } = useMemo(() => {
+    const found = new Map<string, Entry>();
+    const add = (name: string, key?: string) => {
+      const id = companyKey(name);
+      let e = found.get(id);
+      if (!e) found.set(id, (e = { key: key ?? id, name, jobs: 0, rule: null }));
+      return e;
+    };
+    for (const j of ws.jobs) add(j.company, j.company_key).jobs++;
+    for (const r of ws.companyRules) {
+      const e = add(r.company_name, r.company_key);
+      e.key = r.company_key;
+      e.rule = r.rule;
     }
-  }
+    for (const c of ws.companiesPolled) add(c);
+    const entries = [...found.values()].sort((a, b) =>
+      a.name.localeCompare(b.name, "en", { sensitivity: "base", numeric: true })
+    );
+    return { entries, jobs: new Map(entries.map((e) => [e.key, e.jobs])) };
+  }, [ws.jobs, ws.companiesPolled, ws.companyRules]);
+
+  const hiring = useMemo(() => entries.filter((e) => e.jobs > 0), [entries]);
+  const q = find.trim().toLowerCase();
+  const shown = q
+    ? entries.filter((e) => e.name.toLowerCase().includes(q))
+    : everyone
+      ? entries
+      : hiring;
+  const exact = entries.some((e) => e.name.toLowerCase() === q || e.key === companyKey(find));
+
+  const letters = useMemo(() => {
+    const out: [string, Entry[]][] = [];
+    for (const e of shown) {
+      const c = e.name.charAt(0).toUpperCase();
+      const letter = /[A-Z]/.test(c) ? c : "0 to 9";
+      const last = out[out.length - 1];
+      if (last?.[0] === letter) last[1].push(e);
+      else out.push([letter, [e]]);
+    }
+    return out;
+  }, [shown]);
+
+  const rules = (kind: CompanyRuleKind) =>
+    ws.companyRules
+      .filter((r) => r.rule === kind)
+      .sort((a, b) => a.company_name.localeCompare(b.company_name));
+  const preferred = rules("prefer");
+  const hidden = rules("hide");
+
+  const set = (e: { name: string; key: string; rule: CompanyRuleKind | null }, rule: CompanyRuleKind) =>
+    ws.setCompanyRule(e.name, e.key, e.rule === rule ? null : rule);
 
   return (
-    <div className="space-y-6">
-      {/* Add Rule Form */}
-      <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5">
-        <h2 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-          Company Preferences
-        </h2>
-        <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Simple, explicit rules — no black-box scoring. Preferred companies are
-          pinned and starred at the top of your Inbox; Hidden companies stay out
-          of your Inbox (while Discord alerts stay unchanged for your friends).
+    <div className="companies">
+      <div className="companies-head">
+        <h1 aria-live="polite">
+          {q
+            ? shown.length > 1
+              ? `${plural(shown.length, "company", "companies")} match.`
+              : `${shown.length ? "1" : "No"} company matches.`
+            : hiring.length
+              ? `${plural(hiring.length, "company", "companies")} hiring now.`
+              : "No companies are hiring right now."}
+        </h1>
+        <SearchField label="Find a company" placeholder="Find a company" value={find} onChange={setFind} />
+      </div>
+
+      {preferred.length + hidden.length > 0 ? (
+        <div className="rules">
+          {preferred.length > 0 && <RuleList title="Preferred" rules={preferred} jobs={jobs} ws={ws} />}
+          {hidden.length > 0 && <RuleList title="Hidden" rules={hidden} jobs={jobs} ws={ws} />}
+        </div>
+      ) : (
+        <p className="companies-help">
+          No rules yet. Prefer a company to keep its jobs at the top, or hide one to keep it out of
+          your Inbox. Discord alerts don&apos;t change.
         </p>
+      )}
 
-        <form
-          onSubmit={handleAdd}
-          className="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
-        >
-          <input
-            type="text"
-            list="known-companies"
-            required
-            disabled={!configured}
-            value={nameInput}
-            onChange={(e) => setNameInput(e.target.value)}
-            placeholder={`Type a company (e.g. Stripe, Capital One — ${knownCompanyNames.length.toLocaleString()} polled)...`}
-            className="flex-1 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-3.5 py-2 text-xs text-zinc-900 dark:text-zinc-100"
-          />
-          <datalist id="known-companies">
-            {knownCompanyNames.map((c) => (
-              <option key={c} value={c} />
-            ))}
-          </datalist>
-
-          <select
-            value={ruleKind}
-            disabled={!configured}
-            onChange={(e) => setRuleKind(e.target.value as CompanyRuleKind)}
-            className="rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-800 dark:text-zinc-200"
-          >
-            <option value="prefer">★ Prefer Company</option>
-            <option value="hide">⊘ Hide Company</option>
-          </select>
-
-          <button
-            type="submit"
-            disabled={!configured || saving}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 px-4 py-2 text-xs font-semibold text-white dark:text-zinc-900 hover:opacity-90 disabled:opacity-50"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            <span>Add Rule</span>
+      {q && !exact && ws.configured && (
+        <p className="companies-add">
+          {shown.length ? "Not the one you mean? " : `No company called ${find.trim()} is being checked. `}
+          <button type="button" className="link" onClick={() => ws.setCompanyRule(find.trim(), companyKey(find), "prefer")}>
+            Prefer {find.trim()} anyway
           </button>
-        </form>
-      </div>
+          , or{" "}
+          <button type="button" className="link" onClick={() => ws.setCompanyRule(find.trim(), companyKey(find), "hide")}>
+            hide it
+          </button>
+          .
+        </p>
+      )}
 
-      {/* Preferred vs Hidden Columns */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {/* Preferred */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <Star className="h-4 w-4 text-amber-500 fill-amber-500" />
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                Preferred Companies
-              </h3>
-            </div>
-            <span className="rounded-full bg-amber-100 dark:bg-amber-950/60 px-2.5 py-0.5 font-mono text-xs font-medium text-amber-800 dark:text-amber-300">
-              {preferred.length}
-            </span>
-          </div>
-
-          {preferred.length === 0 ? (
-            <p className="py-8 text-center text-xs text-zinc-400">
-              No preferred companies yet. Click ★ on any listing or add one
-              above.
-            </p>
-          ) : (
-            <ul className="divide-y divide-zinc-100 dark:divide-zinc-800 text-xs">
-              {preferred.map((r) => {
-                const openCount = openJobsByCompany.get(r.company_key) || 0;
+      <div className="index" data-few={shown.length < 24 || undefined}>
+        {letters.map(([letter, list]) => (
+          <section key={letter} aria-label={letter}>
+            {/* The letter stays with its first name when a column breaks. */}
+            <ul>
+              {list.map((e, i) => {
+                const open = picked === e.key;
                 return (
-                  <li
-                    key={r.company_key}
-                    className="py-2.5 flex items-center justify-between gap-2"
-                  >
-                    <div>
-                      <span className="font-semibold text-zinc-800 dark:text-zinc-200">
-                        {r.company_name}
+                  <li key={e.key} data-rule={e.rule || undefined} data-open={open || undefined}>
+                    {i === 0 && <span className="letter" aria-hidden="true">{letter}</span>}
+                    <button type="button" className="entry" aria-expanded={open} disabled={!ws.configured} onClick={() => setPicked(open ? null : e.key)}>
+                      {e.rule === "prefer" && <Strip />}
+                      <span>{e.name}</span>
+                      {e.jobs > 1 && `, ${e.jobs}`}
+                      {e.rule && <span className="sr-only">, {e.rule === "prefer" ? "preferred" : "hidden"}</span>}
+                    </button>
+                    {open && (
+                      <span className="entry-acts">
+                        <button type="button" className="link" onClick={() => set(e, "prefer")}>
+                          {e.rule === "prefer" ? "Stop preferring" : "Prefer"}
+                        </button>
+                        <button type="button" className="link" onClick={() => set(e, "hide")}>
+                          {e.rule === "hide" ? "Stop hiding" : "Hide"}
+                        </button>
                       </span>
-                      <span className="ml-2 font-mono text-[11px] text-zinc-400">
-                        {openCount ? `${openCount} open` : "0 open"}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onSetCompanyRule(r.company_name, r.company_key, "hide")
-                        }
-                        title="Switch to Hide"
-                        className="rounded-lg border border-zinc-200 dark:border-zinc-700 px-2 py-1 text-[11px] text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
-                      >
-                        Hide instead
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onSetCompanyRule(r.company_name, r.company_key, null)
-                        }
-                        title="Remove rule"
-                        className="rounded-lg p-1.5 text-zinc-400 hover:text-rose-500"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                    )}
                   </li>
                 );
               })}
             </ul>
-          )}
-        </div>
-
-        {/* Hidden */}
-        <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2">
-              <EyeOff className="h-4 w-4 text-zinc-500" />
-              <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100">
-                Hidden Companies
-              </h3>
-            </div>
-            <span className="rounded-full bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 font-mono text-xs font-medium text-zinc-600 dark:text-zinc-300">
-              {hidden.length}
-            </span>
-          </div>
-
-          {hidden.length === 0 ? (
-            <p className="py-8 text-center text-xs text-zinc-400">
-              No hidden companies yet. Hide noisy companies to keep your Inbox
-              clean.
-            </p>
-          ) : (
-            <ul className="divide-y divide-zinc-100 dark:divide-zinc-800 text-xs">
-              {hidden.map((r) => {
-                const openCount = openJobsByCompany.get(r.company_key) || 0;
-                return (
-                  <li
-                    key={r.company_key}
-                    className="py-2.5 flex items-center justify-between gap-2"
-                  >
-                    <div>
-                      <span className="font-semibold text-zinc-700 dark:text-zinc-300">
-                        {r.company_name}
-                      </span>
-                      <span className="ml-2 font-mono text-[11px] text-zinc-400">
-                        {openCount ? `${openCount} muted` : "0 open"}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onSetCompanyRule(
-                            r.company_name,
-                            r.company_key,
-                            "prefer"
-                          )
-                        }
-                        title="Switch to Preferred"
-                        className="rounded-lg border border-zinc-200 dark:border-zinc-700 px-2 py-1 text-[11px] text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
-                      >
-                        Prefer instead
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onSetCompanyRule(r.company_name, r.company_key, null)
-                        }
-                        title="Remove rule"
-                        className="rounded-lg p-1.5 text-zinc-400 hover:text-rose-500"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
+          </section>
+        ))}
       </div>
+
+      {!q && entries.length > hiring.length && (
+        <p className="companies-more">
+          <button type="button" className="link" onClick={() => setEveryone(!everyone)}>
+            {everyone
+              ? "Show only companies hiring now"
+              : `Show all ${entries.length.toLocaleString("en-US")} companies`}
+          </button>
+        </p>
+      )}
+      {!q && !preferred.length && !hidden.length && hiring.length > 0 && ws.configured && (
+        <p className="companies-more text-muted">{touch ? "Tap" : "Click"} a name to prefer or hide it. The number is its open jobs.</p>
+      )}
     </div>
   );
 }
