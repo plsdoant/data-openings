@@ -388,14 +388,14 @@ textarea.field {
   margin-left: auto;
   color: var(--muted);
 }
-.top-end button {
+.top-end :is(button, a) {
   padding-block: 8px;
 }
-.top-end button:hover:not(:disabled) {
+.top-end :is(button:not(:disabled), a):hover {
   color: var(--text);
 }
 .notice {
-  max-width: 640px;
+  max-width: 680px;
   padding-block: 4px 12px;
 }
 
@@ -1721,6 +1721,9 @@ dialog::backdrop {
 }
 .login-other {
   margin-top: 8px;
+}
+.login-guest {
+  margin-top: 28px;
 }
 .login-shoot {
   margin: 0 0 -10px 60px;

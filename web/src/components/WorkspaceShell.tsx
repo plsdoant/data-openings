@@ -29,17 +29,27 @@ const LOADING: Record<TabId, string> = {
   sync: "Loading your workspace.",
 };
 
-export function WorkspaceShell() {
+const TOLD = "do_guest_told";
+
+export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
   const ws = useWorkspace();
   const [tab, setTab] = useState<TabId>("feed");
   const [focusAppId, setFocusAppId] = useState<string | null>(null);
   const [dark, setDark] = useState(false);
   const [, tick] = useState(0);
+  const [told, setTold] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
     const t = new URLSearchParams(window.location.search).get("tab");
     if (TABS.some(([id]) => id === t)) setTab(t as TabId);
+    if (guest) {
+      try {
+        setTold(localStorage.getItem(TOLD) === "yes");
+      } catch {
+        setTold(false);
+      }
+    }
     // keeps "Checked 9 min ago" true
     const clock = setInterval(() => tick((n) => n + 1), 60_000);
     const stop = watchVisit();
@@ -47,7 +57,7 @@ export function WorkspaceShell() {
       clearInterval(clock);
       stop();
     };
-  }, []);
+  }, [guest]);
 
   const go = useEvent((next: TabId) => {
     if (next === tab) {
@@ -131,6 +141,7 @@ export function WorkspaceShell() {
           <button type="button" title="Change theme" onClick={toggleTheme}>
             {dark ? "Light" : "Dark"}
           </button>
+          {guest && <a href="/login">Sign in</a>}
           {ws.configured && ws.userEmail && (
             <form action="/auth/signout" method="post">
               <button type="submit" title={`Signed in as ${ws.userEmail}`}>
@@ -141,6 +152,26 @@ export function WorkspaceShell() {
         </div>
       </header>
 
+      {ready && guest && !told && (
+        <p className="notice">
+          You&apos;re looking around without an account. What you pass on, save and track is kept in
+          this browser only.{" "}
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              setTold(true);
+              try {
+                localStorage.setItem(TOLD, "yes");
+              } catch {
+                /* it will say so again next time */
+              }
+            }}
+          >
+            Got it
+          </button>
+        </p>
+      )}
       {ready && !ws.configured && (
         <p className="notice">
           This is a read-only preview of <code>docs/jobs.json</code>. To sort jobs and track
@@ -176,7 +207,7 @@ export function WorkspaceShell() {
               <TrackerView ws={ws} focusId={focusAppId} onFocused={() => setFocusAppId(null)} />
             )}
             {tab === "companies" && <CompaniesView ws={ws} />}
-            {tab === "sync" && <ImportView ws={ws} />}
+            {tab === "sync" && <ImportView ws={ws} guest={guest} />}
           </>
         ) : ws.loading ? (
           <div className="waiting" role="status" data-stalk={tab === "feed" || undefined}>
@@ -192,7 +223,7 @@ export function WorkspaceShell() {
           <div className="broken" role="alert">
             <SnappedStalk />
             <div>
-              <h1>Your workspace didn&apos;t load.</h1>
+              <h1>{guest ? "The jobs didn't load." : "Your workspace didn't load."}</h1>
               <p>{ws.loadError}</p>
               <button type="button" className="button" onClick={() => ws.load(false)}>
                 Retry

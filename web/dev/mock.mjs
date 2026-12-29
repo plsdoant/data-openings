@@ -7,6 +7,7 @@
    docs/jobs.json; applications are invented. Everything lives in memory.
 
      /__mock?user=in|out          sign in or out, then go to the app
+     /browse                      the site without an account, once signed out
      /__mock?mode=normal|slow|fail|empty|cleared
          slow     every API call takes 2.5s
          fail     every API call returns a 500
@@ -23,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const WEB = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = 3100, NEXT = 3000, HOST = "127.0.0.1";
-const EMAIL = "demo@example.test";
+const EMAIL = "demo@example.test", SERVICE_KEY = "mock-service";
 const COOKIE = "sb-127-auth-token";
 const USER = { id: "00000000-0000-4000-8000-000000000001", aud: "authenticated", role: "authenticated", email: EMAIL, app_metadata: {}, user_metadata: {}, created_at: "2026-01-01T00:00:00Z" };
 
@@ -165,6 +166,19 @@ async function auth(req, res, url) {
   send(res, 200, {}, CORS);
 }
 
+/** The database as /api/browse sees it: two tables, and only with the service key. */
+async function rest(req, res, url) {
+  const table = url.pathname.slice("/rest/v1/".length), q = url.searchParams;
+  if (req.headers.apikey !== SERVICE_KEY) return send(res, 200, null, CORS);
+  if (mode === "slow") await new Promise((r) => setTimeout(r, 2500));
+  if (mode === "fail") return send(res, 500, { message: "mock failure" });
+  const all = mode === "empty" ? [] : table === "jobs" ? db.jobs : table === "watcher_meta" ? [{ key: "last_poll", value: db.meta }, { key: "companies_polled", value: { companies: db.polled } }] : null;
+  if (!all) { console.error(`mock: something asked for ${table} with the service key`); return send(res, 403, { message: `not public: ${table}` }); }
+  const from = Number(q.get("offset") || 0), cols = (q.get("select") || "*").split(",");
+  const rows = all.slice(from, from + Number(q.get("limit") || 1000));
+  send(res, 200, cols[0] === "*" ? rows : rows.map((r) => Object.fromEntries(cols.map((c) => [c, r[c] ?? null]))));
+}
+
 // --- server ------------------------------------------------------------
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${HOST}:${PORT}`);
@@ -177,8 +191,9 @@ const server = http.createServer((req, res) => {
     return res.end();
   }
   if (url.pathname.startsWith("/auth/v1/")) return void auth(req, res, url);
-  if (url.pathname.startsWith("/rest/v1/")) return send(res, 200, null, CORS);
-  if (url.pathname.startsWith("/api/")) return void api(req, res, url);
+  if (url.pathname.startsWith("/rest/v1/")) return void rest(req, res, url);
+  // /api/browse runs for real, on top of rest() below
+  if (url.pathname.startsWith("/api/") && url.pathname !== "/api/browse") return void api(req, res, url);
   const up = http.request({ host: HOST, port: NEXT, path: req.url, method: req.method, headers: req.headers }, (r) => {
     if (r.headers.location) r.headers.location = r.headers.location.replace(/^https?:\/\/[^/]+:3000/, "");
     res.writeHead(r.statusCode, r.headers); r.pipe(res);
@@ -197,7 +212,7 @@ server.listen(PORT, HOST, () => console.log(`Mock app on http://localhost:${PORT
 
 const next = spawn(process.execPath, [path.join(WEB, "node_modules/next/dist/bin/next"), "dev", "-H", HOST, "-p", String(NEXT)], {
   cwd: WEB, stdio: "inherit",
-  env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: `http://${HOST}:${PORT}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: "mock", SUPABASE_SERVICE_ROLE_KEY: "", ALLOWED_USER_EMAIL: EMAIL, AGENT_API_KEY: "" },
+  env: { ...process.env, NEXT_PUBLIC_SUPABASE_URL: `http://${HOST}:${PORT}`, NEXT_PUBLIC_SUPABASE_ANON_KEY: "mock", SUPABASE_SERVICE_ROLE_KEY: SERVICE_KEY, ALLOWED_USER_EMAIL: EMAIL, AGENT_API_KEY: "" },
 });
 const stop = () => { next.kill(); process.exit(); };
 process.on("SIGINT", stop); process.on("SIGTERM", stop); next.on("exit", stop);

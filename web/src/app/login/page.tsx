@@ -206,6 +206,10 @@ function LoginForm() {
             GitHub
           </button>
         </p>
+        <p className="login-guest">
+          <a className="button quiet" href="/browse">Look around without an account</a>
+        </p>
+        <p className="login-other text-muted">What you save and track stays in your browser.</p>
       </div>
       <div className="login-shoot">
         <Shoot height={170} left={150} right={1400} />

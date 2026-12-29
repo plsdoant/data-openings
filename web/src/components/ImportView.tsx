@@ -31,7 +31,7 @@ const FIRST_LINES = 6;
 /** The last sheet imported here. Kept in this browser, never in the code. */
 const LAST_SHEET = "do_last_sheet";
 
-export function ImportView({ ws }: { ws: Workspace }) {
+export function ImportView({ ws, guest }: { ws: Workspace; guest: boolean }) {
   const { applications, configured } = ws;
   const [sheetUrl, setSheetUrl] = useState("");
   const [busy, setBusy] = useState<Outcome["from"] | null>(null);
@@ -156,20 +156,26 @@ export function ImportView({ ws }: { ws: Workspace }) {
           Latest email, Notes. Rows already in the Tracker are matched and updated, so you can run it
           again whenever you like.
         </p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (sheetUrl.trim()) bring("sheet", { sheetUrl: sheetUrl.trim() });
-          }}
-        >
-          <label className="labelled grow">
-            Sheet link
-            <input type="text" inputMode="url" className="field" disabled={!configured || !!busy} value={sheetUrl} onChange={(e) => setSheetUrl(e.target.value)} />
-          </label>
-          <button type="submit" className="button" disabled={!configured || !!busy}>
-            {busy === "sheet" ? "Importing" : "Import sheet"}
-          </button>
-        </form>
+        {guest ? (
+          <p className="import-row">
+            <a className="button quiet" href="/login">Sign in to import a sheet</a>
+          </p>
+        ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (sheetUrl.trim()) bring("sheet", { sheetUrl: sheetUrl.trim() });
+            }}
+          >
+            <label className="labelled grow">
+              Sheet link
+              <input type="text" inputMode="url" className="field" disabled={!configured || !!busy} value={sheetUrl} onChange={(e) => setSheetUrl(e.target.value)} />
+            </label>
+            <button type="submit" className="button" disabled={!configured || !!busy}>
+              {busy === "sheet" ? "Importing" : "Import sheet"}
+            </button>
+          </form>
+        )}
         {result("sheet")}
       </section>
 
@@ -190,23 +196,34 @@ export function ImportView({ ws }: { ws: Workspace }) {
 
       <section>
         <h2>Mailbox agent</h2>
-        <p>
-          A scheduled Claude task can read your mailbox and keep the Tracker current. Set{" "}
-          <code>AGENT_API_KEY</code> in Vercel, then paste this into the task. A bare &ldquo;thank you
-          for applying&rdquo; email is matched to the job you marked applied, so it won&apos;t make a
-          second row.
-        </p>
-        <div className="prompt">
-          <button type="button" className="link" onClick={copy}>
-            {copied === "yes" ? "Copied" : copied === "no" ? "Couldn't copy, select it instead" : "Copy"}
-          </button>
-          <pre aria-label="Instructions for the mailbox agent">
-            {whole ? prompt : prompt.split("\n").slice(0, FIRST_LINES).join("\n")}
-          </pre>
-          <button type="button" className="link more" aria-expanded={whole} onClick={() => setWhole(!whole)}>
-            {whole ? "Show less" : "Show all"}
-          </button>
-        </div>
+        {guest ? (
+          <>
+            <p>A scheduled Claude task can read your mailbox and keep the Tracker current.</p>
+            <p className="import-row">
+              <a className="button quiet" href="/login">Sign in to set it up</a>
+            </p>
+          </>
+        ) : (
+          <>
+            <p>
+              A scheduled Claude task can read your mailbox and keep the Tracker current. Set{" "}
+              <code>AGENT_API_KEY</code> in Vercel, then paste this into the task. A bare &ldquo;thank you
+              for applying&rdquo; email is matched to the job you marked applied, so it won&apos;t make a
+              second row.
+            </p>
+            <div className="prompt">
+              <button type="button" className="link" onClick={copy}>
+                {copied === "yes" ? "Copied" : copied === "no" ? "Couldn't copy, select it instead" : "Copy"}
+              </button>
+              <pre aria-label="Instructions for the mailbox agent">
+                {whole ? prompt : prompt.split("\n").slice(0, FIRST_LINES).join("\n")}
+              </pre>
+              <button type="button" className="link more" aria-expanded={whole} onClick={() => setWhole(!whole)}>
+                {whole ? "Show less" : "Show all"}
+              </button>
+            </div>
+          </>
+        )}
       </section>
 
       {applications.length > 0 && (

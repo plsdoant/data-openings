@@ -11,6 +11,7 @@ import type {
   WatcherPollMeta,
 } from "@/lib/types";
 import { companyKey, todayISO } from "@/lib/utils";
+import { guestFetch, isGuest } from "./guest";
 import { cleanTitle, plural } from "./words";
 
 export interface ToastAction {
@@ -48,7 +49,7 @@ export async function requestJson(
 ): Promise<{ ok: boolean; status: number; data: any; error: string }> {
   let res: Response;
   try {
-    res = await fetch(url, init);
+    res = await (isGuest() ? guestFetch : fetch)(url, init);
   } catch {
     return { ok: false, status: 0, data: {}, error: NETWORK_ERROR };
   }
