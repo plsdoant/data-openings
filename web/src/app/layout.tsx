@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans, Literata } from "next/font/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import "./globals.css";
 
 const alegreyaSans = Alegreya_Sans({
@@ -56,7 +57,10 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SiteAnalytics />
+      </body>
     </html>
   );
 }

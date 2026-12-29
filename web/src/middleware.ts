@@ -3,6 +3,21 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isAllowedEmail } from "@/lib/supabase/auth";
 import { cleanSupabaseUrl } from "@/lib/supabase/client";
 
+// Vercel also serves Web Analytics from a path unique to the project, to get
+// past content blockers, and names it in this build-time variable.
+const analyticsPaths: string[] = (() => {
+  try {
+    const config = JSON.parse(
+      process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG || "{}"
+    );
+    return Object.values(config.analytics ?? {})
+      .filter((v): v is string => typeof v === "string")
+      .map((v) => (v.startsWith("/") ? v : `/${v}`));
+  } catch {
+    return [];
+  }
+})();
+
 export async function middleware(request: NextRequest) {
   const supabaseUrl = cleanSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
@@ -17,6 +32,11 @@ export async function middleware(request: NextRequest) {
   // Agent API authenticates with its own AGENT_API_KEY bearer token, and
   // /api/browse serves nothing but the public listings
   if (pathname.startsWith("/api/agent") || pathname === "/api/browse") {
+    return NextResponse.next();
+  }
+
+  // Visitors are counted whether or not they're signed in
+  if (analyticsPaths.includes(pathname)) {
     return NextResponse.next();
   }
 
@@ -85,6 +105,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|_vercel/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };
