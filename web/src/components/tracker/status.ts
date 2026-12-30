@@ -1,9 +1,19 @@
 import type { Application, ApplicationStatus } from "@/lib/types";
 
 export const CLOSED: ApplicationStatus[] = ["No response", "Rejected", "Withdrawn"];
+/** These want something done. */
+export const PRESSING: ApplicationStatus[] = ["Assessment", "Interviewing", "Offer"];
 export const isClosed = (a: Pick<Application, "status">) => CLOSED.includes(a.status);
 
 export type Filter = "active" | "all" | ApplicationStatus;
+
+export type Sort = "updated" | "applied" | "company";
+
+export const SORTS: [Sort, string][] = [
+  ["updated", "Last updated first"],
+  ["applied", "Last applied first"],
+  ["company", "Company, A to Z"],
+];
 
 const DAY = 864e5;
 const at = (iso: string) => Date.parse(iso.slice(0, 10) + "T12:00:00");

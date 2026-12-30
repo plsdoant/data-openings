@@ -57,6 +57,7 @@ function fieldsOf(a: Application | null): Fields {
 export function ApplicationPanel({
   app,
   configured,
+  simple = false,
   onClose,
   onAdd,
   onSave,
@@ -64,6 +65,7 @@ export function ApplicationPanel({
 }: {
   app: Application | null;
   configured: boolean;
+  simple?: boolean;
   onClose: () => void;
   onAdd: (a: NewApplication) => SaveResult;
   onSave: (id: string, patch: Partial<Application>) => SaveResult;
@@ -209,6 +211,40 @@ export function ApplicationPanel({
     </label>
   );
 
+  const past = (list: ApplicationEvent[]) =>
+    list.map((ev) => {
+      const when = new Date(ev.created_at);
+      return {
+        id: ev.id,
+        body: (
+          <>
+            <p>
+              <b>
+                {ev.to_status
+                  ? ev.from_status && ev.from_status !== ev.to_status
+                    ? `${ev.from_status} to ${ev.to_status}`
+                    : ev.to_status
+                  : "Note"}
+              </b>
+            </p>
+            {ev.note && !/^Moved from /.test(ev.note) && <p>{ev.note}</p>}
+            <p className="text-muted">
+              {ev.actor === "agent" ? "Mailbox agent" : ev.actor === "sheet_import" ? "Sheet import" : "You"}
+              , {when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}, {clock(when)}
+              {safeUrl(ev.email_url) && (
+                <>
+                  .{" "}
+                  <a className="link" href={ev.email_url} target="_blank" rel="noopener noreferrer">
+                    Open email
+                  </a>
+                </>
+              )}
+            </p>
+          </>
+        ),
+      };
+    });
+
   return (
     <Dialog className="panel" label={app ? `${app.company}, ${roleWords(app.role)}` : "Add an application"} onClose={close}>
       <div className="panel-head">
@@ -216,9 +252,15 @@ export function ApplicationPanel({
           <h2 tabIndex={-1} autoFocus>{app ? app.company : "Add an application"}</h2>
           {app && <p>{roleWords(app.role)}</p>}
         </div>
-        <button type="button" className="icon-button" aria-label="Close" onClick={close}>
-          <Icon name="cross" />
-        </button>
+        {simple ? (
+          <button type="button" className="link" onClick={close}>
+            Close
+          </button>
+        ) : (
+          <button type="button" className="icon-button" aria-label="Close" onClick={close}>
+            <Icon name="cross" />
+          </button>
+        )}
       </div>
 
       {app && (safeUrl(app.latest_email) || safeUrl(app.job_url)) && (
@@ -315,40 +357,15 @@ export function ApplicationPanel({
               </button>
             </p>
           ) : events && events.length ? (
-            <HistoryStalk>
-              {events.map((ev) => {
-                const when = new Date(ev.created_at);
-                return {
-                  id: ev.id,
-                  body: (
-                    <>
-                      <p>
-                        <b>
-                          {ev.to_status
-                            ? ev.from_status && ev.from_status !== ev.to_status
-                              ? `${ev.from_status} to ${ev.to_status}`
-                              : ev.to_status
-                            : "Note"}
-                        </b>
-                      </p>
-                      {ev.note && !/^Moved from /.test(ev.note) && <p>{ev.note}</p>}
-                      <p className="text-muted">
-                        {ev.actor === "agent" ? "Mailbox agent" : ev.actor === "sheet_import" ? "Sheet import" : "You"}
-                        , {when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}, {clock(when)}
-                        {safeUrl(ev.email_url) && (
-                          <>
-                            .{" "}
-                            <a className="link" href={ev.email_url} target="_blank" rel="noopener noreferrer">
-                              Open email
-                            </a>
-                          </>
-                        )}
-                      </p>
-                    </>
-                  ),
-                };
-              })}
-            </HistoryStalk>
+            simple ? (
+              <ol className="history-list">
+                {past(events).map((e) => (
+                  <li key={e.id}>{e.body}</li>
+                ))}
+              </ol>
+            ) : (
+              <HistoryStalk>{past(events)}</HistoryStalk>
+            )
           ) : (
             <p className="text-muted">
               {events || !configured

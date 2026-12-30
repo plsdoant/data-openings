@@ -12,6 +12,7 @@ import type {
 } from "@/lib/types";
 import { companyKey, todayISO } from "@/lib/utils";
 import { guestFetch, isGuest } from "./guest";
+import { isSimple } from "./hooks";
 import { cleanTitle, plural } from "./words";
 
 export interface ToastAction {
@@ -268,6 +269,7 @@ export function useWorkspace() {
       all.length === 1 ? cleanTitle(all[0].title) : plural(all.length, "job");
     const scope =
       many && back.length < list.length ? ` of ${list.length}${where}` : "";
+    const place = isSimple() ? "list" : "stalk";
     const lead = undo ? `Couldn't bring back ${what}` : `Couldn't pass on ${what}`;
     const rest =
       many && back.length < list.length
@@ -277,8 +279,8 @@ export function useWorkspace() {
         : undo
           ? ""
           : all.length === 1
-            ? " It's back on the stalk."
-            : " They're back on the stalk.";
+            ? ` It's back on the ${place}.`
+            : ` They're back on the ${place}.`;
     say(
       `${lead}${scope}. ${sentence(reason)}${rest}`,
       [{ label: "Retry", run: () => dismiss(all, undo, many ? from : undefined) }],

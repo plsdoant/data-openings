@@ -4,7 +4,7 @@ import React from "react";
 import { APPLICATION_STATUSES, type ApplicationStatus } from "@/lib/types";
 import { WordSelect } from "../controls";
 import { StatusMark } from "../plant/Plant";
-import { CLOSED } from "./status";
+import { CLOSED, PRESSING } from "./status";
 
 const OPTIONS = APPLICATION_STATUSES.map((s): [string, string] => [s, s]);
 
@@ -21,7 +21,7 @@ export function StatusSelect({
 }) {
   return (
     <WordSelect
-      className={`status ${CLOSED.includes(value) ? "closed" : ""}`}
+      className={`status ${CLOSED.includes(value) ? "closed" : PRESSING.includes(value) ? "pressing" : ""}`}
       label={label}
       value={value}
       disabled={disabled}

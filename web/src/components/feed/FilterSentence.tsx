@@ -5,7 +5,7 @@ import { Dialog, WordSelect, WordToggle } from "../controls";
 import { plural } from "../words";
 import { countFilters, type Filters, type Sort } from "./model";
 
-interface Props {
+export interface FilterProps {
   filters: Filters;
   change: (patch: Partial<Filters>) => void;
   clear: () => void;
@@ -53,7 +53,7 @@ const ONLY = [
   ["pay", "pay listed"],
 ] as const;
 
-const places = (regions: Props["regions"]): [string, string][] => [
+const places = (regions: FilterProps["regions"]): [string, string][] => [
   ["", "anywhere in the US"],
   ...regions.map(
     (r) =>
@@ -95,7 +95,7 @@ export function SearchField({
   );
 }
 
-export function FilterSentence({ filters: f, change, clear, regions, matching }: Props) {
+export function FilterSentence({ filters: f, change, clear, regions, matching }: FilterProps) {
   const on = countFilters(f);
   return (
     <p className="sentence">
@@ -131,92 +131,163 @@ export function FilterSentence({ filters: f, change, clear, regions, matching }:
   );
 }
 
-/** Phones: one line that opens the same choices in a sheet. */
-export function FilterLine(props: Props) {
-  const { filters: f, change, clear, regions, matching } = props;
-  const [open, setOpen] = useState(false);
-  const on = countFilters(f);
-  const word = (list: [string, string][], v: string) =>
-    list.find(([k]) => k === v)?.[1] || v;
-  const role = word(ROLES, f.role);
-  const select = (
-    label: string,
-    value: string,
-    options: [string, string][],
-    set: (v: string) => void
-  ) => (
+const sentenceCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const word = (list: [string, string][], v: string) => list.find(([k]) => k === v)?.[1] || v;
+
+function Choice({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  options: [string, string][];
+  onChange: (v: string) => void;
+}) {
+  return (
     <label className="labelled">
       {label}
-      <select className="field" value={value} onChange={(e) => set(e.target.value)}>
+      <select className="field" value={value} onChange={(e) => onChange(e.target.value)}>
         {options.map(([v, text]) => (
           <option key={v} value={v}>
-            {text.charAt(0).toUpperCase() + text.slice(1)}
+            {sentenceCase(text)}
           </option>
         ))}
       </select>
     </label>
   );
+}
+
+/** Every filter but the search and the order, as labelled fields. */
+export function FilterFields({ filters: f, change, regions }: Pick<FilterProps, "filters" | "change" | "regions">) {
+  return (
+    <>
+      <Choice label="Role" value={f.role} options={ROLES} onChange={(role) => change({ role })} />
+      <Choice label="Posted" value={f.age} options={AGES} onChange={(age) => change({ age })} />
+      <Choice label="Place" value={f.where} options={places(regions)} onChange={(where) => change({ where })} />
+      <Choice label="Work mode" value={f.mode} options={MODES} onChange={(mode) => change({ mode })} />
+      <Choice label="Source" value={f.source} options={SOURCES} onChange={(source) => change({ source })} />
+      <fieldset className="grid gap-1">
+        <legend className="mb-1 text-muted">Only</legend>
+        {ONLY.map(([key, text]) => (
+          <label key={key} className="tick">
+            <input
+              type="checkbox"
+              checked={f[key]}
+              onChange={(e) => change({ [key]: e.target.checked })}
+            />
+            {sentenceCase(text)}
+          </label>
+        ))}
+      </fieldset>
+    </>
+  );
+}
+
+export function SortSelect({ filters, change }: Pick<FilterProps, "filters" | "change">) {
+  return (
+    <select
+      className="field sort"
+      aria-label="Order"
+      value={filters.sort}
+      onChange={(e) => change({ sort: e.target.value as Sort })}
+    >
+      {SORTS.map(([v, text]) => (
+        <option key={v} value={v}>
+          {text}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** Each filter that is on, in words, with what takes it off again. */
+export function filtersOn(f: Filters): { key: string; text: string; off: Partial<Filters> }[] {
+  const q = f.q.trim();
+  const words: [keyof Filters, string][] = [
+    ["q", q && `\u201c${q}\u201d`],
+    ["role", f.role && word(ROLES, f.role)],
+    ["age", f.age && word(AGES, f.age)],
+    ["where", f.where && word([["United States", "United States, no state given"]], f.where)],
+    ["mode", f.mode && word(MODES, f.mode)],
+    ["source", f.source && word(SOURCES, f.source)],
+    ...ONLY.map(([key, text]): [keyof Filters, string] => [key, f[key] ? text : ""]),
+  ];
+  return words
+    .filter(([, text]) => text)
+    .map(([key, text]) => ({
+      key,
+      text: sentenceCase(text),
+      off: { [key]: typeof f[key] === "string" ? "" : false },
+    }));
+}
+
+/** The same choices in a sheet, for phones. */
+export function FilterSheet({
+  onClose,
+  search = true,
+  ...props
+}: FilterProps & {
+  onClose: () => void;
+  /** Off where the page has its own search field. */
+  search?: boolean;
+}) {
+  const { filters: f, change, clear, matching } = props;
+  return (
+    <Dialog className="sheet" label={search ? "Search and filter" : "Filter"} onClose={onClose}>
+      <form
+        className="grid gap-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
+      >
+        {search && (
+          <label className="labelled">
+            Search
+            <input
+              type="search"
+              className="field"
+              value={f.q}
+              placeholder="Title, company, skill or req ID"
+              onChange={(e) => change({ q: e.target.value })}
+            />
+          </label>
+        )}
+        <FilterFields {...props} />
+        <Choice label="Order" value={f.sort} options={SORTS} onChange={(sort) => change({ sort: sort as Sort })} />
+        <div className="sheet-end">
+          <button type="submit" className="button">
+            Show {plural(matching, "job")}
+          </button>
+          {countFilters(f) > 0 && (
+            <button type="button" className="link" onClick={clear}>
+              Clear
+            </button>
+          )}
+        </div>
+      </form>
+    </Dialog>
+  );
+}
+
+/** Phones: one line that opens the filters. */
+export function FilterLine(props: FilterProps) {
+  const { filters: f } = props;
+  const [open, setOpen] = useState(false);
+  const on = countFilters(f);
   return (
     <>
       <button type="button" className="filter-line" onClick={() => setOpen(true)}>
         <span className="truncate">
           {f.q.trim()
             ? `Search: ${f.q.trim()}`
-            : `${role.charAt(0).toUpperCase() + role.slice(1)}, ${word(AGES, f.age)}`}
+            : `${sentenceCase(word(ROLES, f.role))}, ${word(AGES, f.age)}`}
         </span>
         <span className="link shrink-0">{on ? `Filter (${on})` : "Filter"}</span>
       </button>
-      {open && (
-        <Dialog className="sheet" label="Search and filter" onClose={() => setOpen(false)}>
-          <form
-            className="grid gap-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setOpen(false);
-            }}
-          >
-            <label className="labelled">
-              Search
-              <input
-                type="search"
-                className="field"
-                value={f.q}
-                placeholder="Title, company, skill or req ID"
-                onChange={(e) => change({ q: e.target.value })}
-              />
-            </label>
-            {select("Role", f.role, ROLES, (role) => change({ role }))}
-            {select("Posted", f.age, AGES, (age) => change({ age }))}
-            {select("Place", f.where, places(regions), (where) => change({ where }))}
-            {select("Work mode", f.mode, MODES, (mode) => change({ mode }))}
-            {select("Source", f.source, SOURCES, (source) => change({ source }))}
-            <fieldset className="grid gap-1">
-              <legend className="mb-1 text-muted">Only</legend>
-              {ONLY.map(([key, text]) => (
-                <label key={key} className="tick">
-                  <input
-                    type="checkbox"
-                    checked={f[key]}
-                    onChange={(e) => change({ [key]: e.target.checked })}
-                  />
-                  {text.charAt(0).toUpperCase() + text.slice(1)}
-                </label>
-              ))}
-            </fieldset>
-            {select("Order", f.sort, SORTS, (sort) => change({ sort: sort as Sort }))}
-            <div className="sheet-end">
-              <button type="submit" className="button">
-                Show {plural(matching, "job")}
-              </button>
-              {on > 0 && (
-                <button type="button" className="link" onClick={clear}>
-                  Clear
-                </button>
-              )}
-            </div>
-          </form>
-        </Dialog>
-      )}
+      {open && <FilterSheet {...props} onClose={() => setOpen(false)} />}
     </>
   );
 }

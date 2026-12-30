@@ -1,0 +1,601 @@
+/* The simple view: words in rows. Every rule but the toggle's own hangs on the
+   attribute that layout.tsx sets, so the bamboo can't be affected. */
+
+/* The toggle, in both views ------------------------------------------------ */
+
+.look {
+  display: inline-grid;
+  justify-items: end;
+}
+.look > span {
+  grid-area: 1 / 1;
+}
+.look .to-bamboo,
+html[data-look="simple"] .look .to-simple {
+  visibility: hidden;
+}
+html[data-look="simple"] .look .to-bamboo {
+  visibility: visible;
+}
+.foot-signout {
+  display: none;
+}
+/* The toggle takes the room that these words had on a narrow window. */
+@media (max-width: 900px) {
+  .top-end .wide {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .top-end {
+    gap: 16px;
+  }
+  .look {
+    min-height: 44px;
+    margin-block: -5px;
+    align-items: center;
+  }
+  /* Still part of the button's name. */
+  .look-view {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .top-signout {
+    display: none;
+  }
+  .foot-signout {
+    display: block;
+    margin-top: 32px;
+    overflow-wrap: anywhere;
+  }
+  .foot-signout button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 400px) {
+  .top-end {
+    gap: 12px;
+  }
+}
+/* A visitor's header has Sign in as well, and that matters more. */
+@media (max-width: 359px), (min-width: 640px) and (max-width: 699px) {
+  .top-end:has(> a) > button:first-child {
+    display: none;
+  }
+}
+
+/* Type, colour, focus ------------------------------------------------------- */
+
+/* Four sizes: 26 (24 on phones), 18, 16, and 14.5 for what matters least. */
+html[data-look="simple"] :is(main, .toast, .notice) {
+  --small: 14.5px;
+  --small-line: 20px;
+  --body: 16px;
+  --body-line: 22px;
+  --title: 18px;
+  --title-line: 22px;
+  --head: 18px;
+  --head-line: 24px;
+  --edge: #808080; /* round a field, at least 3:1 */
+  font-size: var(--body);
+  line-height: var(--body-line);
+}
+html[data-look="simple"].dark :is(main, .toast, .notice) {
+  --edge: #807d76;
+}
+html[data-look="simple"] ::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+html[data-look="simple"] :is(:focus-visible, .word:has(select:focus-visible), h3 button:focus-visible) {
+  background-image: none;
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+html[data-look="simple"] h3 button:focus-visible span {
+  background: none;
+}
+html[data-look="simple"] .panel h2:focus {
+  outline: none;
+}
+html[data-look="simple"] .toast button:focus-visible {
+  outline-color: var(--bg);
+}
+
+/* Fields are boxes, so what can be typed in or changed shows without a hover. */
+html[data-look="simple"] .field {
+  border: 1px solid var(--edge);
+  border-radius: 2px;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+html[data-look="simple"] select.field {
+  padding-right: 26px;
+  background-position: right 9px center;
+}
+html[data-look="simple"] .field:hover:not(:disabled) {
+  border-color: var(--text);
+}
+html[data-look="simple"] .field:focus {
+  border-color: var(--text);
+  box-shadow: none;
+  outline: 1px solid var(--text);
+  outline-offset: 0;
+}
+html[data-look="simple"] .labelled {
+  color: var(--text);
+}
+html[data-look="simple"] .labelled .field {
+  margin-top: 4px;
+}
+
+/* The straight line under a choice; the cut stays with the pages. */
+html[data-look="simple"] .words .cut {
+  display: none;
+}
+html[data-look="simple"] .words {
+  gap: 4px 20px;
+}
+html[data-look="simple"] .words button {
+  color: var(--text);
+}
+html[data-look="simple"] .words button[data-none]:not([aria-pressed="true"]):not(:hover) .count {
+  opacity: 1;
+}
+html[data-look="simple"] .words button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+html[data-look="simple"] :is(.waiting, .broken, .login-shoot) svg,
+html[data-look="simple"] .login-shoot {
+  display: none;
+}
+html[data-look="simple"] .waiting[data-stalk] {
+  height: auto;
+  margin-bottom: 0;
+}
+html[data-look="simple"] .broken {
+  padding-top: 18px;
+}
+html[data-look="simple"] .toast {
+  left: max(24px, calc(50% - 570px));
+  translate: none;
+}
+
+/* Feed: heading and filters -------------------------------------------------- */
+
+html[data-look="simple"] .simple-head {
+  padding-top: 18px;
+}
+html[data-look="simple"] .simple-head h1 {
+  font-size: var(--page);
+  line-height: var(--page-line);
+}
+html[data-look="simple"] .simple-head .words {
+  margin-top: 8px;
+}
+html[data-look="simple"] .simple-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-top: 12px;
+}
+html[data-look="simple"] .simple-tools > [type="search"] {
+  width: 320px;
+}
+html[data-look="simple"] .simple-tools .sort {
+  width: auto;
+}
+html[data-look="simple"] .simple-tools > .link {
+  min-height: 36px;
+}
+html[data-look="simple"] .simple-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px 20px;
+  margin-top: 16px;
+}
+html[data-look="simple"] .simple-filters fieldset {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+html[data-look="simple"] .simple-filters legend {
+  float: left;
+  margin: 0;
+  line-height: 40px;
+}
+html[data-look="simple"] .filters-on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  margin-top: 12px;
+}
+
+/* Feed: days and jobs --------------------------------------------------------- */
+
+html[data-look="simple"] .simple-day {
+  margin-top: 20px;
+  border-top: 1px solid var(--rule);
+}
+/* 44px is what DAY_LINE in FeedView counts on. */
+html[data-look="simple"] .simple-date {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  background: var(--bg);
+  white-space: nowrap;
+}
+html[data-look="simple"] .simple-date h2 {
+  font: 500 var(--body) / var(--body-line) var(--sans);
+}
+html[data-look="simple"] .simple-date button {
+  min-height: 44px;
+}
+html[data-look="simple"] .simple-date h2 button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-look="simple"] .simple-date > span {
+  color: var(--muted);
+}
+
+/* Passed has no days, so no line above it. */
+html[data-look="simple"] .feed > ul {
+  margin-top: 16px;
+}
+html[data-look="simple"] .simple-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr) 174px 164px;
+  gap: 0 20px;
+  align-items: baseline;
+  padding-block: 7px;
+  overflow-wrap: anywhere;
+  scroll-margin: 48px 0 72px;
+}
+html[data-look="simple"] .simple-row h3 {
+  font-size: var(--title);
+  line-height: var(--title-line);
+}
+html[data-look="simple"] .simple-row h3 button {
+  display: block; /* so the row lines up on its first line */
+  text-align: left;
+  text-wrap: pretty;
+}
+/* The whole row opens the job. */
+html[data-look="simple"] .simple-row:not([data-open]) h3 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+html[data-look="simple"] :is(.simple-row h3 button:hover, .simple-row[data-selected] h3 button) .row-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+html[data-look="simple"] .simple-row[data-passed] :is(.row-title, .row-company, .row-facts b) {
+  color: var(--muted);
+}
+html[data-look="simple"] .says {
+  font: 400 var(--body) / var(--body-line) var(--sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+html[data-look="simple"] h3 .says {
+  display: inline-block;
+}
+html[data-look="simple"] h3 :is(.says, .row-title) {
+  margin-right: 10px;
+}
+html[data-look="simple"] h3 button > :last-child {
+  margin-right: 0;
+}
+html[data-look="simple"] .says.is-new {
+  color: var(--green-text);
+}
+html[data-look="simple"] .row-acts {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+html[data-look="simple"] .row-acts > * {
+  pointer-events: auto;
+}
+html[data-look="simple"] .row-pass {
+  position: relative;
+}
+/* Leaves the place of Pass empty, so a run of passes can't land on it. */
+html[data-look="simple"] .row-acts [data-track] {
+  margin-right: 44px;
+}
+/* As tall as the row, so a run of passes needs no aim. */
+html[data-look="simple"] .row-pass::after {
+  content: "";
+  position: absolute;
+  inset: -7px -10px;
+}
+@media (hover: hover) {
+  html[data-look="simple"] .simple-row:not(:hover, :focus-within, [data-selected]) .at-need {
+    opacity: 0;
+  }
+  /* A line under every one would be a column of dashes. */
+  html[data-look="simple"] .simple-row:not(:hover, :focus-within, [data-selected]) .row-pass {
+    text-decoration-color: transparent;
+  }
+}
+
+/* An open job, under its title */
+html[data-look="simple"] .simple-row .detail {
+  grid-column: 2 / -1;
+  max-width: 560px;
+  padding: 10px 0 18px;
+}
+html[data-look="simple"] .detail dl > div {
+  grid-template-columns: 116px minmax(0, 1fr);
+  padding-block: 3px;
+  border: 0;
+}
+
+@media (max-width: 999px) {
+  html[data-look="simple"] .simple-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  html[data-look="simple"] .simple-row .row-acts {
+    grid-area: 1 / 2;
+  }
+  html[data-look="simple"] .simple-row .row-facts {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+  }
+  html[data-look="simple"] .simple-row .detail {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Nothing to sort */
+html[data-look="simple"] :is(.nothing, .cleared) {
+  display: block;
+  padding-top: 24px;
+}
+html[data-look="simple"] :is(.nothing, .cleared) p {
+  font-size: var(--body);
+  line-height: var(--body-line);
+  max-width: 560px;
+}
+
+/* Tracker --------------------------------------------------------------------- */
+
+html[data-look="simple"] .simple-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin-top: 8px;
+}
+html[data-look="simple"] .simple-status .words {
+  display: contents;
+}
+html[data-look="simple"] .simple-status select {
+  width: auto;
+  field-sizing: content; /* as wide as the choice, where that's supported */
+}
+html[data-look="simple"] .simple-status select[data-on] {
+  border-color: var(--text);
+  font-weight: 500;
+}
+html[data-look="simple"] .tracker .simple-tools > [type="search"] {
+  width: 260px;
+}
+html[data-look="simple"] .simple-tools .labelled {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+html[data-look="simple"] .dates {
+  display: flex;
+  gap: 8px;
+}
+html[data-look="simple"] .simple-tools .labelled .field {
+  width: 148px;
+  margin: 0;
+}
+html[data-look="simple"] .status .mark {
+  display: none;
+}
+html[data-look="simple"] .status {
+  min-height: 30px;
+}
+html[data-look="simple"] .status.pressing {
+  font-weight: 500;
+}
+html[data-look="simple"] .apps :is(th, td) {
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-look="simple"] .apps td {
+  height: 38px;
+  padding-block: 3px;
+}
+html[data-look="simple"] .apps .c-company button {
+  text-align: left;
+}
+html[data-look="simple"] .apps th:nth-child(1) {
+  width: 142px;
+}
+html[data-look="simple"] .apps th:nth-child(2) {
+  width: 19%;
+}
+html[data-look="simple"] .apps .c-date {
+  width: 138px;
+}
+html[data-look="simple"] .apps .c-notes {
+  width: 15%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-look="simple"] .apps td.c-notes {
+  font-size: var(--small);
+}
+html[data-look="simple"] .apps .c-links {
+  width: 118px;
+  white-space: nowrap;
+}
+/* Both links are in the panel too, and the role needs the room. */
+@media (max-width: 767px) {
+  html[data-look="simple"] .apps .c-links {
+    display: none;
+  }
+}
+html[data-look="simple"] :is(.apps .c-links, .board-foot, .app-list-foot) .link + .link {
+  margin-left: 14px;
+}
+/* The date goes under the company, so a long name keeps its words whole. */
+html[data-look="simple"] .board .board-top {
+  display: block;
+}
+html[data-look="simple"] .board .board-top > * {
+  display: block;
+  overflow-wrap: break-word;
+}
+html[data-look="simple"] .panel h2 {
+  font-family: var(--sans);
+  font-weight: 500;
+}
+html[data-look="simple"] .history-list li {
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Companies and Import ---------------------------------------------------------- */
+
+html[data-look="simple"] :is(.strip, .rules h2 svg) {
+  display: none;
+}
+html[data-look="simple"] .rules h2 button::after {
+  content: "Show";
+  font: 400 var(--body) / var(--body-line) var(--sans);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+html[data-look="simple"] .rules h2 button[aria-expanded="true"]::after {
+  content: "Close";
+}
+/* The words a screen reader already had. */
+html[data-look="simple"] .index .entry .sr-only {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+}
+html[data-look="simple"] .index [data-rule="hide"] .entry > span:not(.sr-only) {
+  text-decoration: none;
+}
+html[data-look="simple"] .index .letter {
+  font: 500 var(--body) / var(--body-line) var(--sans);
+}
+
+/* Phones ------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  html[data-look="simple"] main {
+    --page: 24px;
+    --page-line: 30px;
+  }
+  html[data-look="simple"] :is(.simple-head, .tracker, .companies, .import) h1,
+  html[data-look="simple"] .waiting p {
+    font-size: var(--page);
+    line-height: var(--page-line);
+  }
+  html[data-look="simple"] .simple-head {
+    padding-top: 6px;
+  }
+  html[data-look="simple"] .field {
+    min-height: 44px;
+  }
+  html[data-look="simple"] .toast {
+    left: 12px;
+  }
+  html[data-look="simple"] .simple-tools {
+    flex-wrap: nowrap;
+  }
+  html[data-look="simple"] .simple-tools > [type="search"] {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+  html[data-look="simple"] .simple-tools > .link {
+    min-height: 44px;
+  }
+  html[data-look="simple"] .filters-on .link {
+    min-height: 32px;
+  }
+  html[data-look="simple"] .row-pass::after {
+    inset: -11px -12px;
+  }
+  html[data-look="simple"] .detail {
+    margin-right: 0;
+  }
+  html[data-look="simple"] .detail-more span {
+    display: block;
+  }
+  html[data-look="simple"] .detail dl > div {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+
+  html[data-look="simple"] .sheet form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  html[data-look="simple"] .sheet .dates {
+    display: contents;
+  }
+  html[data-look="simple"] .sheet :is(fieldset, .sheet-end, fieldset + .labelled, .labelled:has(.sort)) {
+    grid-column: 1 / -1;
+  }
+
+  html[data-look="simple"] .app-list {
+    margin-top: 12px;
+  }
+  html[data-look="simple"] .app-list li {
+    padding-block: 5px;
+  }
+  html[data-look="simple"] .app-list-foot .link {
+    color: var(--text);
+    padding-block: 11px; /* a thumb's height, over the line */
+    margin-block: -11px;
+  }
+  html[data-look="simple"] .app-list-foot {
+    font-size: var(--body);
+    line-height: var(--body-line);
+  }
+  html[data-look="simple"] .app-list .status {
+    min-height: 22px;
+  }
+  html[data-look="simple"] .app-list .status select {
+    inset-block: -10px;
+  }
+}

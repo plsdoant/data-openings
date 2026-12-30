@@ -24,6 +24,9 @@ export function useMedia(query: string): boolean {
 export const calm = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The simple view, as set on <html> by the script in layout.tsx. */
+export const isSimple = () => document.documentElement.dataset.look === "simple";
+
 /** Typing in a field, or a dialog in front: leave the keys alone. */
 export function keysBusy(e: KeyboardEvent): boolean {
   const el = e.target as HTMLElement | null;
