@@ -29,7 +29,10 @@ from pathlib import Path
 import ats
 import details
 import jobright
+import records
 import supabase_sync
+from matching import (_CO_SUFFIXES, _US_ABBR_RE, _US_STATES, _loose_title, _norm,
+                      _own_keys, _same_role, dedupe_key, job_key, posting_id)
 
 # ---------------------------------------------------------------------------
 # CONFIG
@@ -115,19 +118,6 @@ _NON_US = [
     "kuala lumpur", "ho chi minh",
 ]
 
-_US_STATES = [
-    "alabama", "alaska", "arizona", "arkansas", "california", "colorado",
-    "connecticut", "delaware", "florida", "georgia", "hawaii", "idaho",
-    "illinois", "indiana", "iowa", "kansas", "kentucky", "louisiana", "maine",
-    "maryland", "massachusetts", "michigan", "minnesota", "mississippi",
-    "missouri", "montana", "nebraska", "nevada", "new hampshire", "new jersey",
-    "new mexico", "new york", "north carolina", "north dakota", "ohio",
-    "oklahoma", "oregon", "pennsylvania", "rhode island", "south carolina",
-    "south dakota", "tennessee", "texas", "utah", "vermont", "virginia",
-    "washington", "west virginia", "wisconsin", "wyoming", "puerto rico",
-    "district of columbia",
-]
-
 # Common US metros that often appear without a state.
 _US_CITIES = [
     "new york city", "nyc", "san francisco", "sf bay area", "bay area",
@@ -145,12 +135,6 @@ _NON_US_RE = re.compile(r"\b(" + "|".join(map(re.escape, _NON_US)) + r")\b")
 _US_TEXT_RE = re.compile(
     r"\b(" + "|".join(map(re.escape, _US_STATES + _US_CITIES)) + r"|"
     r"united states|usa|u\.s\.a?\.?|us remote|remote in usa|nationwide)\b")
-# Two-letter state codes, matched case-sensitively so "in"/"or"/"me" don't hit.
-_US_ABBR_RE = re.compile(
-    r"\b(A[LKZR]|C[AOT]|DE|DC|FL|GA|HI|I[DLNA]|K[SY]|LA|M[EDAINSOT]|"
-    r"N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY])\b")
-
-
 def is_us(job):
     """True if the listing looks US-based. Unknown locations are dropped."""
     locs = ", ".join(job.get("locations") or []).strip()
@@ -184,32 +168,38 @@ def get_json(url, timeout=60):
         return json.loads(r.read().decode())
 
 
-def fetch_feeds():
-    """Simplify and Jobright listings, without the ATS boards."""
+def fetch_feeds(failed=None):
+    """Simplify and Jobright listings, without the ATS boards. Sources that
+    didn't load are added to `failed`."""
     jobs = []
     for url in FEEDS:
         try:
             data = get_json(url)
-            jobs.extend(data)
+            jobs.extend({**j, "source_key": "simplify"} for j in data)
             print(f"  fetched {len(data):,} from {url.split('/')[4]}")
         except Exception as e:
             print(f"  WARN: {url} failed: {e}", file=sys.stderr)
-    jobs.extend(jobright.fetch_jobright(SSL_CTX))
+            if failed is not None:
+                failed.add("simplify")
+    jobs.extend(jobright.fetch_jobright(SSL_CTX, failed=failed))
     return jobs
 
 
-def fetch_all():
-    return fetch_feeds() + ats.fetch_ats(SSL_CTX)
+def fetch_all(failed=None):
+    return fetch_feeds(failed) + ats.fetch_ats(SSL_CTX, failed=failed)
 
 
 # Whole words only, so "International" and "Internal" don't count as intern.
 _INTERN_RE = re.compile(r"\b(intern(ship)?s?|co-?ops?)\b")
 
 
+def usable(job):
+    """Open, and passes the filters, however old."""
+    return bool(job.get("active") and job.get("is_visible", True) and relevant(job))
+
+
 def matches(job):
-    if not (job.get("active") and job.get("is_visible", True)):
-        return False
-    if not relevant(job):
+    if not usable(job):
         return False
     posted = job.get("date_posted") or 0
     if posted and (time.time() - posted) > MAX_AGE_DAYS * 86400:
@@ -243,139 +233,10 @@ def relevant(job):
     return True
 
 
-def job_key(job):
-    """Stable identity. Falls back to company+title if the feed has no id."""
-    return job.get("id") or f"{job.get('company_name')}::{job.get('title')}"
-
-
-# Simplify rewrites titles ("Reliability Data Analyst Intern- CO" becomes
-# "Data Analyst Intern") but links straight to the company's own posting, so
-# the posting id in the URL is the surest cross-source match there is.
-_POSTING_IDS = [
-    # Workday, on {tenant}.wdN.myworkdayjobs.com or wdN.myworkdaysite.com/
-    # recruiting/{tenant}: tenant plus the last path segment, which always
-    # ends in _{req id}. Requiring the underscore keeps "/apply" out.
-    (re.compile(r"//(?:([a-z0-9-]+)\.)?wd\d+\.myworkday(?:jobs|site)\.com/"
-                r"(?:[a-z]{2}-[a-z]{2}/)?(?:recruiting/([^/]+)/)?"
-                r"[^/]+/job/[^/]+/([^/?#]*_[^/?#]+)", re.I),
-     lambda m: f"wd:{m[1] or m[2]}:{m[3]}"),
-    (re.compile(r"greenhouse\.io/.*?jobs/(\d+)|[?&]gh_jid=(\d+)", re.I),
-     lambda m: f"gh:{m[1] or m[2]}"),
-    (re.compile(r"(?:lever\.co|ashbyhq\.com)/[^/]+/([0-9a-f-]{36})", re.I),
-     lambda m: f"uuid:{m[1]}"),
-    (re.compile(r"smartrecruiters\.com/[^/]+/(\d{6,})", re.I),
-     lambda m: f"sr:{m[1]}"),
-]
-
-_CO_SUFFIXES = re.compile(
-    r"\b(inc|llc|ltd|corp|corporation|co|company|group|holdings|technologies|"
-    r"technology|usa|us|the)\b")
-_SEASON = re.compile(
-    r"\b(summer|fall|autumn|winter|spring)\b|\b20\d\d\b|\bfy\d\d\b")
-_REQ_ID = re.compile(r"\b[a-z]?\d{4,}\b")
-_FILLER = {"a", "an", "and", "at", "for", "in", "of", "the", "to", "with",
-           "u", "s", "usa"}
-# "Data Analyst Intern - TX", "Data Science Intern CO, MN". Case-sensitive
-# like _US_ABBR_RE, so "Intern - IT" keeps its IT.
-_TRAILING_STATES = re.compile(
-    r"(?:[^A-Za-z0-9]+" + _US_ABBR_RE.pattern + r")+[^A-Za-z0-9]*$")
-_STATE_CODES = dict(zip(_US_STATES, (
-    "AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS "
-    "MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV "
-    "WI WY PR DC").split()))
-_STATE_NAME_RE = re.compile(r"\b(" + "|".join(_US_STATES) + r")\b")
-
-
-def posting_id(url):
-    """'https://x.wd5.myworkdayjobs.com/en-US/Site/job/City/Title_R123' ->
-    'wd:x:title_r123'. None for URLs not on a board we recognize."""
-    for rx, fmt in _POSTING_IDS:
-        m = rx.search(url or "")
-        if m:
-            return fmt(m).lower()
-    return None
-
-
-def _norm(s, extra=None):
-    s = (s or "").lower()
-    s = re.sub(r"[‐-―]", "-", s)      # unicode dashes -> ascii
-    s = s.replace("&", " and ")
-    if extra:
-        s = extra(s)
-    s = re.sub(r"[^a-z0-9]+", " ", s)
-    return " ".join(s.split())
-
-
-def _title_words(title):
-    t = _norm(title, lambda s: _REQ_ID.sub(" ", _SEASON.sub(" ", s)))
-    t = re.sub(r"\binternships?\b", "intern", t)
-    return re.sub(r"\b(co op|coop)\b", "intern", t)
-
-
-def dedupe_key(job):
-    """Source-agnostic identity, so the same role from the Simplify feed and
-    from a company's own ATS board doesn't get posted twice.
-
-    Normalizes away the things that differ between sources: company suffixes,
-    season/year tags, requisition ids, and 'internship' vs 'intern'. These
-    keys live in seen.json, so changing what this returns re-alerts roles."""
-    company = _norm(job.get("company_name"), lambda s: _CO_SUFFIXES.sub(" ", s))
-    title = _title_words(job.get("title"))
-    if not company or not title:      # too little to match on — stay unique
-        return f"!{job_key(job)}"
-    return f"{company.replace(' ', '')}::{title}"
-
-
-def _company(job):
-    """'The Hartford' -> ('hartford',). Unlike dedupe_key, suffixes stay:
-    _same_role matches on prefixes, and with 'Group' stripped, Capital Group
-    would be a prefix of Capital One."""
-    words = _norm(job.get("company_name")).split()
-    return tuple(words[1:] if words[:1] == ["the"] else words)
-
-
-def _loose_title(job):
-    """dedupe_key's title, loosened for _same_role: trailing state codes and
-    filler words dropped and the rest sorted, so 'Summer 2027 Intern - Data
-    Analyst' and 'Data Analyst Intern - WI' both become 'analyst data intern'."""
-    t = _title_words(_TRAILING_STATES.sub("", job.get("title") or ""))
-    return " ".join(sorted(set(t.split()) - _FILLER))
-
-
-def _states(job):
-    """US state codes named in the listing's locations."""
-    found = set()
-    for loc in job.get("locations") or []:
-        found.update(_US_ABBR_RE.findall(loc))
-        found.update(_STATE_CODES[n] for n in _STATE_NAME_RE.findall(loc.lower()))
-    return found
-
-
-def _own_keys(job):
-    keys = {job_key(job), f"dk:{dedupe_key(job)}"}
-    if pid := posting_id(job.get("url")):
-        keys.add(f"pid:{pid}")
-    return keys
-
-
 def seen_keys(job):
     """Every key that should mark this job as seen. A listing that absorbed
     duplicates carries their keys too: if any copy was seen, it was."""
     return job.get("_keys") or _own_keys(job)
-
-
-def _same_role(a, b):
-    """The looser match, for two listings with the same _loose_title. The
-    company names must agree as far as the shorter one goes ('Corning' /
-    'Corning Incorporated'), and the locations must share a state, so 'Data
-    Analyst Intern - TX' can't swallow a Denver role that Simplify retitled
-    'Data Analyst Intern'."""
-    ca, cb = _company(a), _company(b)
-    n = min(len(ca), len(cb))
-    if not n or ca[:n] != cb[:n]:
-        return False
-    sa, sb = _states(a), _states(b)
-    return not sa or not sb or bool(sa & sb)
 
 
 def drop_cross_source_dupes(jobs):
@@ -545,16 +406,21 @@ def _site_source(job):
     return "simplify", None
 
 
-def export_site(hits, all_jobs, details_cache=None):
+def export_site(hits, all_jobs, details_cache=None, rec=None, was_active=()):
     """Export every listing that currently passes the filters.
 
     When Supabase is configured, upserts listings + extracted details into
     Supabase (and marks dropped listings inactive without deleting them).
-    Otherwise writes docs/jobs.json as a local/static fallback."""
+    Otherwise writes docs/jobs.json as a local/static fallback.
+
+    With `rec`, hits come from the job records: they carry their own ids and
+    dates, and the records are saved along with them."""
     use_sb = supabase_sync.enabled()
     prev = {}
     prev_active_ids = set()
-    if use_sb:
+    if rec:
+        prev_active_ids = set(was_active)
+    elif use_sb:
         prev, prev_active_ids = supabase_sync.load_existing_first_seen(SSL_CTX, SITE_FILE)
     elif SITE_FILE.exists():
         try:
@@ -569,7 +435,7 @@ def export_site(hits, all_jobs, details_cache=None):
     sb_rows = []
     for j in sorted(hits, key=lambda x: x.get("date_posted") or 0, reverse=True):
         source, board = _site_source(j)
-        jid = job_key(j)
+        jid = j.get("_job_id") or job_key(j)
         company = j.get("company_name", "")
         title = j.get("title", "")
         url = j.get("url", "")
@@ -579,8 +445,9 @@ def export_site(hits, all_jobs, details_cache=None):
         posted = j.get("date_posted") or 0
         updated = j.get("date_updated") or 0
         s_keys = sorted(seen_keys(j))
-        first_seen = min((prev[k] for k in s_keys if prev.get(k)), default=now)
-        read_details = details.public(info.get(jid))
+        first_seen = j.get("_first_seen") or min(
+            (prev[k] for k in s_keys if prev.get(k)), default=now)
+        read_details = details.public(info.get(job_key(j)))
 
         entry = {
             "id": jid,
@@ -606,7 +473,7 @@ def export_site(hits, all_jobs, details_cache=None):
         sb_rows.append({
             "id": jid,
             "dedupe_key": dedupe_key(j),
-            "req_id": supabase_sync.extract_req_id(jid, url, title) or None,
+            "req_id": supabase_sync.extract_req_id(job_key(j), url, title) or None,
             "title": title,
             "company": company,
             "company_key": _company_key(company) or _norm(company).replace(" ", "") or "unknown",
@@ -626,6 +493,7 @@ def export_site(hits, all_jobs, details_cache=None):
             "details": read_details,
             "seen_keys": s_keys,
             "is_active": True,
+            **({"reposted_ts": j["_reposted"], "openings": j["_openings"]} if rec else {}),
         })
 
     is_ats = lambda j: str(j.get("source", "")).startswith("ats:")
@@ -638,6 +506,9 @@ def export_site(hits, all_jobs, details_cache=None):
 
     if use_sb:
         supabase_sync.sync_jobs(sb_rows, prev_active_ids, scanned, polled_names, now, SSL_CTX)
+        if rec:
+            rec.saved |= {r["id"] for r in sb_rows}
+            supabase_sync.save_records(rec, SSL_CTX)
         return
 
     payload = {
@@ -649,6 +520,32 @@ def export_site(hits, all_jobs, details_cache=None):
     SITE_FILE.parent.mkdir(exist_ok=True)
     SITE_FILE.write_text(json.dumps(payload, indent=0, ensure_ascii=False))
     print(f"  exported {len(jobs)} listings to {SITE_FILE.relative_to(Path(__file__).parent)}")
+
+
+# ---------------------------------------------------------------------------
+# JOB RECORDS
+# ---------------------------------------------------------------------------
+
+def update_records(all_jobs, failed, migrated=True):
+    """Load the job records and take this run's listings in. Saves nothing.
+    Returns the records, the jobs to list, and the ids listed until now."""
+    rec = records.Records()
+    was_active = supabase_sync.load_records(rec, SSL_CTX, migrated)
+    rec.update(all_jobs, matches, usable, failed)
+    return rec, rec.cards(MAX_AGE_DAYS * 86400), was_active
+
+
+def preview_records(all_jobs, failed, hits):
+    """What the list would look like with 002_job_records.sql run. Read-only."""
+    rec, cards, _ = update_records(all_jobs, failed, migrated=False)
+    passed = {p["job_id"] for p in supabase_sync.select_all(
+        "dismissed_jobs", "job_id", SSL_CTX, order_col="job_id")}
+    was_passed = {rec.merged.get(i, i) for i in passed}
+    back = [c for c in cards if c.id in was_passed]
+    print(f"  job records are off; run supabase/migrations/002_job_records.sql to"
+          f" turn them on. They would merge {len(rec.merged)} saved copies and"
+          f" list {len(cards)} jobs instead of {len(hits)}"
+          f" ({len(back)} of them already passed on)")
 
 
 # ---------------------------------------------------------------------------
@@ -1070,7 +967,8 @@ def main():
     print(f"[{datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC}] polling...")
     if supabase_sync.enabled():
         supabase_sync.verify_connection(SSL_CTX)
-    all_jobs = fetch_all()
+    failed = set()
+    all_jobs = fetch_all(failed)
     hits = [j for j in all_jobs if matches(j)]
     deduped = drop_cross_source_dupes(hits)
     if len(deduped) < len(hits):
@@ -1080,13 +978,25 @@ def main():
         print(f"  {len(hits)} listings match your filters")
     hits = deduped
 
+    rec, was_active = None, set()
+    if supabase_sync.enabled():
+        if supabase_sync.has_records(SSL_CTX):
+            rec, cards, was_active = update_records(all_jobs, failed)
+            hits = [records.as_listing(c) for c in cards]
+            print(f"  {len(hits)} jobs listed from the job records")
+        else:
+            try:
+                preview_records(all_jobs, failed, hits)
+            except Exception as e:      # only a preview; never stop a run for it
+                print(f"  WARN: records preview failed: {e}", file=sys.stderr)
+
     if args.export:
-        export_site(hits, all_jobs)
+        export_site(hits, all_jobs, rec=rec, was_active=was_active)
         return
 
     if args.details:
         d_cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX, limit=None)
-        export_site(hits, all_jobs, details_cache=d_cache)
+        export_site(hits, all_jobs, details_cache=d_cache, rec=rec, was_active=was_active)
         return
 
     use_sb = supabase_sync.enabled()
@@ -1101,14 +1011,18 @@ def main():
         if not use_sb:
             sys.exit("ERROR: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set for --sync-supabase")
         d_cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX, limit=None)
-        export_site(hits, all_jobs, details_cache=d_cache)
+        export_site(hits, all_jobs, details_cache=d_cache, rec=rec, was_active=was_active)
         for j in hits:
             seen |= seen_keys(j)
         state["seen"] = sorted(seen)
         supabase_sync.save_watcher_state(state, initial_seen, SSL_CTX)
         return
 
-    fresh = [j for j in hits if not (seen_keys(j) & seen)]
+    if rec:
+        news = {j.id for j in rec.created if rec.is_news(j, seen)}
+        fresh = [j for j in hits if j["_job_id"] in news]
+    else:
+        fresh = [j for j in hits if not (seen_keys(j) & seen)]
     fresh.sort(key=lambda j: j.get("date_posted", 0), reverse=True)
     print(f"  {len(fresh)} are new since last run")
 
@@ -1148,7 +1062,7 @@ def main():
             d_cache = details.update([(job_key(j), j.get("url")) for j in hits], SSL_CTX)
         except Exception as e:
             print(f"  WARN: reading postings failed: {e}", file=sys.stderr)
-        export_site(hits, all_jobs, details_cache=d_cache)
+        export_site(hits, all_jobs, details_cache=d_cache, rec=rec, was_active=was_active)
         post_status(fresh, all_jobs, state)
         for j in hits:
             seen |= seen_keys(j)

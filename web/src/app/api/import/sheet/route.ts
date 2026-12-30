@@ -64,12 +64,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const [existingApps, knownJobs] = await Promise.all([
+    const [existingApps, savedJobs] = await Promise.all([
       fetchAllRows<Application>(supabase, "applications", "applied_date", false),
       fetchAllRows<
-        Pick<Job, "id" | "company_key" | "title" | "req_id" | "url" | "locations">
+        Pick<Job, "id" | "company_key" | "title" | "req_id" | "url" | "locations" | "merged_into">
       >(supabase, "jobs", "posted_ts", false),
     ]);
+    // A merged copy's id is retired; link to the job it became.
+    const knownJobs = savedJobs.filter((j) => !j.merged_into);
 
     const { toInsert, toUpdate, unchanged } = planSheetImport(
       existingApps,

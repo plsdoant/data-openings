@@ -66,6 +66,10 @@ function reset() {
     source: j.source, board: j.board || null, category: j.category || null, sponsorship: j.sponsorship || null, degrees: j.degrees || [],
     company_url: j.company_url || null, details: details(), seen_keys: [], is_active: true,
   }));
+  for (const [n, j] of jobs.entries()) {
+    j.reposted_ts = n % 9 === 0 ? Math.floor(Date.now() / 1000) - 7200 : 0;
+    j.openings = n % 7 === 0 ? ["Austin, TX", "Chicago, IL", "Denver, CO"].map((place, k) => ({ title: j.title, locations: [place], url: `https://example.test/job/${n}-${k}` })) : [];
+  }
   const statuses = [["No response", 214], ["Rejected", 177], ["Waiting response", 26], ["Interviewing", 2], ["Assessment", 2], ["Offer", 1], ["Saved", 3], ["Withdrawn", 2]];
   const applications = statuses.flatMap(([status, n]) => Array.from({ length: n }, () => {
     const j = pick(jobs), live = ["Waiting response", "Interviewing", "Assessment", "Offer", "Saved"].includes(status);

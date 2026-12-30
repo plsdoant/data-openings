@@ -56,20 +56,28 @@ export async function localListings(): Promise<Listings> {
 /** The only job columns anyone may see without signing in. */
 const PUBLIC_COLUMNS =
   "id,req_id,title,company,company_key,locations,terms,url,posted_ts,updated_ts,first_seen_ts,last_seen_ts,source,board,category,sponsorship,degrees,company_url,details,is_active";
+/** Added by 002_job_records.sql. */
+const RECORD_COLUMNS = ",reposted_ts,openings";
+const NO_SUCH_COLUMN = "42703";
 const PAGE = 1000;
 
 /** The listings and nothing else. This runs with the service key, which skips
     row level security, so never read another table here. */
 export async function publicListings(admin: SupabaseClient): Promise<Listings> {
   const jobs: Job[] = [];
+  let columns = PUBLIC_COLUMNS + RECORD_COLUMNS;
   for (;;) {
     const { data, error } = await admin
       .from("jobs")
-      .select(PUBLIC_COLUMNS)
+      .select(columns)
       .eq("is_active", true)
       .order("posted_ts", { ascending: false })
       .order("id")
       .range(jobs.length, jobs.length + PAGE - 1);
+    if (error?.code === NO_SUCH_COLUMN && columns !== PUBLIC_COLUMNS) {
+      columns = PUBLIC_COLUMNS;
+      continue;
+    }
     if (error) throw error;
     const rows = data || [];
     for (const row of rows)

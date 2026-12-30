@@ -22,7 +22,15 @@ export interface JobDetails {
   years?: number;
 }
 
+/** One of several employer postings behind the same job. */
+export interface JobOpening {
+  title: string;
+  locations: string[];
+  url: string;
+}
+
 export interface Job {
+  /** Permanent: a repost or a new source never changes it. */
   id: string;
   dedupe_key: string | null;
   req_id: string | null;
@@ -45,6 +53,10 @@ export interface Job {
   details: JobDetails | null;
   seen_keys: string[];
   is_active: boolean;
+  /* From 002_job_records.sql, so missing until that has been run. */
+  reposted_ts?: number;
+  openings?: JobOpening[];
+  merged_into?: string | null;
 }
 
 export type CompanyRuleKind = "prefer" | "hide";

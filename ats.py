@@ -846,8 +846,10 @@ _add_found(load_found())
 
 # --- public API -------------------------------------------------------------
 
-def fetch_ats(ssl_ctx, companies=None):
-    """Fetch all configured boards in parallel. Failures are logged, not fatal."""
+def fetch_ats(ssl_ctx, companies=None, failed=None):
+    """Fetch all configured boards in parallel. Failures are logged, not fatal.
+    Listings carry their board as source_key, and the boards that didn't load
+    are added to `failed`: their jobs are missing, not closed."""
     companies = companies or COMPANIES
     jobs, failures = [], []
 
@@ -859,9 +861,11 @@ def fetch_ats(ssl_ctx, companies=None):
             return [], (kind, slug, f"{type(e).__name__}: {e}")
 
     with cf.ThreadPoolExecutor(min(8, max(1, len(companies)))) as ex:
-        for result, err in ex.map(one, companies):
-            jobs.extend(result)
+        for (kind, slug), (result, err) in zip(companies, ex.map(one, companies)):
+            jobs.extend({**j, "source_key": f"{kind}/{slug}"} for j in result)
             if err:
+                if failed is not None:
+                    failed.add(f"{kind}/{slug}")
                 failures.append(err)
 
     for kind, slug, msg in failures:

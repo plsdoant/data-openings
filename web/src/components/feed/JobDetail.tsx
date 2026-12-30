@@ -4,6 +4,7 @@ import React from "react";
 import type { CompanyRuleKind } from "@/lib/types";
 import {
   agoWords,
+  cleanTitle,
   gradWords,
   longDate,
   MODE_WORDS,
@@ -57,6 +58,7 @@ export function JobDetail({
     ["Where", job.locations.join("; ") || "United States"],
     ["Term", job.terms.join(", ")],
     ["Posted", job.posted_ts ? `${longDate(job.posted_ts)}, ${agoWords(job.posted_ts)}` : "Not listed"],
+    ["Reposted", job.reposted_ts ? `${longDate(job.reposted_ts)}, ${agoWords(job.reposted_ts)}` : ""],
     ["Found", `${longDate(job.first_seen_ts)}, ${agoWords(job.first_seen_ts)}`],
     ["Source", sourceWords(job)],
     ["Req ID", job.req_id || ""],
@@ -110,6 +112,20 @@ export function JobDetail({
           ) : null
         )}
       </dl>
+      {!!job.openings?.length && (
+        <div className="detail-more">
+          <p>{job.openings.length} openings for this job</p>
+          <ul>
+            {job.openings.map((o) => (
+              <li key={o.url}>
+                <a className="link" href={safeUrl(o.url)} target="_blank" rel="noopener noreferrer">
+                  {o.locations.join("; ") || cleanTitle(o.title)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {others.length > 0 && (
         <div className="detail-more">
           <p>

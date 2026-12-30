@@ -98,6 +98,33 @@ both a feed and the company's own board, the board copy wins so the link
 goes to the original posting. Once any copy of a role has been posted, the
 others aren't.
 
+### Job records
+
+With Supabase set up, each job keeps one permanent record (`records.py`), so
+nothing a source does later can make it look new:
+
+- A job's id is the id of the first listing seen for it and never changes.
+  Every other listing of it, from any source, is stored as a sighting in
+  `job_sightings`. Passes and applications point at the job.
+- The posting date is the one it started with. A repost shows as "Reposted" in
+  the details but doesn't move the job up or get it past `MAX_AGE_DAYS`.
+- A board that fails to load changes nothing. A listing closes only after its
+  source has loaded three times in a row without it.
+- Spring and summer versions of a role are separate jobs. The same title in
+  several cities is one job with a link to each opening.
+- The same title after 180 days unseen counts as a new job.
+
+To turn records on, run `supabase/migrations/002_job_records.sql` in the
+Supabase SQL Editor. The next run merges the copies already saved and carries
+their passes and applications over. Until then the bot works as described
+above and each run's log says what records would change. To go back,
+`drop table job_sightings;`. Merged copies keep `merged_into`, and no row is
+deleted.
+
+`python3 -m unittest discover tests` tests all of this without a network.
+
+### Without records
+
 What survives is compared with `seen.json`. New roles go to Discord, then
 the file is updated and committed back to the repo along with
 `docs/jobs.json` for the site.

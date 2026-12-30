@@ -13,7 +13,7 @@ Two quirks of the format:
 Add more repos to REPOS; any jobright-ai repo with the same table works.
 """
 
-import json
+import hashlib
 import re
 import sys
 import urllib.request
@@ -85,13 +85,16 @@ def parse_table(md):
         if not title or not company:
             continue
 
+        # hash() is salted per process, so it would give a new id every run.
         jid = _JOB_ID.search(url)
+        jid = jid.group(1) if jid else hashlib.sha1(
+            f"{company}|{title}|{loc}".encode()).hexdigest()[:20]
         loc = re.sub(r"[*`]", "", loc).strip()
         if model.lower() == "remote" and "remote" not in loc.lower():
             loc = f"Remote — {loc}" if loc else "Remote"
 
         out.append({
-            "id": f"jr-{jid.group(1) if jid else abs(hash((company, title, loc)))}",
+            "id": f"jr-{jid}",
             "company_name": company,
             "title": title,
             "locations": [loc],
@@ -101,12 +104,14 @@ def parse_table(md):
             "active": True,
             "is_visible": True,
             "source": "jobright",
+            "source_key": "jobright",
         })
     return out
 
 
-def fetch_jobright(ssl_ctx, repos=None):
-    """Fetch every configured repo. Failures are logged, not fatal."""
+def fetch_jobright(ssl_ctx, repos=None, failed=None):
+    """Fetch every configured repo. Failures are logged, not fatal, and noted
+    in `failed`. So is a table with no rows, which means the format changed."""
     jobs = []
     for url in (repos or REPOS):
         try:
@@ -116,8 +121,12 @@ def fetch_jobright(ssl_ctx, repos=None):
                                         context=ssl_ctx) as r:
                 rows = parse_table(r.read().decode())
             jobs.extend(rows)
+            if not rows and failed is not None:
+                failed.add("jobright")
             print(f"  fetched {len(rows):,} from {url.split('/')[4]}")
         except Exception as e:
             print(f"  WARN jobright {url.split('/')[4]}: "
                   f"{type(e).__name__}: {e}", file=sys.stderr)
+            if failed is not None:
+                failed.add("jobright")
     return jobs

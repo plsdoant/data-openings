@@ -6,6 +6,7 @@ dependencies. Activated automatically whenever SUPABASE_URL and
 SUPABASE_SERVICE_ROLE_KEY are set in the environment.
 """
 
+import gzip
 import json
 import os
 import re
@@ -39,6 +40,7 @@ def _headers(extra=None):
         "apikey": SUPABASE_SERVICE_KEY,
         "Content-Type": "application/json",
         "User-Agent": _UA,
+        "Accept-Encoding": "gzip",
     }
     # Legacy JWT service_role keys (eyJ...) require Authorization: Bearer;
     # newer opaque sb_secret_... keys are passed solely in the apikey header.
@@ -63,10 +65,16 @@ def _request(method, path, ctx, query=None, body=None, prefer=None):
     req = urllib.request.Request(url, data=data, method=method, headers=_headers(extra))
     try:
         with urllib.request.urlopen(req, timeout=_TIMEOUT, context=ctx) as r:
-            raw = r.read().decode("utf-8", "replace")
+            raw = r.read()
+            if r.headers.get("Content-Encoding") == "gzip":
+                raw = gzip.decompress(raw)
+            raw = raw.decode("utf-8", "replace")
             return json.loads(raw) if raw.strip() else None
     except urllib.error.HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")[:400]
+        raw = e.read()
+        if e.headers.get("Content-Encoding") == "gzip":
+            raw = gzip.decompress(raw)
+        detail = raw.decode("utf-8", "replace")[:400]
         raise RuntimeError(f"Supabase {method} {path} HTTP {e.code}: {detail}") from e
 
 
@@ -291,6 +299,11 @@ def load_existing_first_seen(ctx, fallback_site_file=None):
     return prev, active_ids
 
 
+def _in(ids):
+    """A PostgREST in.(...) filter."""
+    return "in.(" + ",".join(f'"{i.replace(chr(34), "")}"' for i in ids) + ")"
+
+
 def sync_jobs(job_rows, prev_active_ids, scanned, companies_polled, now_ts, ctx):
     """Upsert active listings, deactivate dropped ones, and update poll metadata."""
     upsert_batches("jobs", job_rows, on_conflict="id", ctx=ctx)
@@ -298,18 +311,89 @@ def sync_jobs(job_rows, prev_active_ids, scanned, companies_polled, now_ts, ctx)
     live_ids = {r["id"] for r in job_rows}
     dropped = sorted(prev_active_ids - live_ids)
     for i in range(0, len(dropped), 100):
-        chunk = dropped[i:i + 100]
-        in_list = ",".join(f'"{jid.replace(chr(34), "")}"' for jid in chunk)
-        _request(
-            "PATCH",
-            "jobs",
-            ctx,
-            query={"id": f"in.({in_list})"},
-            body={"is_active": False},
-            prefer="return=minimal",
-        )
+        _request("PATCH", "jobs", ctx, query={"id": _in(dropped[i:i + 100])},
+                 body={"is_active": False}, prefer="return=minimal")
 
     set_meta("last_poll", {"generated_at": now_ts, "scanned": scanned, "active_jobs": len(job_rows)}, ctx)
     set_meta("companies_polled", {"companies": companies_polled, "count": len(companies_polled)}, ctx)
     print(f"  synced {len(job_rows)} active jobs to Supabase"
           + (f" ({len(dropped)} marked inactive)" if dropped else ""))
+
+
+# ---------------------------------------------------------------------------
+# Permanent job records (records.py; tables from 002_job_records.sql)
+# ---------------------------------------------------------------------------
+
+_JOB_COLS = ("id,title,company,locations,terms,url,posted_ts,updated_ts,"
+             "first_seen_ts,last_seen_ts,source,category,sponsorship,degrees,"
+             "company_url,seen_keys,is_active")
+
+
+def has_records(ctx):
+    """Whether 002_job_records.sql has been run."""
+    try:
+        _request("GET", "job_sightings", ctx, query={"select": "listing_id", "limit": "1"})
+        return True
+    except RuntimeError as e:
+        # "Could not find the table" / undefined_table. Anything else is a real
+        # failure, and must not be mistaken for a database without records.
+        if "PGRST205" in str(e) or "42P01" in str(e):
+            return False
+        raise
+
+
+def load_records(rec, ctx, migrated=True):
+    cols = _JOB_COLS + (",reposted_ts,merged_into" if migrated else "")
+    rows = select_all("jobs", cols, ctx, order_col="id")
+    sightings = select_all("job_sightings", "*", ctx, order_col="listing_id") if migrated else []
+    rec.load(rows, sightings)
+    return {r["id"] for r in rows if r.get("is_active")}
+
+
+def carry_over(merged, ctx):
+    """Point passes and applications at the job each merged copy became.
+    Runs before the copies are marked, so a run that dies here starts over."""
+    if not merged:
+        return
+    passes = [p for p in select_all("dismissed_jobs", "job_id,company,title,dismissed_at",
+                                    ctx, order_col="job_id") if p["job_id"] in merged]
+    rows = {merged[p["job_id"]]: {**p, "job_id": merged[p["job_id"]]} for p in passes}
+    upsert_batches("dismissed_jobs", list(rows.values()), on_conflict="job_id",
+                   ctx=ctx, ignore_duplicates=True)
+
+    apps = [a for a in select_all("applications", "id,job_id", ctx, order_col="id")
+            if a.get("job_id") in merged]
+    for a in apps:
+        _request("PATCH", "applications", ctx, query={"id": f"eq.{a['id']}"},
+                 body={"job_id": merged[a["job_id"]]}, prefer="return=minimal")
+    print(f"  merged {len(merged)} copies into their jobs"
+          f" ({len(passes)} passes and {len(apps)} applications carried over)")
+
+
+def save_records(rec, ctx):
+    """Save the sightings that changed and mark the merged copies. The jobs
+    themselves must be saved first."""
+    rows = [{
+        "listing_id": lid,
+        "job_id": job.id,
+        "source_key": s.source,
+        "listing": {k: v for k, v in s.listing.items() if not k.startswith("_")},
+        "posted_ts": s.posted,
+        "first_seen_ts": s.first_seen,
+        "last_seen_ts": s.last_seen,
+        "misses": s.misses,
+        "is_open": s.open,
+    } for job in rec.jobs.values() if job.id in rec.saved
+        for lid, s in job.sightings.items() if s.dirty]
+    upsert_batches("job_sightings", rows, on_conflict="listing_id", ctx=ctx)
+
+    saved = {old: new for old, new in rec.merged.items() if old in rec.saved}
+    carry_over(saved, ctx)
+    into = {}
+    for old, new in saved.items():
+        into.setdefault(new, []).append(old)
+    for new, olds in into.items():
+        for i in range(0, len(olds), 100):
+            _request("PATCH", "jobs", ctx, query={"id": _in(olds[i:i + 100])},
+                     body={"merged_into": new, "is_active": False},
+                     prefer="return=minimal")
