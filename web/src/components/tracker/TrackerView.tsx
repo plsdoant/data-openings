@@ -11,15 +11,8 @@ import { fullDate, plural, safeUrl, shortDate } from "../words";
 import { ApplicationPanel } from "./ApplicationPanel";
 import { Grove, type Range } from "./Grove";
 import { StatusSelect } from "./StatusSelect";
-import { isClosed, roleWords, type Filter } from "./status";
-
-type Sort = "updated" | "applied" | "company";
-
-const SORTS: [Sort, string][] = [
-  ["updated", "Last updated first"],
-  ["applied", "Last applied first"],
-  ["company", "Company, A to Z"],
-];
+import { SimpleTools } from "./SimpleTools";
+import { isClosed, roleWords, SORTS, waited, type Filter, type Sort } from "./status";
 
 const COLUMNS: { name: string; mark?: ApplicationStatus; has: ApplicationStatus[] }[] = [
   { name: "Saved", mark: "Saved", has: ["Saved"] },
@@ -33,11 +26,12 @@ const COLUMNS: { name: string; mark?: ApplicationStatus; has: ApplicationStatus[
 
 interface Props {
   ws: Workspace;
+  simple: boolean;
   focusId: string | null;
   onFocused: () => void;
 }
 
-export function TrackerView({ ws, focusId, onFocused }: Props) {
+export function TrackerView({ ws, simple, focusId, onFocused }: Props) {
   const { applications, configured } = ws;
   const phone = useMedia("(max-width: 639px)");
   const [layout, setLayout] = useState<"table" | "board">("table");
@@ -67,6 +61,13 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
     return { of, week, active: applications.length - closed };
   }, [applications]);
 
+  /** The dates chosen, first one first. In the simple view either can be left
+      out, or typed the wrong way round. */
+  const ends = useMemo(
+    () => (range?.from && range.to && range.from > range.to ? { from: range.to, to: range.from } : range),
+    [range]
+  );
+
   const matching = useMemo(() => {
     const q = search.trim().toLowerCase();
     return applications.filter((a) => {
@@ -82,8 +83,8 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
   }, [applications, layout, filter, search]);
 
   const shown = useMemo(() => {
-    const rows = range
-      ? matching.filter((a) => a.applied_date >= range.from && a.applied_date <= range.to)
+    const rows = ends
+      ? matching.filter((a) => a.applied_date >= ends.from && (!ends.to || a.applied_date <= ends.to))
       : [...matching];
     const by = (k: "last_update" | "applied_date") => (a: Application, b: Application) =>
       (b[k] || "").localeCompare(a[k] || "");
@@ -94,7 +95,7 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
           ? by("applied_date")(a, b) || by("last_update")(a, b)
           : by("last_update")(a, b) || by("applied_date")(a, b)
     );
-  }, [matching, range, sort]);
+  }, [matching, ends, sort]);
 
   // Closed ones already stand back, so the everyday view dims nothing.
   const lit = useMemo(
@@ -127,6 +128,14 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
     if (filter === "active" && !live) setFilter("all");
   };
 
+  // The grove draws both ends, so one left open runs to the last date there is.
+  const span = useMemo(() => {
+    if (!ends || (ends.from && ends.to)) return ends;
+    const dates = applications.map((a) => a.applied_date).filter(Boolean).sort();
+    const from = ends.from || [dates[0], ends.to].sort()[0];
+    return { from, to: ends.to || [dates[dates.length - 1], from].sort()[1] };
+  }, [ends, applications]);
+
   const open = openId ? applications.find((a) => a.id === openId) || null : null;
   const stages = [
     count.of("Offer") && plural(count.of("Offer"), "offer"),
@@ -140,17 +149,25 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
   const links = (a: Application) => (
     <>
       {safeUrl(a.latest_email) && (
-        <a className="icon-link" href={a.latest_email} target="_blank" rel="noopener noreferrer" title="Latest email" aria-label={`Latest email from ${a.company}`} onClick={(e) => e.stopPropagation()}>
-          <Icon name="mail" />
+        <a className={simple ? "link" : "icon-link"} href={a.latest_email} target="_blank" rel="noopener noreferrer" title="Latest email" aria-label={simple ? `Email from ${a.company}` : `Latest email from ${a.company}`} onClick={(e) => e.stopPropagation()}>
+          {simple ? "Email" : <Icon name="mail" />}
         </a>
       )}
       {safeUrl(a.job_url) && (
-        <a className="icon-link" href={a.job_url} target="_blank" rel="noopener noreferrer" title="Job posting" aria-label={`Job posting at ${a.company}`} onClick={(e) => e.stopPropagation()}>
-          <Icon name="posting" />
+        <a className={simple ? "link" : "icon-link"} href={a.job_url} target="_blank" rel="noopener noreferrer" title="Job posting" aria-label={simple ? `Posting at ${a.company}` : `Job posting at ${a.company}`} onClick={(e) => e.stopPropagation()}>
+          {simple ? "Posting" : <Icon name="posting" />}
         </a>
       )}
     </>
   );
+  /** Its date, and in the simple view the days it waited, which the grove
+      shows by height. */
+  const applied = (a: Application) => {
+    const date = shortDate(a.applied_date);
+    if (!simple || !date || a.status === "Saved") return date;
+    const days = waited(a, Date.now());
+    return `${date}, ${days ? plural(days, "day") : a.status === "Rejected" ? "same day" : "today"}`;
+  };
   const name = (a: Application) => (
     <button
       type="button"
@@ -186,7 +203,18 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
 
       {applications.length > 0 && (
         <>
-          <Grove applications={applications} matching={lit} range={range} onRange={pickDates} onOpen={setOpenId} phone={phone} />
+          {simple ? (
+            <SimpleTools
+              count={count.of}
+              active={count.active}
+              total={applications.length}
+              shown={shown.length}
+              phone={phone}
+              {...{ filter, setFilter, search, setSearch, range, setRange, sort, setSort, layout, setLayout }}
+            />
+          ) : (
+          <>
+          <Grove applications={applications} matching={lit} range={span} onRange={pickDates} onOpen={setOpenId} phone={phone} />
           <div className="tracker-tools">
             {layout === "table" ? (
               <Words<Filter>
@@ -276,9 +304,17 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
               </form>
             </Dialog>
           )}
-          {range && (
+          </>
+          )}
+          {ends && (
             <p className="tracker-range" role="status">
-              Applied {shortDate(range.from)} to {shortDate(range.to)}, {plural(shown.length, "application")}.{" "}
+              Applied{" "}
+              {!ends.to
+                ? `since ${shortDate(ends.from)}`
+                : !ends.from
+                  ? `up to ${shortDate(ends.to)}`
+                  : `${shortDate(ends.from)} to ${shortDate(ends.to)}`}
+              , {plural(shown.length, "application")}.{" "}
               <button type="button" className="link" onClick={() => setRange(null)}>
                 Clear dates
               </button>
@@ -300,7 +336,7 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
               return (
                 <section key={col.name} aria-label={col.name}>
                   <h2>
-                    {col.mark && <StatusMark status={col.mark} />}
+                    {!simple && col.mark && <StatusMark status={col.mark} />}
                     {col.name} <span className="count">{rows.length}</span>
                   </h2>
                   <ul tabIndex={rows.length > 6 ? 0 : undefined}>
@@ -308,14 +344,18 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
                       <li key={a.id} onClick={() => setOpenId(a.id)}>
                         <div className="board-top">
                           {name(a)}
-                          <span title={fullDate(a.last_update)}>{shortDate(a.last_update)}</span>
+                          {simple ? (
+                            <span title={fullDate(a.applied_date)}>{applied(a)}</span>
+                          ) : (
+                            <span title={fullDate(a.last_update)}>{shortDate(a.last_update)}</span>
+                          )}
                         </div>
                         <p className={roleWords(a.role) === a.role ? "role" : "role unnamed"}>{roleWords(a.role)}</p>
                         {col.name === "Closed" && <p className="text-muted">{a.status}</p>}
                         {a.notes && <p className="board-note">{a.notes}</p>}
-                        {(a.req_id || a.latest_email || a.job_url) && (
+                        {((!simple && a.req_id) || a.latest_email || a.job_url) && (
                           <div className="board-foot">
-                            <span>{a.req_id}</span>
+                            <span>{!simple && a.req_id}</span>
                             <span>{links(a)}</span>
                           </div>
                         )}
@@ -348,7 +388,7 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
               <li key={a.id} onClick={() => setOpenId(a.id)}>
                 <div className="board-top">
                   {name(a)}
-                  <span>{shortDate(a.applied_date)}</span>
+                  <span>{applied(a)}</span>
                 </div>
                 <p className={roleWords(a.role) === a.role ? "role" : "role unnamed"}>{roleWords(a.role)}</p>
                 <div className="app-list-foot">
@@ -365,9 +405,9 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
                 <th scope="col">Status</th>
                 <th scope="col">Company</th>
                 <th scope="col">Role</th>
-                <th scope="col" className="c-req">Req ID</th>
+                {!simple && <th scope="col" className="c-req">Req ID</th>}
                 <th scope="col" className="c-date">Applied</th>
-                <th scope="col" className="c-date c-updated">Updated</th>
+                {!simple && <th scope="col" className="c-date c-updated">Updated</th>}
                 <th scope="col" className="c-notes">Notes</th>
                 <th scope="col" className="c-links">Links</th>
               </tr>
@@ -380,9 +420,11 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
                   <td className={roleWords(a.role) === a.role ? "c-role" : "c-role unnamed"} title={roleWords(a.role)}>
                     {roleWords(a.role)}
                   </td>
-                  <td className="c-req">{a.req_id}</td>
-                  <td className="c-date" title={fullDate(a.applied_date)}>{shortDate(a.applied_date)}</td>
-                  <td className="c-date c-updated" title={fullDate(a.last_update)}>{shortDate(a.last_update)}</td>
+                  {!simple && <td className="c-req">{a.req_id}</td>}
+                  <td className="c-date" title={fullDate(a.applied_date)}>{applied(a)}</td>
+                  {!simple && (
+                    <td className="c-date c-updated" title={fullDate(a.last_update)}>{shortDate(a.last_update)}</td>
+                  )}
                   <td className="c-notes" title={a.notes || undefined}>{a.notes}</td>
                   <td className="c-links">{links(a)}</td>
                 </tr>
@@ -397,6 +439,7 @@ export function TrackerView({ ws, focusId, onFocused }: Props) {
           key={open?.id || "new"}
           app={open}
           configured={configured}
+          simple={simple}
           onClose={() => {
             setOpenId(null);
             setAdding(false);

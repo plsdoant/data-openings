@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { CompaniesView } from "./CompaniesView";
 import { Cut } from "./controls";
 import { FeedView } from "./feed/FeedView";
 import { watchVisit } from "./feed/visit";
-import { keysBusy, useEvent } from "./hooks";
+import { isSimple, keysBusy, useEvent } from "./hooks";
 import { ImportView } from "./ImportView";
 import { Crown, PlantDefs } from "./plant/Plant";
 import { BareStalk, SnappedStalk } from "./plant/Scenes";
@@ -31,16 +32,37 @@ const LOADING: Record<TabId, string> = {
 
 const TOLD = "do_guest_told";
 
+/** The open job, or else the first row in the window, to find again after the
+    page has been drawn another way. */
+function reading() {
+  const seen = (el: Element) => {
+    const { top } = el.getBoundingClientRect();
+    return top >= 0 && top < window.innerHeight;
+  };
+  const rows = [...document.querySelectorAll<HTMLElement>("main :is([data-job], [data-app], .index li, section)")];
+  const el =
+    rows.find((r) => seen(r) && r.querySelector('[data-job-title][aria-expanded="true"]')) || rows.find(seen);
+  if (!el) return null;
+  const { job, app } = el.dataset;
+  const same = job ? `[data-job="${CSS.escape(job)}"]` : app ? `[data-app="${CSS.escape(app)}"]` : "";
+  return {
+    top: el.getBoundingClientRect().top,
+    find: () => (same ? document.querySelector(same) : el.isConnected ? el : null),
+  };
+}
+
 export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
   const ws = useWorkspace();
   const [tab, setTab] = useState<TabId>("feed");
   const [focusAppId, setFocusAppId] = useState<string | null>(null);
   const [dark, setDark] = useState(false);
+  const [simple, setSimple] = useState(false);
   const [, tick] = useState(0);
   const [told, setTold] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));
+    setSimple(isSimple());
     const t = new URLSearchParams(window.location.search).get("tab");
     if (TABS.some(([id]) => id === t)) setTab(t as TabId);
     if (guest) {
@@ -99,6 +121,23 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
     }
   }
 
+  /** Bamboo or simple. What was being read stays at the same height. */
+  function toggleLook() {
+    const next = !simple;
+    const hold = window.scrollY > 0 ? reading() : null;
+    if (next) document.documentElement.dataset.look = "simple";
+    else delete document.documentElement.dataset.look;
+    flushSync(() => setSimple(next));
+    const el = hold?.find();
+    if (el) window.scrollBy(0, el.getBoundingClientRect().top - hold!.top);
+    try {
+      if (next) localStorage.setItem("do_look", "simple");
+      else localStorage.removeItem("do_look");
+    } catch {
+      /* lasts until the page closes */
+    }
+  }
+
   const checked = ws.pollMeta?.generated_at;
   const boards = ws.companiesPolled.length || ws.pollMeta?.scanned?.boards || 0;
   const ready = ws.loadedAt !== null;
@@ -138,12 +177,22 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
               "Refresh"
             )}
           </button>
+          {/* Both names are here and CSS shows one, so it is right from the
+              first paint and takes the same room in either view. */}
+          <button type="button" className="look" onClick={toggleLook}>
+            <span className="to-simple">
+              Simple<span className="look-view"> view</span>
+            </span>
+            <span className="to-bamboo">
+              Bamboo<span className="look-view"> view</span>
+            </span>
+          </button>
           <button type="button" title="Change theme" onClick={toggleTheme}>
             {dark ? "Light" : "Dark"}
           </button>
           {guest && <a href="/login">Sign in</a>}
           {ws.configured && ws.userEmail && (
-            <form action="/auth/signout" method="post">
+            <form className="top-signout" action="/auth/signout" method="post">
               <button type="submit" title={`Signed in as ${ws.userEmail}`}>
                 Sign out
               </button>
@@ -195,6 +244,7 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
             {tab === "feed" && (
               <FeedView
                 ws={ws}
+                simple={simple}
                 onOpenInTracker={(id) => {
                   setFocusAppId(id);
                   go("tracker");
@@ -204,10 +254,19 @@ export function WorkspaceShell({ guest = false }: { guest?: boolean }) {
               />
             )}
             {tab === "tracker" && (
-              <TrackerView ws={ws} focusId={focusAppId} onFocused={() => setFocusAppId(null)} />
+              <TrackerView ws={ws} simple={simple} focusId={focusAppId} onFocused={() => setFocusAppId(null)} />
             )}
             {tab === "companies" && <CompaniesView ws={ws} />}
             {tab === "sync" && <ImportView ws={ws} guest={guest} />}
+            {/* On phones the header has no room for it. */}
+            {tab === "sync" && ws.configured && ws.userEmail && (
+              <form className="foot-signout" action="/auth/signout" method="post">
+                Signed in as {ws.userEmail}.{" "}
+                <button type="submit" className="link">
+                  Sign out
+                </button>
+              </form>
+            )}
           </>
         ) : ws.loading ? (
           <div className="waiting" role="status" data-stalk={tab === "feed" || undefined}>

@@ -50,6 +50,7 @@ import {
   type Snapshot,
 } from "./motion";
 import { PassedList } from "./PassedList";
+import { SimpleDays, SimpleHead, SimpleList } from "./SimpleFeed";
 import { useFilters } from "./useFilters";
 import { lastVisit, leadWithNew, readFolds, saveFolds } from "./visit";
 
@@ -57,16 +58,20 @@ const DAY_LINE = 44;
 
 interface Props {
   ws: Workspace;
+  /** Words only: the same jobs and actions with none of the plant. */
+  simple: boolean;
   onOpenInTracker: (appId: string) => void;
   onChooseCompanies: () => void;
   onSeeTracker: () => void;
 }
 
-export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker }: Props) {
+export function FeedView({ ws, simple, onOpenInTracker, onChooseCompanies, onSeeTracker }: Props) {
   const { filters, change, clear } = useFilters();
   const { view } = filters;
   const phone = useMedia("(max-width: 639px)");
-  const oneSided = useMedia("(max-width: 899px)");
+  const narrow = useMedia("(max-width: 899px)");
+  const oneSided = narrow || simple;
+  const stacked = useMedia("(max-width: 999px)");
   const reach = phone ? TIGHT : ROOMY;
   const [since] = useState(lastVisit);
   const [folded, setFolded] = useState(() => readFolds(todayISO()));
@@ -150,8 +155,10 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
     () =>
       view === "passed"
         ? shown.map((i) => i.job.id)
-        : readingOrder(segments, folded),
-    [view, shown, segments, folded]
+        : simple
+          ? segments.filter((s) => !folded.has(s.key)).flatMap((s) => s.items.map((i) => i.job.id))
+          : readingOrder(segments, folded),
+    [view, shown, segments, folded, simple]
   );
 
   const openJob = openId ? byId.get(openId)?.job : undefined;
@@ -235,7 +242,7 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
       const kept = !hold && was.hold && row(was.hold.id);
       if (kept && dayOf(kept) === was.hold!.day)
         window.scrollBy(0, kept.getBoundingClientRect().top - was.hold!.top);
-      settle(root.current, was, was.ms);
+      if (!simple) settle(root.current, was, was.ms);
       if (back.length <= 60) back.forEach((id) => growLeaf(row(id)?.querySelector(".blade")));
     }
     if (focus) {
@@ -248,7 +255,7 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
       lastIndex.current = Math.max(0, order.indexOf(focus.id));
     }
     // A row that changed sides was drawn anew, which drops the focus it had.
-    else if (was?.had && document.activeElement === document.body)
+    else if (was?.had && document.activeElement === document.body && !(simple && focusApplied.current))
       row(was.had.id)?.querySelector<HTMLElement>(was.had.what)?.focus({ preventScroll: true });
     const at = selectedId ? order.indexOf(selectedId) : -1;
     if (at >= 0) lastIndex.current = at;
@@ -264,7 +271,8 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
         (track || (again as HTMLElement)).focus({ preventScroll: true });
       }
     }
-    if (selectedId && (selectedId !== actsFor.current || !actsShown())) showActs(row(selectedId));
+    if (simple) hideActs();
+    else if (selectedId && (selectedId !== actsFor.current || !actsShown())) showActs(row(selectedId));
     else showActs(actsShown());
     actsFor.current = selectedId;
   });
@@ -310,7 +318,7 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
   /** `gone` are about to leave: go on to whatever takes this one's place. */
   function leave(id: string, gone: Set<string>, how: "cross" | "detail" | "key") {
     measure();
-    const here = heir(dealt.current.deal, id, gone);
+    const here = simple ? undefined : heir(dealt.current.deal, id, gone);
     const next = here ?? (how === "key" ? nextInOrder(id, gone) : nextOnSide(id, gone));
     const wasOpen = openId === id;
     const keepOpen = wasOpen && how !== "cross";
@@ -351,9 +359,8 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
   async function apply(id: string, status: "Waiting response" | "Saved" = "Waiting response") {
     const item = byId.get(id);
     if (!item || item.app || busyId === id) return;
-    const from = document.activeElement?.closest<HTMLElement>(".detail-acts, .acts");
-    if (from && row(id)?.contains(from))
-      focusApplied.current = { id, area: from.matches(".acts") ? ".acts" : ".detail-acts" };
+    const area = [".detail-acts", ".acts", ".row-acts"].find((a) => document.activeElement?.closest(a));
+    if (area && row(id)?.contains(document.activeElement)) focusApplied.current = { id, area };
     setBusyId(id);
     try {
       await ws.quickApply(item.job, status);
@@ -571,6 +578,83 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
       />
     </div>
   );
+  // --- what both views end with ---
+
+  const nothing = cleared ? (
+    <Cleared
+      ws={ws}
+      phone={phone}
+      simple={simple}
+      grow={hadJobs.current}
+      onPassed={() => change({ view: "passed" })}
+      onTracker={onSeeTracker}
+    />
+  ) : (
+    !shown.length && (
+      <div className={empty && !simple ? "nothing planted" : "nothing"}>
+        {empty && !simple && foot(base, ONE_GREEN)}
+        <div>
+          {!ws.jobs.length ? (
+            <p>Openings appear here after the next check, which runs every 15 minutes.</p>
+          ) : filtered ? (
+            <button type="button" className="link" onClick={clear}>
+              Clear filters
+            </button>
+          ) : view === "preferred" ? (
+            <>
+              <p>Nothing open at companies you prefer.</p>
+              <button type="button" className="link" onClick={onChooseCompanies}>
+                Choose companies
+              </button>
+            </>
+          ) : (
+            <p>You haven&apos;t passed on anything. Passed jobs land here, and you can bring them back.</p>
+          )}
+        </div>
+      </div>
+    )
+  );
+  const keys = shown.length > 0 && (
+    <p className="keys">
+      Keys: j and k move, Enter opens, o goes to the posting, a marks applied, x passes, u
+      undoes, p prefers the company, h hides it, / searches, Esc closes.
+    </p>
+  );
+
+  if (simple) {
+    const rows = { selectedId, openId, busyId, others, configured: ws.configured, stacked, phone, act };
+    return (
+      <div className="feed" ref={root}>
+        <SimpleHead
+          {...filterProps}
+          headline={headline}
+          views={views}
+          phone={phone}
+          any={ws.jobs.length > 0}
+          onView={(v) => {
+            setOpenId(null);
+            change({ view: v });
+          }}
+        />
+        {view === "passed" ? (
+          <SimpleList items={shown} unsaid="Passed" {...rows} />
+        ) : (
+          <SimpleDays
+            segments={segments}
+            folded={folded}
+            sayNew={sayNew}
+            preferredOnly={view === "preferred"}
+            onFold={onFold}
+            onPassRest={onPassRest}
+            {...rows}
+          />
+        )}
+        {nothing}
+        {keys}
+      </div>
+    );
+  }
+
   return (
     <div className="feed" data-mode={mode} ref={root}>
       <header className="feed-head" data-crown={plant || undefined} data-flip="head">
@@ -675,46 +759,8 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
         />
       )}
 
-      {cleared ? (
-        <Cleared
-          ws={ws}
-          phone={phone}
-          grow={hadJobs.current}
-          onPassed={() => change({ view: "passed" })}
-          onTracker={onSeeTracker}
-        />
-      ) : (
-        !shown.length && (
-          <div className={empty ? "nothing planted" : "nothing"}>
-            {empty && foot(base, ONE_GREEN)}
-            <div>
-              {!ws.jobs.length ? (
-                <p>Openings appear here after the next check, which runs every 15 minutes.</p>
-              ) : filtered ? (
-                <button type="button" className="link" onClick={clear}>
-                  Clear filters
-                </button>
-              ) : view === "preferred" ? (
-                <>
-                  <p>Nothing open at companies you prefer.</p>
-                  <button type="button" className="link" onClick={onChooseCompanies}>
-                    Choose companies
-                  </button>
-                </>
-              ) : (
-                <p>You haven&apos;t passed on anything. Passed jobs land here, and you can bring them back.</p>
-              )}
-            </div>
-          </div>
-        )
-      )}
-
-      {shown.length > 0 && (
-        <p className="keys">
-          Keys: j and k move, Enter opens, o goes to the posting, a marks applied, x passes, u
-          undoes, p prefers the company, h hides it, / searches, Esc closes.
-        </p>
-      )}
+      {nothing}
+      {keys}
     </div>
   );
 }
@@ -722,12 +768,14 @@ export function FeedView({ ws, onOpenInTracker, onChooseCompanies, onSeeTracker 
 function Cleared({
   ws,
   phone,
+  simple,
   grow,
   onPassed,
   onTracker,
 }: {
   ws: Workspace;
   phone: boolean;
+  simple: boolean;
   grow: boolean;
   onPassed: () => void;
   onTracker: () => void;
@@ -749,7 +797,7 @@ function Cleared({
   ].filter(Boolean);
   return (
     <div className="cleared">
-      <Shoot height={phone ? 120 : 170} left={phone ? 60 : 130} right={phone ? 230 : 420} grow={grow} />
+      {!simple && <Shoot height={phone ? 120 : 170} left={phone ? 60 : 130} right={phone ? 230 : 420} grow={grow} />}
       <div>
         <p>
           {did.length > 0 && `Today you ${did.join(" and ")}. `}

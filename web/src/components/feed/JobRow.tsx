@@ -8,7 +8,7 @@ import { JobDetail, type JobActions } from "./JobDetail";
 import type { Item, KnownJob } from "./model";
 
 /** The words that repeat what the leaf shows, then the few hard limits. */
-function notes(item: Item, sayNew: boolean): [string, string][] {
+export function notes(item: Item, sayNew: boolean): [string, string][] {
   const { job, rule, app, passed, isNew } = item;
   const out: [string, string][] = [];
   if (app) out.push(["", app.status === "Waiting response" ? "Applied" : app.status]);
@@ -59,15 +59,17 @@ export interface RowProps {
   act: JobActions;
 }
 
+/** Items are made anew on every change; most say what they said before. */
+export const sameItem = (x: Item, y: Item) =>
+  x.job === y.job &&
+  x.rule === y.rule &&
+  x.passed === y.passed &&
+  x.app === y.app &&
+  x.isNew === y.isNew;
+
 function same(a: RowProps, b: RowProps) {
-  const x = a.item;
-  const y = b.item;
   return (
-    x.job === y.job &&
-    x.rule === y.rule &&
-    x.passed === y.passed &&
-    x.app === y.app &&
-    x.isNew === y.isNew &&
+    sameItem(a.item, b.item) &&
     a.slot === b.slot &&
     a.bough === b.bough &&
     a.drop === b.drop &&

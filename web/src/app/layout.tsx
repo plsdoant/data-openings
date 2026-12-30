@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Alegreya_Sans, Literata } from "next/font/google";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import "./globals.css";
+import "./simple.css";
 
 const alegreyaSans = Alegreya_Sans({
   subsets: ["latin"],
@@ -31,7 +32,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-const themeInitScript = `
+/* Before anything is drawn, so neither the theme nor the look flashes. */
+const initScript = `
   try {
     var t = localStorage.getItem('do_theme');
     var sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -40,6 +42,9 @@ const themeInitScript = `
     } else {
       document.documentElement.classList.remove('dark');
     }
+  } catch (e) {}
+  try {
+    if (localStorage.getItem('do_look') === 'simple') document.documentElement.dataset.look = 'simple';
   } catch (e) {}
 `;
 
@@ -55,7 +60,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body>
         {children}

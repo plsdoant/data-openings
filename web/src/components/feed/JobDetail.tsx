@@ -29,12 +29,15 @@ export function JobDetail({
   configured,
   busy,
   others,
+  simple = false,
   act,
 }: {
   item: Item;
   configured: boolean;
   busy: boolean;
   others: KnownJob[];
+  /** The simple view has Pass on the row, and leaves out what isn't known. */
+  simple?: boolean;
   act: JobActions;
 }) {
   const { job, app, rule, passed } = item;
@@ -57,7 +60,7 @@ export function JobDetail({
     ["Skills", d?.skills?.join(", ")],
     ["Where", job.locations.join("; ") || "United States"],
     ["Term", job.terms.join(", ")],
-    ["Posted", job.posted_ts ? `${longDate(job.posted_ts)}, ${agoWords(job.posted_ts)}` : "Not listed"],
+    ["Posted", job.posted_ts ? `${longDate(job.posted_ts)}, ${agoWords(job.posted_ts)}` : !simple && "Not listed"],
     ["Reposted", job.reposted_ts ? `${longDate(job.reposted_ts)}, ${agoWords(job.reposted_ts)}` : ""],
     ["Found", `${longDate(job.first_seen_ts)}, ${agoWords(job.first_seen_ts)}`],
     ["Source", sourceWords(job)],
@@ -86,9 +89,11 @@ export function JobDetail({
             <button type="button" className="link" disabled={busy} onClick={() => act.apply(job.id, "Saved")}>
               Save
             </button>
-            <button type="button" className="link" onClick={() => act.pass(job.id, "detail")}>
-              {passed ? "Restore" : "Pass"}
-            </button>
+            {!simple && (
+              <button type="button" className="link" onClick={() => act.pass(job.id, "detail")}>
+                {passed ? "Restore" : "Pass"}
+              </button>
+            )}
           </span>
         )}
       </div>
