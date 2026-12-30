@@ -67,6 +67,8 @@ export const TIP = {
 export const ICON = {
   cross:
     sliver(-5.4, -5, 5.2, 5.4, 2.1, 0.42) + sliver(5, -5.4, -5.3, 5, 1.8, 0.55),
+  /** Points down; turned on its side when what it opens is closed. */
+  arrow: sliver(-5.6, -2.7, 0.5, 3.4, 2, 0.5) + sliver(5.5, -3, -0.5, 3.4, 1.8, 0.5),
   // Both solid outlines, so nothing breaks up at this size.
   mail:
     "M-7.6 -5.4L7.4 -5.7L7.7 5.3L-7.4 5.6ZM-5.7 -2.6L-5.6 3.8L5.9 3.6L5.7 -2.8L.1 1.9ZM-4.6 -3.8L.1 -.2L4.7 -4Z",
