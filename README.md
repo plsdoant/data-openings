@@ -65,8 +65,8 @@ Three sources are polled on each run:
 
 Workday limits how fast each of its servers (`wd1`, `wd5`, ...) can be asked,
 so every server has its own workers and pace in `ats.py`. After a 429 the bot
-leaves that server alone for a while, then goes on more slowly, and gives up on
-it until the next run if it keeps refusing. Each run's log ends its fetch with
+leaves that server alone for a while, then goes on more slowly until it has had
+a run of answers, and gives up on it until the next run if it keeps refusing. Each run's log ends its fetch with
 the time, requests, and refusals per server.
 
 The hand-kept boards are a tech starter list and most of the Fortune 500,
