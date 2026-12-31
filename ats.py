@@ -29,10 +29,14 @@ boards/, one file per company, not here. See job_bot.py --suggest-boards.
 
 import concurrent.futures as cf
 import json
+import random
 import re
 import sys
+import threading
 import time
+import urllib.error
 import urllib.request
+from collections import defaultdict
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -635,10 +639,88 @@ def board_for_link(url):
 # Server-side search terms for Workday boards (they're too big to pull whole).
 # Each term is a separate query; results are deduped by id.
 WORKDAY_SEARCHES = ["intern", "co-op"]
+_COOP_RE = re.compile(r"\bco-?ops?\b", re.I)
 _WD_PAGE = 20      # Workday's max page size
 _WD_CAP = 200      # max results per board per run
 
 _TIMEOUT = 25
+
+# Every company on a Workday server (wd1, wd5, ...) shares that server's rate
+# limit, and wd1 and wd5 hold most of the boards. So each server gets its own
+# workers and its own pace, and a slow one doesn't hold up the others.
+_WORKERS = 8                             # each of the other job-board services
+_WD_WORKERS = 4                          # each Workday server
+_WD_GAP = 0.25                           # seconds between requests to one server
+_WD_PAUSES = (15, 30, 60)                # quiet time after a refusal, in seconds
+
+
+class Refused(Exception):
+    """A Workday server kept answering 429, so it's left alone for this run."""
+
+
+class _Pace:
+    """Spaces out requests to one Workday server. A 429 stops all requests to
+    it for a while, then they resume more slowly. One refused again after the
+    last pause isn't asked anything more this run: a 429 there is a Cloudflare
+    check, and pushing on only keeps it up."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.gap = _WD_GAP
+        self.next = self.resume = 0.0
+        self.refusals = self.requests = self.refused = 0
+        self.closed = False
+
+    def wait(self):
+        """Block until this server may be asked again; returns the send time."""
+        while True:
+            with self.lock:
+                if self.closed:
+                    raise Refused("HTTP 429, not asked again this run")
+                now = time.monotonic()
+                at = max(self.next, self.resume)
+                if at <= now:
+                    self.next = now + self.gap
+                    self.requests += 1
+                    return now
+            time.sleep(at - now)
+
+    def refuse(self, sent):
+        with self.lock:
+            self.refused += 1
+            # Requests already out when the pause began are the same refusal.
+            if self.closed or sent < self.resume:
+                return
+            if self.refusals == len(_WD_PAUSES):
+                self.closed = True
+                return
+            self.resume = time.monotonic() + _WD_PAUSES[self.refusals]
+            self.refusals += 1
+            self.gap *= 1.5
+
+
+_paces = defaultdict(_Pace)              # Workday server -> its _Pace
+_paces_lock = threading.Lock()
+
+
+def _server(kind, slug):
+    """What a board shares its rate limit with: 'wd1', or 'greenhouse'."""
+    return slug.split("/", 1)[0].rpartition(".")[2] if kind == "workday" else kind
+
+
+def _wd_get(server, req, ctx):
+    with _paces_lock:
+        pace = _paces[server]
+    while True:
+        sent = pace.wait()
+        try:
+            with urllib.request.urlopen(req, timeout=_TIMEOUT, context=ctx) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+            e.close()
+            pace.refuse(sent)
 
 
 def _get(url, ssl_ctx):
@@ -808,12 +890,16 @@ def _workday(slug, ctx):
                 "Content-Type": "application/json",
                 "Accept": "application/json",
             })
-            with urllib.request.urlopen(req, timeout=_TIMEOUT, context=ctx) as r:
-                d = json.loads(r.read().decode())
+            d = _wd_get(_server("workday", slug), req, ctx)
             total = d.get("total", 0)
             posts = d.get("jobPostings", [])
             if not posts:
                 break
+            # The intern search already finds nearly everything, so the co-op
+            # one goes on only while its pages still have co-op titles.
+            if term == "co-op" and not any(_COOP_RE.search(j.get("title") or "")
+                                           for j in posts):
+                total = 0
             for j in posts:
                 path = j.get("externalPath", "")
                 bullets = j.get("bulletFields") or []
@@ -852,6 +938,7 @@ def fetch_ats(ssl_ctx, companies=None, failed=None):
     are added to `failed`: their jobs are missing, not closed."""
     companies = companies or COMPANIES
     jobs, failures = [], []
+    _paces.clear()
 
     def one(item):
         kind, slug = item
@@ -859,25 +946,53 @@ def fetch_ats(ssl_ctx, companies=None, failed=None):
             return _FETCHERS[kind](slug, ssl_ctx), None
         except Exception as e:
             return [], (kind, slug, f"{type(e).__name__}: {e}")
+        finally:
+            finished[_server(kind, slug)] = time.monotonic()
 
-    with cf.ThreadPoolExecutor(min(8, max(1, len(companies)))) as ex:
-        for (kind, slug), (result, err) in zip(companies, ex.map(one, companies)):
+    servers = defaultdict(list)
+    for item in companies:
+        servers[_server(*item)].append(item)
+    start, finished, pools, results = time.monotonic(), {}, [], {}
+    try:
+        for server, items in servers.items():
+            size = _WD_WORKERS if items[0][0] == "workday" else _WORKERS
+            pools.append(ex := cf.ThreadPoolExecutor(min(size, len(items))))
+            # In a new order each run, so when a server cuts a run short it
+            # isn't always the same companies that miss out.
+            for item in random.sample(items, len(items)):
+                results[item] = ex.submit(one, item)
+        for kind, slug in companies:
+            result, err = results[(kind, slug)].result()
             jobs.extend({**j, "source_key": f"{kind}/{slug}"} for j in result)
             if err:
                 if failed is not None:
                     failed.add(f"{kind}/{slug}")
                 failures.append(err)
+    finally:
+        for ex in pools:
+            ex.shutdown(cancel_futures=True)
 
     for kind, slug, msg in failures:
         print(f"  WARN ats {kind}/{slug}: {msg}", file=sys.stderr)
     print(f"  fetched {len(jobs):,} from {len(companies)} ATS boards"
           f" ({len(failures)} failed)")
+    lost = defaultdict(int)
+    for kind, slug, _ in failures:
+        lost[_server(kind, slug)] += 1
+    for server in sorted(servers, key=finished.get, reverse=True):
+        line = (f"    {server:<16}{finished[server] - start:>5.0f}s"
+                f"  {len(servers[server])} boards, {lost[server]} failed")
+        if pace := _paces.get(server):
+            line += f"; {pace.requests} requests, {pace.refused} refused"
+        print(line)
     return jobs
 
 
 def probe_boards(ssl_ctx, boards):
     """[(kind, slug)] -> [(listings, None) or (None, error)], in order, for
     deciding whether a board is worth adding."""
+    _paces.clear()
+
     def one(item):
         kind, slug = item
         try:

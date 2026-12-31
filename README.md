@@ -63,6 +63,12 @@ Three sources are polled on each run:
 | Jobright | The [data analysis internships](https://github.com/jobright-ai/2026-Data-Analysis-Internship) README table, parsed directly because the repo publishes no JSON | About an hour |
 | Company boards | 289 hand-kept job boards in `ats.py`, plus the boards found from the feeds' links in `boards/`, hit through their public APIs: Greenhouse, Lever, Ashby, Workday, SmartRecruiters | One poll |
 
+Workday limits how fast each of its servers (`wd1`, `wd5`, ...) can be asked,
+so every server has its own workers and pace in `ats.py`. After a 429 the bot
+leaves that server alone for a while, then goes on more slowly, and gives up on
+it until the next run if it keeps refusing. Each run's log ends its fetch with
+the time, requests, and refusals per server.
+
 The hand-kept boards are a tech starter list and most of the Fortune 500,
 whichever members expose a board through one of those five APIs. Every
 Friday, a second workflow finds the board of each company that has posted an
