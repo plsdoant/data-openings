@@ -165,6 +165,8 @@ async function auth(req, res, url) {
   if (req.method === "OPTIONS") { res.writeHead(204, CORS); return res.end(); }
   const p = url.pathname, body = req.method === "POST" ? await readBody(req) : {};
   if (p.endsWith("/user")) return /^Bearer .+\./.test(req.headers.authorization || "") ? send(res, 200, USER, CORS) : send(res, 401, { msg: "no session" }, CORS);
+  // Google's part of the sign-in: straight back, signed in
+  if (p.endsWith("/authorize")) { res.writeHead(302, { Location: "/__mock?user=in" }); return res.end(); }
   if (p.endsWith("/token") || p.endsWith("/verify")) return body.password === "wrong" || body.token === "000000" ? send(res, 400, { error_code: "invalid_credentials", msg: "Invalid login credentials" }, CORS) : send(res, 200, session(), CORS);
   if (p.endsWith("/logout")) { res.writeHead(204, CORS); return res.end(); }
   send(res, 200, {}, CORS);
