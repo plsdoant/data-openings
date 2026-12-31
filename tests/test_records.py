@@ -253,5 +253,51 @@ class WholeRunTest(unittest.TestCase):
         self.assertIn("1 of them already passed on", self.out)
 
 
+class VanshTest(unittest.TestCase):
+    RAW = {"id": "v-1", "title": "Data Analyst Intern", "company_name": "Acme",
+           "locations": ["Austin, TX"], "season": "Summer", "source": "vanshb03",
+           "url": "https://go.vansh.nyc/abc", "date_posted": NOW - DAY,
+           "active": True, "is_visible": True}
+
+    def fetch(self, get_json):
+        failed = set()
+        with mock.patch.object(job_bot, "get_json", get_json), \
+                mock.patch.object(jobright, "fetch_jobright", return_value=[]), \
+                redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return job_bot.fetch_feeds(failed), failed
+
+    def test_listing_is_normalized(self):
+        (job,), failed = self.fetch(lambda url: [self.RAW] if "vanshb03" in url else [])
+        self.assertEqual((job["source"], job["source_key"], job["terms"], failed),
+                         ("vansh", "vansh", ["Summer"], set()))
+        self.assertEqual(job_bot._site_source(job), ("vansh", None))
+        self.assertEqual(records.family(job), "vansh")
+        self.assertTrue(job_bot.matches(job))
+
+    def test_seasons(self):
+        for season, terms in (("Spring/Summer", ["Spring", "Summer"]),
+                              ("null", []), (None, []), ("", [])):
+            self.assertEqual(job_bot._from_vansh({"season": season})["terms"], terms)
+
+    def test_one_feed_failing_leaves_the_other(self):
+        def get_json(url):
+            if "vanshb03" in url:
+                raise OSError("down")
+            return [FEED]
+        jobs, failed = self.fetch(get_json)
+        self.assertEqual(([j["id"] for j in jobs], failed), (["simp-1"], {"vansh"}))
+
+    def test_merges_with_other_sources_which_speak_for_it(self):
+        mine = {**job_bot._from_vansh(self.RAW), "source_key": "vansh"}
+        for other in (BOARD, FEED):
+            rec = records.Records(NOW)
+            rec.update([mine, other], job_bot.matches, job_bot.usable, set())
+            job, = rec.cards(MAX_AGE)
+            self.assertEqual(job.listing["id"], other["id"])
+
+    def test_short_links_are_never_opened(self):
+        self.assertIsNone(details.route(self.RAW["url"]))
+
+
 if __name__ == "__main__":
     unittest.main()

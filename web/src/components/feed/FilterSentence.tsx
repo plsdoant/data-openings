@@ -38,6 +38,7 @@ const SOURCES: [string, string][] = [
   ["", "any source"],
   ["ats", "company job boards"],
   ["simplify", "Simplify"],
+  ["vansh", "Vansh"],
   ["jobright", "Jobright"],
 ];
 const SORTS: [Sort, string][] = [

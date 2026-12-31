@@ -164,6 +164,7 @@ export const MODE_WORDS = {
 export function sourceWords(job: Pick<Job, "source" | "board">): string {
   if (job.source === "ats") return job.board || "Company job board";
   if (job.source === "simplify") return "Simplify";
+  if (job.source === "vansh") return "Vansh";
   if (job.source === "jobright") return "Jobright";
   return job.source;
 }

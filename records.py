@@ -32,15 +32,15 @@ _ID_PREFIX = {"greenhouse": "gh", "lever": "lv", "ashby": "as",
 
 
 def family(listing):
-    """'ats', 'jobright' or 'simplify'."""
+    """'ats', 'jobright', 'vansh' or 'simplify'."""
     src = str(listing.get("source", ""))
     return "ats" if src.startswith("ats:") else \
-        "jobright" if src == "jobright" else "simplify"
+        src if src in ("jobright", "vansh") else "simplify"
 
 
 def _rank(listing):
     """Which copy speaks for the job. The employer's own posting wins."""
-    return {"ats": 0, "simplify": 1, "jobright": 2}[family(listing)]
+    return {"ats": 0, "simplify": 1, "vansh": 2, "jobright": 3}[family(listing)]
 
 
 class Job:

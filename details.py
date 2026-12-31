@@ -51,8 +51,10 @@ KEEP_DAYS = 60         # an entry is dropped this long after its listing closes
 
 # Never fetched. Jobright's pages are its own write-ups of a posting rather
 # than the posting, so they're left out for now, though its robots.txt
-# allows them. LinkedIn and Handshake need a login.
-SKIP_HOSTS = ("jobright.ai", "linkedin.com", "joinhandshake.com")
+# allows them. LinkedIn and Handshake need a login. go.vansh.nyc only redirects
+# to postings, and its robots.txt disallows bots.
+SKIP_HOSTS = ("jobright.ai", "linkedin.com", "joinhandshake.com",
+              "go.vansh.nyc")
 
 # What a fetched posting contributes to the site. Anything not found is
 # left out rather than guessed.

@@ -5,7 +5,7 @@ private Next.js + Supabase personal workspace (`web/`) for cross-device job
 triage, company preferences, and automated application tracking.
 
 Every 15 minutes (via `workflow_dispatch`), the Python watcher polls Simplify,
-Jobright, and ~1,044 direct ATS company boards, alerts Discord on new openings,
+Vansh, Jobright, and ~1,044 direct ATS company boards, alerts Discord on new openings,
 reads full posting requirements via `details.py`, and syncs active jobs + state
 into Supabase.
 
@@ -61,11 +61,12 @@ npm run dev
 
 ## How it works
 
-Three sources are polled on each run:
+Four sources are polled on each run:
 
 | Source | What it is | Latency |
 |---|---|---|
 | Simplify | The [Summer 2027 internships](https://github.com/SimplifyJobs/Summer2027-Internships) JSON feed, ~16,000 listings | Hours to days, since it's curated by hand |
+| Vansh | The JSON feed behind [vansh.nyc/intern](https://vansh.nyc/intern), from [vanshb03/Summer2027-Internships](https://github.com/vanshb03/Summer2027-Internships), ~5,900 listings. Its links are `go.vansh.nyc` redirects, which that host's `robots.txt` closes to bots, so the watcher never opens them: these listings carry no posting details | Not measured; also community-kept |
 | Jobright | The [data analysis internships](https://github.com/jobright-ai/2026-Data-Analysis-Internship) README table, parsed directly because the repo publishes no JSON | About an hour |
 | Company boards | 289 hand-kept job boards in `ats.py`, plus the boards found from the feeds' links in `boards/`, hit through their public APIs: Greenhouse, Lever, Ashby, Workday, SmartRecruiters | One poll |
 
@@ -83,7 +84,7 @@ request for it (see [Found boards](#found-boards)). A good
 part of the Fortune 500 can't be reached: Amazon, Apple, UnitedHealth,
 JPMorgan, American Express and many others run their careers pages on Taleo,
 iCIMS, SuccessFactors, Oracle, Phenom, Eightfold, or something they built
-themselves, and those are covered only by the two feeds.
+themselves, and those are covered only by the feeds.
 
 Every listing is normalized to the same shape, then filtered:
 
@@ -316,7 +317,7 @@ SmartRecruiters boards are paged up to 600 postings.
 ### Found boards
 
 Simplify links straight to each company's posting, so the link names its
-board. `--suggest-boards` reads every Simplify and Jobright listing that
+board. `--suggest-boards` reads every Simplify, Vansh and Jobright listing that
 passes the title and location filters, open or closed, since a company that
 posted an analyst internship this season is worth watching for its next one,
 and fetches each board it hasn't seen once to check it responds.
@@ -341,7 +342,7 @@ company's file to stop polling it.
 |---|---|
 | `proposed` | Every board offered in a pull request, with its link. Kept after the pull request is merged or closed, so a declined or deleted board isn't offered again. Remove an entry to have it offered again |
 | `failed` | Boards that didn't respond, with the error. Each is tried again after `RETRY_FAILED_DAYS` (a week) |
-| `unsupported` | Companies with no link to one of the five APIs, and where their links go instead: iCIMS, Taleo, Oracle Cloud, a careers site of their own, or Jobright, which never links to the posting. Nothing is done with these; the feeds still fetch their listings |
+| `unsupported` | Companies with no link to one of the five APIs, and where their links go instead: iCIMS, Taleo, Oracle Cloud, a careers site of their own, or Vansh and Jobright, whose links don't show the posting. Nothing is done with these; the feeds still fetch their listings |
 
 Without `--open-prs`, `--suggest-boards` writes new boards to `boards/`
 directly, for running by hand.
