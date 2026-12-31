@@ -652,6 +652,8 @@ _WORKERS = 8                             # each of the other job-board services
 _WD_WORKERS = 4                          # each Workday server
 _WD_GAP = 0.25                           # seconds between requests to one server
 _WD_PAUSES = (15, 30, 60)                # quiet time after a refusal, in seconds
+_WD_RECOVER = 50                         # answers in a row before full pace again
+_WD_MAX_PAUSED = 120                     # most seconds a server is paused per run
 
 
 class Refused(Exception):
@@ -660,15 +662,17 @@ class Refused(Exception):
 
 class _Pace:
     """Spaces out requests to one Workday server. A 429 stops all requests to
-    it for a while, then they resume more slowly. One refused again after the
-    last pause isn't asked anything more this run: a 429 there is a Cloudflare
-    check, and pushing on only keeps it up."""
+    it for a while, then they resume more slowly, and return to full pace after
+    _WD_RECOVER answers in a row. One that's refused again after the last pause,
+    or has been paused for _WD_MAX_PAUSED in all, isn't asked anything more this
+    run: a 429 there is a Cloudflare check, and pushing on only keeps it up."""
 
     def __init__(self):
         self.lock = threading.Lock()
         self.gap = _WD_GAP
         self.next = self.resume = 0.0
         self.refusals = self.requests = self.refused = 0
+        self.answers = self.paused = 0
         self.closed = False
 
     def wait(self):
@@ -691,12 +695,23 @@ class _Pace:
             # Requests already out when the pause began are the same refusal.
             if self.closed or sent < self.resume:
                 return
-            if self.refusals == len(_WD_PAUSES):
+            self.answers = 0
+            pause = (*_WD_PAUSES, float("inf"))[self.refusals]
+            if self.paused + pause > _WD_MAX_PAUSED:
                 self.closed = True
                 return
-            self.resume = time.monotonic() + _WD_PAUSES[self.refusals]
+            self.paused += pause
+            self.resume = time.monotonic() + pause
             self.refusals += 1
             self.gap *= 1.5
+
+    def answered(self, sent):
+        with self.lock:
+            if not self.refusals or sent < self.resume:
+                return
+            self.answers += 1
+            if self.answers >= _WD_RECOVER:
+                self.gap, self.refusals, self.answers = _WD_GAP, 0, 0
 
 
 _paces = defaultdict(_Pace)              # Workday server -> its _Pace
@@ -715,7 +730,9 @@ def _wd_get(server, req, ctx):
         sent = pace.wait()
         try:
             with urllib.request.urlopen(req, timeout=_TIMEOUT, context=ctx) as r:
-                return json.loads(r.read().decode())
+                body = r.read()
+            pace.answered(sent)
+            return json.loads(body.decode())
         except urllib.error.HTTPError as e:
             if e.code != 429:
                 raise

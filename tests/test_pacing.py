@@ -81,6 +81,39 @@ class PacingTest(unittest.TestCase):
             pace.refuse(t)
         self.assertEqual((pace.refusals, pace.refused, pace.closed), (1, 4, False))
 
+    def drive(self, pace, n, refuse=()):
+        """Send n requests one after another, the numbered ones refused."""
+        for i in range(n):
+            sent = pace.wait()
+            pace.refuse(sent) if i in refuse else pace.answered(sent)
+
+    def test_full_pace_returns_after_enough_answers(self):
+        pace = ats._Pace()
+        self.drive(pace, ats._WD_RECOVER, refuse={0})
+        self.assertGreater(pace.gap, ats._WD_GAP)
+        self.drive(pace, 1)
+        self.assertEqual((pace.gap, pace.refusals), (ats._WD_GAP, 0))
+
+    def test_answers_from_before_the_pause_dont_count(self):
+        pace = ats._Pace()
+        early, sent = pace.wait(), pace.wait()
+        pace.refuse(sent)
+        pace.answered(early)
+        self.assertEqual(pace.answers, 0)
+
+    def test_a_refusal_restarts_the_count(self):
+        pace = ats._Pace()
+        self.drive(pace, ats._WD_RECOVER + 5, refuse={0, 30})
+        self.assertEqual(pace.refusals, 2)
+        self.assertGreater(pace.gap, ats._WD_GAP)
+
+    def test_total_pause_is_capped_however_often_it_recovers(self):
+        pace, start = ats._Pace(), self.clock.now
+        with self.assertRaises(ats.Refused):
+            self.drive(pace, 5000, refuse=set(range(0, 5000, ats._WD_RECOVER + 1)))
+        self.assertLessEqual(pace.paused, ats._WD_MAX_PAUSED)
+        self.assertLess(self.clock.now - start, 600)
+
     def test_coop_search_stops_at_a_page_without_coops(self):
         asked = []
 
