@@ -1,0 +1,45 @@
+# Temporary: measures ats.py's pacing on a GitHub runner. Not for main.
+name: pacing trial
+on:
+  push:
+    branches: [workday-pacing]
+    paths: [.github/workflows/pacing-trial.yml]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch every board, save nothing
+        run: |
+          python - <<'PY'
+          import ssl, time, urllib.error
+          from collections import defaultdict
+          import ats
+          start, log, real = time.time(), defaultdict(list), ats.urllib.request.urlopen
+          def spy(req, **k):
+              at, code = time.time() - start, 200
+              try:
+                  return real(req, **k)
+              except urllib.error.HTTPError as e:
+                  code = e.code
+                  raise
+              finally:
+                  host = getattr(req, "full_url", str(req)).split("/")[2].split(".")
+                  if "myworkdayjobs" in host:
+                      log[host[1]].append((at, code))
+          ats.urllib.request.urlopen = spy
+          print("gap", ats._WD_GAP, "workers", ats._WD_WORKERS, "pauses", ats._WD_PAUSES)
+          ats.fetch_ats(ssl.create_default_context())
+          print(f"TOTAL {time.time() - start:.0f}s")
+          for s, ev in sorted(log.items()):
+              no = [round(a) for a, c in sorted(ev) if c == 429]
+              print(f"TRACE {s}: {len(ev)} requests, last at {max(a for a, _ in ev):.0f}s, 429s at {no[:40]}")
+          PY
