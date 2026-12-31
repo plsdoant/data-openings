@@ -2,8 +2,8 @@
 """
 Data analyst internship watcher.
 
-Polls the Simplify/Pitt CSC internship feed (and optionally company ATS boards
-directly), filters for roles you care about, and posts new ones to Discord/Slack.
+Polls the Simplify and Vansh internship feeds, Jobright, and company ATS boards
+directly, filters for roles you care about, and posts new ones to Discord/Slack.
 
 First run:   python job_bot.py --seed     (marks everything as seen, no spam)
 Every run:   python job_bot.py
@@ -49,11 +49,12 @@ WEBHOOK_URL = os.environ.get("WEBHOOK_URL", "")
 WEBHOOK_URL_ATS = os.environ.get("WEBHOOK_URL_ATS", "")
 WEBHOOK_KIND = os.environ.get("WEBHOOK_KIND", "discord")  # "discord" or "slack"
 
-FEEDS = [
-    "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
-    # Same schema, different community. Uncomment for more coverage:
-    # "https://raw.githubusercontent.com/vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json",
-]
+# JSON feeds from GitHub, by source key.
+FEEDS = {
+    "simplify": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json",
+    # What vansh.nyc/intern shows. Nearly the same schema; see _from_vansh.
+    "vansh": "https://raw.githubusercontent.com/vanshb03/Summer2027-Internships/dev/.github/scripts/listings.json",
+}
 
 # A title must contain at least one of these (case-insensitive).
 INCLUDE = [
@@ -168,19 +169,33 @@ def get_json(url, timeout=60):
         return json.loads(r.read().decode())
 
 
+def _from_vansh(job):
+    """A Vansh listing in the shape the Simplify feed uses. It names a season
+    without a year ("Summer", "Spring/Summer"), and its `source` is whoever
+    added the listing.
+
+    Every link is a go.vansh.nyc redirect to the employer's posting. That
+    host's robots.txt disallows bots, so the links are passed on unopened, and
+    these listings are matched to other sources by company, title and place."""
+    seasons = [s for s in (job.get("season") or "").split("/") if s and s != "null"]
+    return {**job, "source": "vansh", "terms": seasons}
+
+
 def fetch_feeds(failed=None):
-    """Simplify and Jobright listings, without the ATS boards. Sources that
-    didn't load are added to `failed`."""
+    """Simplify, Vansh and Jobright listings, without the ATS boards. Sources
+    that didn't load are added to `failed`."""
     jobs = []
-    for url in FEEDS:
+    for key, url in FEEDS.items():
         try:
             data = get_json(url)
-            jobs.extend({**j, "source_key": "simplify"} for j in data)
-            print(f"  fetched {len(data):,} from {url.split('/')[4]}")
+            if key == "vansh":
+                data = [_from_vansh(j) for j in data]
+            jobs.extend({**j, "source_key": key} for j in data)
+            print(f"  fetched {len(data):,} from {'/'.join(url.split('/')[3:5])}")
         except Exception as e:
             print(f"  WARN: {url} failed: {e}", file=sys.stderr)
             if failed is not None:
-                failed.add("simplify")
+                failed.add(key)
     jobs.extend(jobright.fetch_jobright(SSL_CTX, failed=failed))
     return jobs
 
@@ -397,12 +412,12 @@ _BOARD_NAMES = {"gh": "Greenhouse", "lv": "Lever", "as": "Ashby",
 
 
 def _site_source(job):
-    """('simplify' | 'jobright' | 'ats', board name or None)."""
+    """('simplify' | 'vansh' | 'jobright' | 'ats', board name or None)."""
     src = str(job.get("source", ""))
     if src.startswith("ats:"):
         return "ats", _BOARD_NAMES.get(str(job.get("id", ""))[:2])
-    if src == "jobright":
-        return "jobright", None
+    if src in ("vansh", "jobright"):
+        return src, None
     return "simplify", None
 
 
@@ -586,8 +601,8 @@ def suggest_boards(mode="write"):
     once first. One that fails is noted under "failed" in board_notes.json and
     tried again after RETRY_FAILED_DAYS. A company whose links all point
     somewhere ats.py can't poll (iCIMS, Taleo, its own careers site, or
-    Jobright, which never links out) is noted under "unsupported" and left to
-    the feeds, which keep fetching its listings either way.
+    Vansh and Jobright, whose links don't show the posting) is noted under
+    "unsupported" and left to the feeds, which keep fetching its listings either way.
 
     Boards in board_queue.json count as if a feed had linked to them, for up
     to QUEUE_PER_RUN companies a run. A queued board leaves the queue once it's polled or
@@ -913,7 +928,7 @@ def post_status(fresh, all_jobs, state):
                f"openings — {company_summary()} — last run {stamp}")
     if ats_new:
         ats_msg += f" — **{ats_new} new this run**"
-    feed_msg = (f"Checked {feed_total:,} Simplify + Jobright feed listings"
+    feed_msg = (f"Checked {feed_total:,} Simplify + Vansh + Jobright feed listings"
                 f" for analyst openings — last run {stamp}")
     if feed_new:
         feed_msg += f" — **{feed_new} new this run**"

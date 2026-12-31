@@ -44,7 +44,7 @@ export interface Job {
   updated_ts: number;
   first_seen_ts: number;
   last_seen_ts: number;
-  source: "ats" | "simplify" | "jobright" | string;
+  source: "ats" | "simplify" | "vansh" | "jobright" | string;
   board: string | null;
   category: string | null;
   sponsorship: string | null;

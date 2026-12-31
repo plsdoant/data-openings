@@ -390,6 +390,7 @@ export function todayISO(): string {
 export function sourceLabel(job: Pick<Job, "source" | "board">): string {
   if (job.source === "ats") return job.board ? job.board : "Direct ATS";
   if (job.source === "simplify") return "Simplify";
+  if (job.source === "vansh") return "Vansh";
   if (job.source === "jobright") return "Jobright";
   return job.source;
 }

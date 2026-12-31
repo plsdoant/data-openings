@@ -9,14 +9,15 @@
 
   // --- labels and formatting -------------------------------------------
 
-  // The first three are the watcher's feeds; the rest are only for roles
+  // The first four are the watcher's feeds; the rest are only for roles
   // added by hand on the applied page.
   Site.SOURCE_LABEL = {
-    simplify: "Simplify", jobright: "Jobright", ats: "Company board",
+    simplify: "Simplify", vansh: "Vansh", jobright: "Jobright", ats: "Company board",
     linkedin: "LinkedIn", handshake: "Handshake", company: "Company site", other: "Elsewhere",
   };
   Site.SOURCE_URL = {
     simplify: "https://github.com/SimplifyJobs/Summer2027-Internships",
+    vansh: "https://vansh.nyc/intern",
     jobright: "https://github.com/jobright-ai/2026-Data-Analysis-Internship",
   };
   Site.ROLE_LABEL = {

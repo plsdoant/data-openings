@@ -119,7 +119,7 @@ COMPANIES = [
     # robots.txt, then confirming the board serves jobs. Companies whose
     # careers run on an ATS this module doesn't speak (Taleo, iCIMS,
     # SuccessFactors, Phenom, Eightfold, or a fully in-house site) can't be
-    # polled directly and are covered only by the Simplify/Jobright feeds —
+    # polled directly and are covered only by the Simplify/Vansh/Jobright feeds —
     # that's most of the top ten, including Amazon, Apple, and UnitedHealth.
     # Walmart does have a Workday board; it was found later and is below.
     # Where a company posts internships on a separate campus site, that site
@@ -593,6 +593,7 @@ _OTHER_BOARDS = [
     ("phenompeople.com", "Phenom"), ("brassring.com", "BrassRing"),
     ("csod.com", "Cornerstone"), ("linkedin.com", "LinkedIn"),
     ("simplify.jobs", "Simplify"), ("jobright.ai", "Jobright"),
+    ("go.vansh.nyc", "Vansh"),
 ]
 
 # {tenant}.wdN.myworkdayjobs.com/[locale/]{site}/... or
