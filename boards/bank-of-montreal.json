@@ -3,6 +3,16 @@
  "boards": [
   {
    "kind": "workday",
+   "slug": "bmo.wd3/Campus",
+   "added": "2026-12-04"
+  },
+  {
+   "kind": "workday",
+   "slug": "bmo.wd3/External",
+   "added": "2026-12-04"
+  },
+  {
+   "kind": "workday",
    "slug": "bmo.wd3/Privileged",
    "added": "2026-11-03"
   }
