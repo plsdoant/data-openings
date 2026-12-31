@@ -36,6 +36,12 @@ into Supabase.
    - In Supabase → Authentication → URL Configuration, set **Site URL** to your
      Vercel domain and add `https://<your-vercel-domain>/auth/callback` under
      **Redirect URLs**.
+   - Google is the only way to sign in. In Google Cloud, create an OAuth client
+     (type **Web application**) with
+     `https://<your-project-ref>.supabase.co/auth/v1/callback` as an authorized
+     redirect URI. In Supabase → Authentication → Sign In / Providers, turn on
+     **Google** with that client's ID and secret, check that signing in works,
+     then turn off **Email**.
 4. **Import your Google Sheet & connect your Claude Mailbox Scheduled Task**:
    - Sign in on your Vercel site, open the **Agent & Import** tab, paste your
      Google Sheet link (or upload CSV), and click **Sync Sheet Now**.

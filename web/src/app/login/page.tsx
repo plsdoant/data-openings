@@ -1,20 +1,14 @@
 "use client";
 
-import React, { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import { Shoot } from "@/components/plant/Plant";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const configured = isSupabaseConfigured();
 
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [code, setCode] = useState("");
-  const [mode, setMode] = useState<"code" | "password">("code");
-  const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(
     searchParams.get("error") === "unauthorized"
@@ -22,85 +16,37 @@ function LoginForm() {
       : searchParams.get("error")
   );
 
-  /** Runs one sign-in step and shows whatever went wrong. */
-  async function attempt(
-    step: () => Promise<{ error: { message: string } | null }>,
-    then?: () => void
-  ) {
-    if (!configured) return;
+  // Pressing Back from Google can restore this page with the button still busy
+  useEffect(() => {
+    const wake = (e: PageTransitionEvent) => e.persisted && setLoading(false);
+    window.addEventListener("pageshow", wake);
+    return () => window.removeEventListener("pageshow", wake);
+  }, []);
+
+  /** Leaves for Google, which sends the browser back to /auth/callback. */
+  async function signIn() {
     setLoading(true);
     setError(null);
     let problem: string | null = null;
     try {
-      problem = (await step()).error?.message || null;
+      const { error } = await createClient().auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+          // Always offer the account list, so a wrong account can be swapped
+          queryParams: { prompt: "select_account" },
+        },
+      });
+      problem = error?.message || null;
     } catch {
       problem = "Can't reach the sign-in server. Check your connection.";
     }
-    setLoading(false);
-    if (problem) setError(problem);
-    else then?.();
+    // On success the page is on its way out, so the button stays busy
+    if (problem) {
+      setError(problem);
+      setLoading(false);
+    }
   }
-
-  const enter = () => {
-    router.push("/");
-    router.refresh();
-  };
-
-  const sendCode = (e: React.FormEvent) => {
-    e.preventDefault();
-    attempt(
-      () =>
-        createClient().auth.signInWithOtp({
-          email: email.trim(),
-          options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
-        }),
-      () => setSent(true)
-    );
-  };
-
-  const checkCode = (e: React.FormEvent) => {
-    e.preventDefault();
-    attempt(
-      () =>
-        createClient().auth.verifyOtp({
-          email: email.trim(),
-          token: code.trim(),
-          type: "email",
-        }),
-      enter
-    );
-  };
-
-  const checkPassword = (e: React.FormEvent) => {
-    e.preventDefault();
-    attempt(
-      () => createClient().auth.signInWithPassword({ email: email.trim(), password }),
-      enter
-    );
-  };
-
-  const oauth = (provider: "google" | "github") =>
-    attempt(() =>
-      createClient().auth.signInWithOAuth({
-        provider,
-        options: { redirectTo: `${window.location.origin}/auth/callback` },
-      })
-    );
-
-  const emailField = (
-    <label className="labelled">
-      Email
-      <input
-        type="email"
-        name="email"
-        autoComplete="email"
-        required
-        className="field"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
-    </label>
-  );
 
   return (
     <main className="login">
@@ -115,68 +61,9 @@ function LoginForm() {
           </p>
         )}
 
-        {mode === "password" ? (
-          <form onSubmit={checkPassword}>
-            {emailField}
-            <label className="labelled">
-              Password
-              <input
-                type="password"
-                name="password"
-                autoComplete="current-password"
-                required
-                className="field"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </label>
-            <button type="submit" className="button" disabled={loading || !configured}>
-              {loading ? "Signing in" : "Sign in"}
-            </button>
-          </form>
-        ) : sent ? (
-          <form onSubmit={checkCode}>
-            <p role="status">
-              We sent an email to {email.trim()}. Type the 6-digit code from it, or open its link on
-              this device.
-            </p>
-            <label className="labelled">
-              Code
-              <input
-                type="text"
-                name="code"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                autoFocus
-                required
-                className="field"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-              />
-            </label>
-            <button type="submit" className="button" disabled={loading}>
-              {loading ? "Signing in" : "Sign in"}
-            </button>
-            <button
-              type="button"
-              className="link"
-              onClick={() => {
-                setSent(false);
-                setCode("");
-                setError(null);
-              }}
-            >
-              Use a different email
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={sendCode}>
-            {emailField}
-            <button type="submit" className="button" disabled={loading || !configured}>
-              {loading ? "Sending" : "Email me a code"}
-            </button>
-          </form>
-        )}
+        <button type="button" className="button" disabled={loading || !configured} onClick={signIn}>
+          {loading ? "Opening Google" : "Continue with Google"}
+        </button>
 
         {error && (
           <p role="alert" className="text-error">
@@ -184,30 +71,8 @@ function LoginForm() {
           </p>
         )}
 
-        <p className="login-other">
-          <button
-            type="button"
-            className="link"
-            onClick={() => {
-              setMode(mode === "code" ? "password" : "code");
-              setError(null);
-            }}
-          >
-            {mode === "code" ? "Use a password instead" : "Use an email code instead"}
-          </button>
-        </p>
-        <p className="login-other">
-          Or continue with{" "}
-          <button type="button" className="link" disabled={loading || !configured} onClick={() => oauth("google")}>
-            Google
-          </button>{" "}
-          or{" "}
-          <button type="button" className="link" disabled={loading || !configured} onClick={() => oauth("github")}>
-            GitHub
-          </button>
-        </p>
         <p className="login-guest">
-          <a className="button quiet" href="/browse">Look around without an account</a>
+          <a className="button quiet" href="/browse">View as guest</a>
         </p>
         <p className="login-other text-muted">What you save and track stays in your browser.</p>
       </div>

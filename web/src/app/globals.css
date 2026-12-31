@@ -1735,14 +1735,8 @@ dialog::backdrop {
   font-size: var(--page);
   line-height: var(--page-line);
 }
-.login-form form {
-  display: grid;
-  justify-items: start;
-  gap: 16px;
+.login-form > .button {
   margin-block: 24px 14px;
-}
-.login-form .labelled {
-  width: 100%;
 }
 .login-other {
   margin-top: 8px;
