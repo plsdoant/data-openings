@@ -2,7 +2,7 @@
 
 import React, { memo, useRef, useState } from "react";
 import { Words } from "../controls";
-import { payWords, placeWords, plural, safeUrl } from "../words";
+import { payWords, placeWords, plural, postedWords, safeUrl } from "../words";
 import { FilterFields, FilterSheet, filtersOn, SearchField, SortSelect, type FilterProps } from "./FilterSentence";
 import { JobDetail, type JobActions } from "./JobDetail";
 import { notes, sameItem } from "./JobRow";
@@ -163,6 +163,7 @@ export function SimpleList({
           <SimpleRow
             key={id}
             item={item}
+            posted={postedWords(item.job.posted_ts)}
             sayNew={sayNew}
             unsaid={unsaid}
             selected={id === selectedId}
@@ -179,6 +180,8 @@ export function SimpleList({
 
 interface RowProps extends Pick<Rows, "configured" | "stacked" | "phone" | "act"> {
   item: Item;
+  /** Worked out by the list, so it stays true while the page is open. */
+  posted: string;
   sayNew: boolean;
   /** The note that the heading or the view has already made. */
   unsaid: string;
@@ -194,6 +197,7 @@ const same = (a: RowProps, b: RowProps) =>
 
 const SimpleRow = memo(function SimpleRow({
   item,
+  posted,
   sayNew,
   unsaid,
   selected,
@@ -247,10 +251,14 @@ const SimpleRow = memo(function SimpleRow({
         <p className="row-facts">
           <b>{job.company}</b>
           {place}
+          {posted && <span className="row-posted">{posted}</span>}
           {says}
         </p>
       ) : (
-        place
+        <>
+          {place}
+          <span className="row-posted">{posted}</span>
+        </>
       )}
       <div className="row-acts">
         {!open && !phone && (

@@ -259,7 +259,7 @@ html[data-look="simple"] .feed > ul {
 html[data-look="simple"] .simple-row {
   position: relative;
   display: grid;
-  grid-template-columns: 210px minmax(0, 1fr) 174px 164px;
+  grid-template-columns: 200px minmax(0, 1fr) 160px 92px 164px;
   gap: 0 20px;
   align-items: baseline;
   padding-block: 7px;
@@ -288,6 +288,11 @@ html[data-look="simple"] :is(.simple-row h3 button:hover, .simple-row[data-selec
 }
 html[data-look="simple"] .simple-row[data-passed] :is(.row-title, .row-company, .row-facts b) {
   color: var(--muted);
+}
+html[data-look="simple"] .row-posted {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 html[data-look="simple"] .says {
   font: 400 var(--body) / var(--body-line) var(--sans);
@@ -361,7 +366,7 @@ html[data-look="simple"] .detail dl > div {
     grid-area: 1 / 2;
   }
   html[data-look="simple"] .simple-row .row-facts {
-    grid-column: 1;
+    grid-column: 1 / -1; /* under Pass too, so the age fits */
     display: flex;
     flex-wrap: wrap;
     gap: 0 14px;

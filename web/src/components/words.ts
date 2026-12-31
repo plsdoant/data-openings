@@ -64,6 +64,16 @@ export function agoWords(ts: number): string {
   return plural(Math.floor(s / 86400), "day") + " ago";
 }
 
+/** How long a job has been up. Many boards give only the date, so hours are
+    said only where the time is known. */
+export function postedWords(ts: number): string {
+  if (!ts) return "";
+  const hours = Math.floor((Date.now() / 1000 - ts) / 3600);
+  if (ts % 86400 !== 0 && hours < 24) return hours < 1 ? "just now" : `${plural(hours, "hour")} ago`;
+  const days = daysAgo(ts);
+  return days ? `${plural(days, "day")} ago` : "today";
+}
+
 /** "last night", "yesterday", "9:40 am": when the owner was last here. */
 export function sinceWords(ms: number): string {
   const then = new Date(ms);
