@@ -2574,8 +2574,8 @@
   },
   "workday/kansashealthsystem.wd1/careers": {
    "company": "The University of Kansas Health System",
-   "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
-   "checked": "2026-12-25"
+   "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
+   "checked": "2027-01-01"
   },
   "workday/lendingclub.wd1/external": {
    "company": "LendingClub",
@@ -2625,7 +2625,7 @@
   "workday/takeda.wd3/external": {
    "company": "Takeda",
    "error": "HTTPError: HTTP Error 422: Unprocessable Entity",
-   "checked": "2026-12-25"
+   "checked": "2027-01-01"
   },
   "workday/vhr-epri.wd1/epricareers": {
    "company": "EPRI",
@@ -2647,6 +2647,7 @@
   },
   "84 Lumber": {
    "via": [
+    "Vansh",
     "careers.84lumber.com"
    ],
    "noted": "2026-11-06"
@@ -2665,7 +2666,8 @@
   },
   "AArete": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -2693,8 +2695,15 @@
    ],
    "noted": "2026-11-03"
   },
+  "Activision Blizzard": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Acuity": {
    "via": [
+    "Vansh",
     "careers.acuityinc.com"
    ],
    "noted": "2026-11-03"
@@ -2712,6 +2721,12 @@
    ],
    "noted": "2026-11-04"
   },
+  "ADT": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Adtheorant": {
    "via": [
     "iCIMS"
@@ -2724,14 +2739,22 @@
    ],
    "noted": "2026-12-04"
   },
+  "AffirmedRx, a Public Benefit Corporation": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
   "AFL": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
   "AGCO": {
    "via": [
+    "Vansh",
     "careers.agcocorp.com"
    ],
    "noted": "2026-11-03"
@@ -2755,9 +2778,16 @@
    ],
    "noted": "2026-11-03"
   },
+  "Alcon": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Alexander Group": {
    "via": [
-    "Paylocity"
+    "Paylocity",
+    "Vansh"
    ],
    "noted": "2026-12-15"
   },
@@ -2794,6 +2824,7 @@
   },
   "Allianz": {
    "via": [
+    "Vansh",
     "internal-careers.allianz.com"
    ],
    "noted": "2026-12-12"
@@ -2804,8 +2835,15 @@
    ],
    "noted": "2026-12-12"
   },
+  "Allison Transmission": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Altice USA": {
    "via": [
+    "Vansh",
     "optimumcareers.com"
    ],
    "noted": "2026-11-03"
@@ -2825,9 +2863,16 @@
   "Amazon": {
    "via": [
     "Jobright",
+    "Vansh",
     "amazon.jobs"
    ],
    "noted": "2026-11-03"
+  },
+  "Amazon Development Center U.S., Inc. - B02": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "AMD": {
    "via": [
@@ -2849,6 +2894,7 @@
   },
   "American Enterprise Institute": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -2861,7 +2907,8 @@
   },
   "American Express": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -2924,7 +2971,8 @@
   "APEX Analytix": {
    "via": [
     "Jobright",
-    "Rippling"
+    "Rippling",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -2936,13 +2984,15 @@
   },
   "Apple": {
    "via": [
+    "Vansh",
     "jobs.apple.com"
    ],
    "noted": "2026-11-03"
   },
   "Applied Research Associates": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-23"
   },
@@ -2954,7 +3004,8 @@
   },
   "AQR Capital Management": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3008,7 +3059,8 @@
   },
   "Arrow Senior Living": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
@@ -3020,7 +3072,8 @@
   },
   "Art of Problem Solving": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
@@ -3048,6 +3101,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "ASICS": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Aspen Technology": {
    "via": [
     "Jobright"
@@ -3072,6 +3131,13 @@
     "Jobright"
    ],
    "noted": "2026-12-15"
+  },
+  "ASTM International": {
+   "via": [
+    "ADP",
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
   },
   "Astrion": {
    "via": [
@@ -3100,6 +3166,7 @@
   "Atlas Copco Group": {
    "via": [
     "Jobright",
+    "Vansh",
     "jobs.atlascopcogroup.com"
    ],
    "noted": "2026-11-06"
@@ -3107,9 +3174,16 @@
   "Atlassian": {
    "via": [
     "Jobright",
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "ATSG": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Aura Frames": {
    "via": [
@@ -3120,7 +3194,8 @@
   "AutoZone": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3181,12 +3256,14 @@
   },
   "Barracuda Networks": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-12-17"
   },
   "Barrios": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -3230,7 +3307,8 @@
   },
   "Berkshire Hathaway Energy": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3260,13 +3338,15 @@
   },
   "Biodesix": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
   "BioMarin": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-12-12"
   },
@@ -3310,7 +3390,8 @@
   "Blue Cross Blue Shield of Michigan": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3346,12 +3427,14 @@
   },
   "Boise Cascade": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-25"
   },
   "Bombardier": {
    "via": [
+    "Vansh",
     "jobs.bombardier.com"
    ],
    "noted": "2026-12-15"
@@ -3370,13 +3453,15 @@
   },
   "Boston Properties": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
   "Boston Scientific": {
    "via": [
-    "Eightfold"
+    "Eightfold",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3430,6 +3515,7 @@
   },
   "ByteDance": {
    "via": [
+    "Vansh",
     "jobs.bytedance.com"
    ],
    "noted": "2026-11-03"
@@ -3455,15 +3541,34 @@
   "Calamos Investments": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-20"
+  },
+  "Campbell Soup Company": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Canon": {
    "via": [
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "Capcom": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Capital Blue Cross": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "CAPITAL Services": {
    "via": [
@@ -3474,13 +3579,15 @@
   "Carnival Corporation": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
   "CAS": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -3502,11 +3609,24 @@
    ],
    "noted": "2026-11-06"
   },
+  "Catholic Charities Of The Archdiocese": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Cboe Global Markets": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-13"
+  },
+  "Celestica": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "CelLink Technologies": {
    "via": [
@@ -3523,12 +3643,14 @@
   },
   "Centralized Supply Chain Services": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
   "CenturyLink": {
    "via": [
+    "Vansh",
     "internaljobs.centurylink.com"
    ],
    "noted": "2026-11-03"
@@ -3551,6 +3673,18 @@
    ],
    "noted": "2026-12-31"
   },
+  "Chicago Transit Authority": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Chiesi Farmaceutici": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Chiesi USA, Inc.": {
    "via": [
     "Jobright",
@@ -3560,6 +3694,7 @@
   },
   "CHS": {
    "via": [
+    "Vansh",
     "careers.chsinc.com"
    ],
    "noted": "2026-11-03"
@@ -3579,13 +3714,15 @@
   },
   "CIBC": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-15"
   },
   "Cincinnati Financial": {
    "via": [
-    "Taleo"
+    "Taleo",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3623,6 +3760,7 @@
   },
   "Citizens Energy Group": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-06"
@@ -3647,15 +3785,28 @@
   },
   "City of New York": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-20"
+  },
+  "City of Seattle": {
+   "via": [
+    "governmentjobs.com"
+   ],
+   "noted": "2027-01-01"
   },
   "Citylogix Inc.": {
    "via": [
     "Rippling"
    ],
    "noted": "2026-11-03"
+  },
+  "Civil Design": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Clark Associates": {
    "via": [
@@ -3665,6 +3816,7 @@
   },
   "Clyde Companies": {
    "via": [
+    "Vansh",
     "careers.clydeinc.com"
    ],
    "noted": "2026-11-03"
@@ -3689,7 +3841,8 @@
   },
   "Coherent": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3708,7 +3861,8 @@
   },
   "Commonwealth of Massachusetts": {
    "via": [
-    "Taleo"
+    "Taleo",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -3736,9 +3890,16 @@
    ],
    "noted": "2026-12-31"
   },
+  "Concord Advice": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "ConnectPrep": {
    "via": [
     "Jobright",
+    "Vansh",
     "Workable"
    ],
    "noted": "2026-11-03"
@@ -3746,7 +3907,8 @@
   "Connelly Partners": {
    "via": [
     "BambooHR",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-15"
   },
@@ -3764,6 +3926,7 @@
   },
   "Constellation Energy": {
    "via": [
+    "Vansh",
     "jobs.constellationenergy.com"
    ],
    "noted": "2026-11-03"
@@ -3812,6 +3975,7 @@
   },
   "Corbion": {
    "via": [
+    "Vansh",
     "jobs.corbion.com"
    ],
    "noted": "2026-12-23"
@@ -3819,12 +3983,14 @@
   "Corcept Therapeutics": {
    "via": [
     "Greenhouse on its own site",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-15"
   },
   "Coretek Services": {
    "via": [
+    "Vansh",
     "Workable"
    ],
    "noted": "2026-11-03"
@@ -3844,7 +4010,8 @@
   "Corsair": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-18"
   },
@@ -3869,9 +4036,16 @@
   "CRH": {
    "via": [
     "Jobright",
+    "Vansh",
     "jobs.crh.com"
    ],
    "noted": "2026-12-23"
+  },
+  "Crocs and HEYDUDE": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Crocs, Inc.": {
    "via": [
@@ -3882,6 +4056,8 @@
   },
   "Crown Equipment Corporation": {
    "via": [
+    "Jobright",
+    "Vansh",
     "us-careers.crown.com"
    ],
    "noted": "2026-12-31"
@@ -3913,7 +4089,8 @@
   },
   "Culver's": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
@@ -3938,7 +4115,8 @@
   "Daikin Comfort": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-06"
   },
@@ -3950,6 +4128,7 @@
   },
   "Dallas Mavericks": {
    "via": [
+    "Vansh",
     "recruitingbypaycor.com"
    ],
    "noted": "2026-12-31"
@@ -3966,6 +4145,12 @@
    ],
    "noted": "2026-11-06"
   },
+  "Dayton Freight": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Dayton Freight Lines": {
    "via": [
     "iCIMS"
@@ -3975,13 +4160,15 @@
   "DC Water": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
   "Dell Technologies": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4002,6 +4189,12 @@
     "Paylocity"
    ],
    "noted": "2026-11-03"
+  },
+  "Delta Dental Of Missouri": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Deltek": {
    "via": [
@@ -4048,12 +4241,20 @@
   },
   "Docusign": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
+  "Dollar Tree Stores": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
   "Dominion Energy": {
    "via": [
+    "Vansh",
     "careers.dominionenergy.com"
    ],
    "noted": "2026-11-03"
@@ -4066,7 +4267,8 @@
   },
   "DP World": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4084,6 +4286,7 @@
   },
   "E2 Consulting Engineers": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-13"
@@ -4144,11 +4347,23 @@
    ],
    "noted": "2026-11-03"
   },
+  "EHC": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "EJ": {
    "via": [
     "Jobright"
    ],
    "noted": "2026-11-04"
+  },
+  "Elas": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Electronic Arts": {
    "via": [
@@ -4156,9 +4371,16 @@
    ],
    "noted": "2026-11-03"
   },
+  "Eli Lilly and Company": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Elire": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4206,8 +4428,21 @@
    ],
    "noted": "2026-11-13"
   },
+  "Encore Global": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "enGen": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "ENGIE": {
    "via": [
+    "Vansh",
     "jobs.engie.com"
    ],
    "noted": "2026-12-31"
@@ -4234,6 +4469,7 @@
   "Entergy": {
    "via": [
     "Jobright",
+    "Vansh",
     "jobs.entergy.com"
    ],
    "noted": "2026-11-03"
@@ -4282,7 +4518,8 @@
   },
   "Ericsson": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4295,6 +4532,7 @@
   },
   "Ernst & Young": {
    "via": [
+    "Vansh",
     "eyglobal.yello.co"
    ],
    "noted": "2026-11-03"
@@ -4395,6 +4633,12 @@
    ],
    "noted": "2026-12-31"
   },
+  "FedEx": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Fervo Energy": {
    "via": [
     "Paylocity"
@@ -4415,6 +4659,7 @@
   },
   "First Citizens BancShares": {
    "via": [
+    "Vansh",
     "firstcitizens.jibeapply.com"
    ],
    "noted": "2026-11-03"
@@ -4433,15 +4678,23 @@
   },
   "First Solar": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-25"
   },
   "Fishbeck": {
    "via": [
+    "Vansh",
     "recruitingbypaycor.com"
    ],
    "noted": "2026-12-31"
+  },
+  "Flextronics International": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "FM": {
    "via": [
@@ -4491,11 +4744,23 @@
    ],
    "noted": "2026-11-20"
   },
+  "Freeman": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "FreshCut Paper": {
    "via": [
     "Workable"
    ],
    "noted": "2026-11-03"
+  },
+  "Frost": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Fund for Public Health in New York City": {
    "via": [
@@ -4524,6 +4789,7 @@
   "GALLO": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.gallo.com"
    ],
    "noted": "2026-11-06"
@@ -4538,6 +4804,7 @@
   "Garmin": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.garmin.com"
    ],
    "noted": "2026-11-03"
@@ -4552,9 +4819,16 @@
   "General Dynamics Mission Systems": {
    "via": [
     "Jobright",
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-13"
+  },
+  "Genworth": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Geosyntec Consultants": {
    "via": [
@@ -4583,7 +4857,8 @@
   "GM financial": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4623,6 +4898,13 @@
    ],
    "noted": "2026-11-27"
   },
+  "Great West Casualty Company": {
+   "via": [
+    "ADP",
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
   "Greater New York Insurance Companies": {
    "via": [
     "Jobright"
@@ -4638,7 +4920,8 @@
   "Green Bay Packaging": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
@@ -4654,6 +4937,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "Grey State Apparel": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Grow Financial Federal Credit Union": {
    "via": [
     "iCIMS"
@@ -4663,7 +4952,8 @@
   "GTI Energy": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -4702,6 +4992,12 @@
     "UKG"
    ],
    "noted": "2026-12-25"
+  },
+  "Haskell": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Hays Electrical Services": {
    "via": [
@@ -4743,13 +5039,15 @@
   },
   "HERE Technologies": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
   },
   "Herschend": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
@@ -4773,6 +5071,7 @@
   },
   "Highgate": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -4797,7 +5096,8 @@
   },
   "Hoffman Construction": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4815,7 +5115,8 @@
   },
   "Honeywell": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -4825,6 +5126,18 @@
     "Oracle Cloud"
    ],
    "noted": "2026-11-06"
+  },
+  "Hook Music": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Horace Mann": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Horizon Air": {
    "via": [
@@ -4865,15 +5178,28 @@
   "Hudson River Trading": {
    "via": [
     "Greenhouse on its own site",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-03"
+  },
+  "Humble Robotics": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Hyundai Motor Company": {
    "via": [
     "careers-americas.hyundai.com"
    ],
    "noted": "2026-11-03"
+  },
+  "i3": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "iA": {
    "via": [
@@ -4909,7 +5235,8 @@
   },
   "Idaho National Laboratory": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -4931,6 +5258,12 @@
    ],
    "noted": "2026-11-06"
   },
+  "Illinois Policy": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "IMC Trading": {
    "via": [
     "Greenhouse EU",
@@ -4949,6 +5282,18 @@
     "jobs.incommpayments.com"
    ],
    "noted": "2026-11-03"
+  },
+  "Independence Blue Cross": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Indiana Department of Health": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Indianapolis Colts": {
    "via": [
@@ -4974,6 +5319,12 @@
    ],
    "noted": "2026-12-25"
   },
+  "Insulet Corporation": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Intact Insurance U.S.": {
    "via": [
     "Jobright"
@@ -4982,6 +5333,7 @@
   },
   "Integration Innovation (i3)": {
    "via": [
+    "Vansh",
     "i3-corps.jibeapply.com"
    ],
    "noted": "2026-11-13"
@@ -4992,6 +5344,12 @@
     "Jobright"
    ],
    "noted": "2026-11-03"
+  },
+  "Inter Miami CF": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "INTERA": {
    "via": [
@@ -5007,6 +5365,7 @@
   },
   "Intercontinental Exchange": {
    "via": [
+    "Vansh",
     "iCIMS",
     "ice.jibeapply.com"
    ],
@@ -5032,7 +5391,8 @@
   },
   "Intuitive": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5042,20 +5402,34 @@
    ],
    "noted": "2026-11-13"
   },
+  "Invitation-charter": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "IPG Photonics": {
    "via": [
     "ADP"
    ],
    "noted": "2026-12-31"
   },
+  "Iridium": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "ITT": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
   },
   "J. Wagner": {
    "via": [
+    "Vansh",
     "careers.wagner-group.com"
    ],
    "noted": "2026-12-31"
@@ -5074,7 +5448,8 @@
   },
   "Jewelers Mutual Group": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
@@ -5086,24 +5461,34 @@
   },
   "JM Family Enterprises, Inc.": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-06"
   },
   "Jobs at UHS": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-12"
   },
   "John Deere": {
    "via": [
-    "Eightfold"
+    "Eightfold",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
+  "Johns Hopkins APL": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Johns Hopkins Applied Physics Laboratory": {
    "via": [
+    "Vansh",
     "careers.jhuapl.edu"
    ],
    "noted": "2026-11-03"
@@ -5117,7 +5502,8 @@
   "JP Morgan Chase": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5130,9 +5516,16 @@
   "Kaiser Permanente": {
    "via": [
     "Jobright",
-    "Taleo"
+    "Taleo",
+    "Vansh"
    ],
    "noted": "2026-11-03"
+  },
+  "KBR Wyle Services": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "KEEN Footwear": {
    "via": [
@@ -5154,6 +5547,7 @@
   },
   "Kentucky Farm Bureau": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-12-12"
@@ -5176,6 +5570,12 @@
    ],
    "noted": "2026-11-27"
   },
+  "Kenvue": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Kenworth Truck Co.": {
    "via": [
     "Jobright"
@@ -5184,12 +5584,14 @@
   },
   "Keurig Dr Pepper": {
    "via": [
-    "Eightfold"
+    "Eightfold",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
   "Keysight Technologies": {
    "via": [
+    "Vansh",
     "jobs.keysight.com"
    ],
    "noted": "2026-11-03"
@@ -5200,9 +5602,16 @@
    ],
    "noted": "2026-11-03"
   },
+  "Kiewit": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Kimley-Horn": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.kimley-horn.com"
    ],
    "noted": "2026-11-27"
@@ -5247,9 +5656,16 @@
   "Knights of Columbus": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.kofc.org"
    ],
    "noted": "2026-12-18"
+  },
+  "Koch": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Koch Engineered Solutions": {
    "via": [
@@ -5259,7 +5675,8 @@
   },
   "Koch Industries": {
    "via": [
-    "Avature"
+    "Avature",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5276,6 +5693,12 @@
    ],
    "noted": "2026-12-12"
   },
+  "Kudu Dynamics": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "L&T Technology Services": {
    "via": [
     "Jobright"
@@ -5284,12 +5707,14 @@
   },
   "L3Harris Technologies": {
    "via": [
+    "Vansh",
     "jobs.l3harris.com"
    ],
    "noted": "2026-11-03"
   },
   "Landis+Gyr": {
    "via": [
+    "Vansh",
     "careers.landisgyr.com"
    ],
    "noted": "2026-12-31"
@@ -5307,6 +5732,12 @@
    ],
    "noted": "2026-12-15"
   },
+  "Lanteris Space": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Latino Education Advancement Foundation": {
    "via": [
     "Jobright"
@@ -5321,7 +5752,8 @@
   },
   "Lazard": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5330,6 +5762,12 @@
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "Lennox": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Lennox International": {
    "via": [
@@ -5380,6 +5818,12 @@
    ],
    "noted": "2026-11-27"
   },
+  "LLNL": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "LMI": {
    "via": [
     "iCIMS"
@@ -5388,13 +5832,15 @@
   },
   "Lockheed Martin": {
    "via": [
-    "Eightfold"
+    "Eightfold",
+    "Vansh"
    ],
    "noted": "2026-12-25"
   },
   "Los Alamos National Laboratory": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-25"
   },
@@ -5406,15 +5852,28 @@
   },
   "Lowes Foods Grocery Stores": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-12-12"
+  },
+  "Lucas James Talent Partners": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Luminate": {
    "via": [
     "Greenhouse on its own site"
    ],
    "noted": "2026-11-03"
+  },
+  "Lutron": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "MACOM": {
    "via": [
@@ -5454,7 +5913,8 @@
   },
   "Mapei": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-25"
   },
@@ -5479,6 +5939,7 @@
   "Mativ": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.mativ.com"
    ],
    "noted": "2026-12-12"
@@ -5510,6 +5971,7 @@
   "Medpace, Inc.": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.medpace.com"
    ],
    "noted": "2026-11-03"
@@ -5519,6 +5981,12 @@
     "Jobright"
    ],
    "noted": "2026-12-25"
+  },
+  "Mercor": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Mercury Insurance": {
    "via": [
@@ -5547,7 +6015,8 @@
   },
   "MetLife": {
    "via": [
-    "Avature"
+    "Avature",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5567,13 +6036,15 @@
   "Microsoft": {
    "via": [
     "Jobright",
+    "Vansh",
     "apply.careers.microsoft.com"
    ],
    "noted": "2026-11-03"
   },
   "Milliman": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
@@ -5603,6 +6074,7 @@
   },
   "MIT Lincoln Laboratory": {
    "via": [
+    "Vansh",
     "careers.ll.mit.edu"
    ],
    "noted": "2026-12-31"
@@ -5610,6 +6082,7 @@
   "MITRE": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.mitre.org"
    ],
    "noted": "2026-11-13"
@@ -5636,7 +6109,8 @@
   "Molina Healthcare": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5654,7 +6128,8 @@
   },
   "Moody's Corporation": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-17"
   },
@@ -5672,7 +6147,8 @@
   },
   "Motional": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-12-23"
   },
@@ -5696,7 +6172,8 @@
   },
   "MUM Industries Inc.": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -5730,6 +6207,12 @@
    ],
    "noted": "2026-12-15"
   },
+  "National Grid": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "National Heritage Academies": {
    "via": [
     "Jobright"
@@ -5744,7 +6227,8 @@
   },
   "Navy Federal": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5762,12 +6246,14 @@
   },
   "NetApp": {
    "via": [
+    "Vansh",
     "jobs.netapp.com"
    ],
    "noted": "2026-12-17"
   },
   "New York Power Authority": {
    "via": [
+    "Vansh",
     "careers.nypa.gov"
    ],
    "noted": "2026-12-31"
@@ -5780,6 +6266,7 @@
   },
   "Newell Brands": {
    "via": [
+    "Vansh",
     "jobs.newellbrands.com"
    ],
    "noted": "2026-11-03"
@@ -5790,16 +6277,30 @@
    ],
    "noted": "2026-11-03"
   },
+  "NexusOne": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "NHA": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "NinjaHoldings": {
    "via": [
     "Breezy",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
   "Nintendo": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
@@ -5812,6 +6313,7 @@
   "Noblis": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.noblis.org"
    ],
    "noted": "2026-11-03"
@@ -5821,6 +6323,12 @@
     "Oracle Cloud"
    ],
    "noted": "2026-11-03"
+  },
+  "Nomura": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
   },
   "Norfolk Southern": {
    "via": [
@@ -5836,7 +6344,8 @@
   },
   "North Carolina's Electric Cooperatives": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-12"
   },
@@ -5846,6 +6355,12 @@
     "Jobright"
    ],
    "noted": "2026-12-15"
+  },
+  "Northwaysports": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Northwell Health": {
    "via": [
@@ -5863,6 +6378,7 @@
   "Novelis": {
    "via": [
     "Jobright",
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -5936,7 +6452,8 @@
   "onsemi": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -5945,6 +6462,12 @@
     "JazzHR"
    ],
    "noted": "2026-11-03"
+  },
+  "OpenSesame": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Oracle": {
    "via": [
@@ -5967,6 +6490,7 @@
   "Paccar": {
    "via": [
     "Jobright",
+    "Vansh",
     "jobs.paccar.com"
    ],
    "noted": "2026-11-03"
@@ -5984,6 +6508,12 @@
    ],
    "noted": "2026-12-31"
   },
+  "PanAgora": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Panasonic Appliances Refrigeration Systems de México S. A. de C. V.": {
    "via": [
     "Jobright"
@@ -5998,13 +6528,15 @@
   },
   "Panasonic Holdings": {
    "via": [
+    "Vansh",
     "careers.na.panasonic.com"
    ],
    "noted": "2026-11-03"
   },
   "Panasonic North America": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-17"
   },
@@ -6017,7 +6549,8 @@
   "Park National Bank": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -6036,7 +6569,8 @@
   "PennEngineering®": {
    "via": [
     "ADP",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-23"
   },
@@ -6069,6 +6603,7 @@
   "Philadelphia Gas Works": {
    "via": [
     "Jobright",
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-13"
@@ -6085,6 +6620,12 @@
    ],
    "noted": "2026-12-04"
   },
+  "Pika": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Plymouth Rock Assurance": {
    "via": [
     "ADP",
@@ -6095,7 +6636,8 @@
   "PODS": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-18"
   },
@@ -6107,7 +6649,8 @@
   },
   "Port Authority NY NJ": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-12-12"
   },
@@ -6119,6 +6662,8 @@
   },
   "Post Holdings": {
    "via": [
+    "Jobright",
+    "Vansh",
     "jobs.postholdings.com"
    ],
    "noted": "2026-11-03"
@@ -6134,6 +6679,12 @@
     "Workable"
    ],
    "noted": "2026-11-03"
+  },
+  "PricewaterhouseCoopers": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Primetals Technologies": {
    "via": [
@@ -6155,13 +6706,15 @@
   },
   "Principal Financial Group": {
    "via": [
+    "Vansh",
     "careers.principal.com"
    ],
    "noted": "2026-11-03"
   },
   "PrizePicks": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -6170,6 +6723,12 @@
     "Jobright"
    ],
    "noted": "2026-12-17"
+  },
+  "Propio": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Propio Language Services": {
    "via": [
@@ -6186,7 +6745,8 @@
   "Prosper Global": {
    "via": [
     "Jobright",
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-12-18"
   },
@@ -6221,6 +6781,12 @@
    ],
    "noted": "2026-11-03"
   },
+  "QTS Data Centers": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
   "Quadric": {
    "via": [
     "Workable"
@@ -6229,6 +6795,7 @@
   },
   "Qualitest": {
    "via": [
+    "Vansh",
     "careers.quality-ai.com"
    ],
    "noted": "2026-12-04"
@@ -6239,11 +6806,23 @@
    ],
    "noted": "2026-11-03"
   },
+  "QuantCo": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Quicken Loans": {
    "via": [
     "Jobright"
    ],
    "noted": "2026-11-13"
+  },
+  "Raft Company Website": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Ragle Inc": {
    "via": [
@@ -6265,13 +6844,15 @@
   },
   "RAVE Aerospace": {
    "via": [
+    "Vansh",
     "Workable"
    ],
    "noted": "2026-12-12"
   },
   "RDV Corporation": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
@@ -6284,7 +6865,8 @@
   "Red Ventures": {
    "via": [
     "Greenhouse on its own site",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -6296,14 +6878,16 @@
   },
   "RELEX Solutions": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-24"
   },
   "Resideo": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -6321,19 +6905,22 @@
   },
   "Reyes Beverage Group": {
    "via": [
+    "Vansh",
     "jobportal.reyesbeveragegroup.com"
    ],
    "noted": "2026-11-03"
   },
   "Reyes Coca-Cola": {
    "via": [
+    "Vansh",
     "jobportal.reyescocacola.com"
    ],
    "noted": "2026-12-04"
   },
   "Reyes Coca-Cola Bottling": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-04"
   },
@@ -6370,6 +6957,7 @@
   },
   "Rivian": {
    "via": [
+    "Vansh",
     "careers.rivian.com"
    ],
    "noted": "2026-11-03"
@@ -6382,6 +6970,7 @@
   },
   "Rockefeller Capital Management": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -6394,12 +6983,14 @@
   },
   "Rockland Trust": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
   "Rolls-Royce Motorcars": {
    "via": [
+    "Vansh",
     "jobs.bmwgroup.com"
    ],
    "noted": "2026-11-03"
@@ -6419,7 +7010,8 @@
   "SageSure": {
    "via": [
     "Greenhouse on its own site",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -6428,6 +7020,12 @@
     "Jobright"
    ],
    "noted": "2026-11-20"
+  },
+  "Saint-Gobain": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Salt Lake County": {
    "via": [
@@ -6479,6 +7077,7 @@
   },
   "SAS": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-06"
@@ -6501,6 +7100,18 @@
     "UKG"
    ],
    "noted": "2026-11-20"
+  },
+  "Schneider": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Schneider Electric": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "SCOR": {
    "via": [
@@ -6529,6 +7140,7 @@
   "Seagate Technology": {
    "via": [
     "Jobright",
+    "Vansh",
     "seagatecareers.com"
    ],
    "noted": "2026-11-20"
@@ -6539,18 +7151,44 @@
    ],
    "noted": "2026-11-03"
   },
+  "SemiAnalysis": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Sephora": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Sequoia": {
    "via": [
     "Jobright"
    ],
    "noted": "2026-11-20"
   },
+  "Servco Pacific": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Shamrock Foods Company": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-04"
+  },
+  "Shamrock Trading": {
+   "via": [
+    "Dayforce",
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
   },
   "SharkNinja France": {
    "via": [
@@ -6566,7 +7204,8 @@
   },
   "Sherwin-Williams": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -6579,27 +7218,37 @@
   "Shure": {
    "via": [
     "Jobright",
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
   },
   "Siemens": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
   "Skanska": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-12-12"
   },
   "Skyworks": {
    "via": [
+    "Vansh",
     "careers.skyworksinc.com"
    ],
    "noted": "2026-12-12"
+  },
+  "Smartsheet": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Smarty": {
    "via": [
@@ -6622,13 +7271,15 @@
   "Southern Farm Bureau Life Insurance Company": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
   "Southern Mississippi Trading": {
    "via": [
-    "JazzHR"
+    "JazzHR",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -6637,6 +7288,12 @@
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "Southwest Power Pool": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Specter Aerospace": {
    "via": [
@@ -6664,6 +7321,7 @@
   },
   "Springs Window Fashions": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -6689,13 +7347,15 @@
   "Standard Aero": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
   "Stantec": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -6713,7 +7373,8 @@
   },
   "Starwood Capital Group": {
    "via": [
-    "Jobvite"
+    "Jobvite",
+    "Vansh"
    ],
    "noted": "2026-11-20"
   },
@@ -6729,6 +7390,12 @@
     "governmentjobs.com"
    ],
    "noted": "2026-12-31"
+  },
+  "State of Maryland": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "State of Montana": {
    "via": [
@@ -6750,9 +7417,16 @@
   },
   "StepStone Group": {
    "via": [
-    "Greenhouse"
+    "Greenhouse",
+    "Vansh"
    ],
    "noted": "2026-11-03"
+  },
+  "Stevens Capital Management": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Stevens Capital Management LP": {
    "via": [
@@ -6762,6 +7436,7 @@
   },
   "Stifel": {
    "via": [
+    "Vansh",
     "iCIMS",
     "stifel.jibeapply.com"
    ],
@@ -6788,13 +7463,15 @@
   "Summit Credit Union": {
    "via": [
     "Jobright",
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-24"
   },
   "Sundt": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-04"
   },
@@ -6807,6 +7484,7 @@
   "Susquehanna International Group": {
    "via": [
     "Jobright",
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-06"
@@ -6820,20 +7498,29 @@
   "SWD INC": {
    "via": [
     "JazzHR",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-12-31"
   },
   "Sweetwater": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.sweetwater.com"
    ],
    "noted": "2026-12-23"
   },
+  "Swiss Re": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Systems Planning and Analysis": {
    "via": [
     "Jobright",
+    "Vansh",
     "spa.jibeapply.com"
    ],
    "noted": "2026-11-03"
@@ -6870,20 +7557,29 @@
   },
   "Teknor Apex Company": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-18"
   },
   "Tenet Healthcare": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-06"
   },
+  "Tenstorrent": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Tepa Companies": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-04"
   },
@@ -6896,6 +7592,7 @@
   "Tesla": {
    "via": [
     "Jobright",
+    "Vansh",
     "tesla.com"
    ],
    "noted": "2026-11-03"
@@ -6908,6 +7605,7 @@
   },
   "Textron": {
    "via": [
+    "Jobright",
     "Taleo"
    ],
    "noted": "2026-11-03"
@@ -6915,6 +7613,7 @@
   "TGS": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.tgs.com"
    ],
    "noted": "2026-12-12"
@@ -6922,7 +7621,8 @@
   "The Church of Jesus Christ of Latter-day Saints": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-17"
   },
@@ -6953,6 +7653,7 @@
   "The Marzetti Company": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.marzetticompany.com"
    ],
    "noted": "2026-11-06"
@@ -6985,6 +7686,7 @@
   "The Venetian Resort Las Vegas": {
    "via": [
     "Jobright",
+    "Vansh",
     "careers.venetianlasvegas.com"
    ],
    "noted": "2026-12-15"
@@ -6992,13 +7694,15 @@
   "Tiffany & Co.": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-12-15"
   },
   "TikTok": {
    "via": [
     "Jobright",
+    "Vansh",
     "lifeattiktok.com"
    ],
    "noted": "2026-11-03"
@@ -7009,6 +7713,12 @@
    ],
    "noted": "2026-11-06"
   },
+  "Tolmar": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Tombras": {
    "via": [
     "Jobright",
@@ -7016,10 +7726,17 @@
    ],
    "noted": "2026-11-27"
   },
+  "Toshiba Commerce Solutions": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Total Quality Logistics": {
    "via": [
     "Avature",
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
@@ -7049,9 +7766,16 @@
   },
   "Tradeweb": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
+  },
+  "TransMarket Group": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "TransTech Group": {
    "via": [
@@ -7061,7 +7785,8 @@
   },
   "TRC Companies, Inc.": {
    "via": [
-    "Jobright"
+    "Jobright",
+    "Vansh"
    ],
    "noted": "2026-11-27"
   },
@@ -7091,7 +7816,8 @@
   },
   "UL Solutions": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -7100,6 +7826,18 @@
     "careers.ulta.com"
    ],
    "noted": "2026-11-03"
+  },
+  "UMG Contingent Worker Company": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
+  "Unanet": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "Uniper": {
    "via": [
@@ -7115,7 +7853,8 @@
   },
   "United Educators": {
    "via": [
-    "Greenhouse on its own site"
+    "Greenhouse on its own site",
+    "Vansh"
    ],
    "noted": "2026-12-12"
   },
@@ -7133,6 +7872,7 @@
   },
   "Universal Health Services": {
    "via": [
+    "Vansh",
     "jobs.uhsinc.com"
    ],
    "noted": "2026-11-03"
@@ -7151,7 +7891,8 @@
   },
   "University of Phoenix": {
    "via": [
-    "Avature"
+    "Avature",
+    "Vansh"
    ],
    "noted": "2026-12-17"
   },
@@ -7160,6 +7901,12 @@
     "BambooHR"
    ],
    "noted": "2026-11-03"
+  },
+  "University of South Florida": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "University of St. Thomas": {
    "via": [
@@ -7193,7 +7940,8 @@
   },
   "Vallourec": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-23"
   },
@@ -7236,7 +7984,8 @@
   },
   "Veeam Software": {
    "via": [
-    "Greenhouse EU"
+    "Greenhouse EU",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -7254,7 +8003,8 @@
   },
   "Verisk": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
@@ -7267,13 +8017,15 @@
   "Vertiv": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
   "Viking Forest Products": {
    "via": [
-    "JazzHR"
+    "JazzHR",
+    "Vansh"
    ],
    "noted": "2026-12-12"
   },
@@ -7297,12 +8049,14 @@
   },
   "W.R. Berkley": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
   },
   "W.W. Grainger": {
    "via": [
+    "Vansh",
     "jobs.grainger.com"
    ],
    "noted": "2026-11-03"
@@ -7342,6 +8096,12 @@
     "Jobright"
    ],
    "noted": "2026-12-24"
+  },
+  "Wayfair": {
+   "via": [
+    "Jobright"
+   ],
+   "noted": "2027-01-01"
   },
   "Waymo": {
    "via": [
@@ -7387,6 +8147,7 @@
   },
   "West Bend Insurance": {
    "via": [
+    "Vansh",
     "iCIMS"
    ],
    "noted": "2026-11-03"
@@ -7411,7 +8172,8 @@
   },
   "Western National Insurance": {
    "via": [
-    "Paylocity"
+    "Paylocity",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -7464,11 +8226,23 @@
    ],
    "noted": "2026-11-03"
   },
+  "Wing": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Wipfli": {
    "via": [
     "iCIMS"
    ],
    "noted": "2026-11-03"
+  },
+  "WITF": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
   },
   "WK Kellogg Co": {
    "via": [
@@ -7494,6 +8268,12 @@
    ],
    "noted": "2026-12-12"
   },
+  "WorldEngine AI": {
+   "via": [
+    "Vansh"
+   ],
+   "noted": "2027-01-01"
+  },
   "Worthington Steel": {
    "via": [
     "Jobright"
@@ -7502,7 +8282,8 @@
   },
   "WPS Health Solutions": {
    "via": [
-    "UKG"
+    "UKG",
+    "Vansh"
    ],
    "noted": "2026-12-17"
   },
@@ -7514,7 +8295,8 @@
   },
   "WSP": {
    "via": [
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -7527,7 +8309,8 @@
   "WTW": {
    "via": [
     "Jobright",
-    "Oracle Cloud"
+    "Oracle Cloud",
+    "Vansh"
    ],
    "noted": "2026-11-03"
   },
@@ -7569,7 +8352,8 @@
   },
   "Zotec Partners": {
    "via": [
-    "JazzHR"
+    "JazzHR",
+    "Vansh"
    ],
    "noted": "2026-11-13"
   },
